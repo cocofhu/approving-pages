@@ -173,8 +173,7 @@ solo_backup:
 <p>The existing <code>solo_backup.keep</code> name applies to all sandbox recovery points.
 It defaults to 1 and accepts larger positive counts. Pruning follows a
 successful new save. Restore always selects the newest successful point, with
-no version picker or silent fallback from a corrupt archive. Existing archives
-are migrated with their object references preserved.</p>
+no version picker or silent fallback from a corrupt archive.</p>
 <p>E2B uses native pause/connect with <code>keep: 1</code>. Larger counts use official named
 snapshot APIs, release the source guest after committing the exact checkpoint,
 and prune older independent checkpoints after the new save succeeds.
@@ -191,10 +190,7 @@ unsaved state is not guaranteed against host power loss or storage corruption.</
 templates and live readers protect referenced layers, so <code>keep: 1</code> does not mean
 one physical disk file. Once the VM is confirmed released it stops consuming a
 running slot, while disk cleanup remains tracked.</p>
-<p>Upgrade migrates saved per-purpose capacities once using the larger value;
-an explicit new limit wins. Old purpose-specific timeouts, maximum retention,
-manual leases, periodic backup intervals and version-selection APIs are removed.
-Lowering capacity does not evict existing work. Standard E2B requires no private
+<p>Lowering capacity does not evict existing work. Standard E2B requires no private
 extension or custom Dashboard. Counts above one require the official independent
 snapshot API and fail explicitly when unavailable. Existing enhanced self-hosted
 deployments must update their storage-tracking API and migration before the

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafafb">
   <title>Start Grasp</title>
-  <meta name="description" content="Launch the local demo with Docker Compose and verify that Grasp and the sandbox gateway are ready.">
+  <meta name="description" content="Install Grasp with Docker Compose and create the first administrator.">
   <link rel="canonical" href="https://www.approving-ai.com/en/guide/quick-start/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/quick-start/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/quick-start/">
@@ -72,17 +72,17 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
-      <header class="doc-title"><h1>Start <span class="title-wordmark">Grasp</span></h1><p>Launch the local demo with Docker Compose and verify that Grasp and the sandbox gateway are ready.</p></header>
+      <header class="doc-title"><h1>Start <span class="title-wordmark">Grasp</span></h1><p>Install Grasp with Docker Compose and create the first administrator.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#prerequisites">Prepare a host</a></li><li class="outline-level-2"><a href="#start">Start the published stack</a></li><li class="outline-level-2"><a href="#commands">Everyday commands</a></li><li class="outline-level-2"><a href="#backup">Back up app data and attachments</a></li></ul></details>
       <article class="doc-content"><h2 id="prerequisites">Prepare a host</h2>
 <p>Use a Linux host with Git, Docker, and Docker Compose. The startup script pulls published images and runs Grasp and its Docker gateway on the host. For a shared or production host, Kubernetes, or E2B, start with <a href="/en/help/configuration/">Deployment and configuration</a>.</p>
 <h2 id="start">Start the published stack</h2>
-<p>The published stack uses host networking. By default, Grasp and the Docker gateway listen on every host interface, on ports 8080 and 8899 respectively. Before starting the demo, use firewall or security group rules to restrict both ports to local access. Anyone who can reach port 8080 can sign in with the demo administrator account.</p>
+<p>The published stack uses host networking. By default, Grasp and the Docker gateway listen on every host interface, on ports 8080 and 8899 respectively. For a local installation, use firewall or security group rules to restrict both ports to local access.</p>
 <pre><code class="language-bash">git clone https://github.com/cocofhu/grasp.git
 cd grasp
 ./start.sh -d
 </code></pre>
-<p>Open <a href="http://localhost:8080">http://localhost:8080</a> on the host. The local demo login is <code>admin</code> / <code>demo1234</code>. Set up dedicated users and a credential encryption key for a production deployment.</p>
+<p>Open <a href="http://localhost:8080">http://localhost:8080</a> on the host. Run <code>./start.sh setup-code</code> and use the one-time code to create the first administrator. Use <code>./start.sh dev setup-code</code> for the source stack. Start with empty databases and data volumes and give each installation its own sandbox resources.</p>
 <p>Check both services from the host.</p>
 <pre><code class="language-bash">curl -fsS http://localhost:8080/api/health
 curl -fsS http://localhost:8899/healthz
@@ -147,7 +147,7 @@ curl -fsS http://localhost:8899/healthz
 </tr>
 </tbody>
 </table></div>
-<p>Sandbox working files follow their own <a href="/en/help/sandbox-lifecycle/">save and restore policy</a>. Pause writes or take a consistent snapshot when backing up application data. If migrated attachments show <code>blob:</code> errors or return 404, check that the database and attachment directory came from the same backup.</p>
+<p>Sandbox working files follow their own <a href="/en/help/sandbox-lifecycle/">save and restore policy</a>. Pause writes or take a consistent snapshot when backing up application data. If restored attachments show <code>blob:</code> errors or return 404, check that the database and attachment directory came from the same backup.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/quick-start.md">Edit on GitHub</a></p>
       <nav class="doc-next" aria-label="Browse documentation">

@@ -99,6 +99,14 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>HTTP 监听端口</span></td>
 </tr>
+<tr id="option-platform-grasp-trusted-proxies">
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_TRUSTED_PROXIES</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.trusted_proxies</code></span></td>
+<td><span class="reference-label" aria-hidden="true">类型</span><span>IP/CIDR list</span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>127.0.0.1, ::1</code></span></td>
+<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>允许转发客户端 IP 的代理地址，环境变量用逗号分隔。YAML 空列表关闭转发头信任</span></td>
+</tr>
 <tr id="option-platform-grasp-deployment-mode">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_DEPLOYMENT_MODE</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.deployment_mode</code></span></td>
@@ -251,14 +259,6 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>敏感</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>注入所有沙箱的通用环境变量</span></td>
 </tr>
-<tr id="option-platform-grasp-agent-timeout-sec">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_AGENT_TIMEOUT_SEC</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>sandbox.agent_chat_timeout_seconds</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>integer</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>已废弃并忽略，Agent 回合不再有单轮总时限。节点总时限在画布节点上配置</span></td>
-</tr>
 <tr id="option-platform-grasp-chat-idle-sec">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_CHAT_IDLE_SEC</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>sandbox.chat_idle_timeout_seconds</code></span></td>
@@ -354,14 +354,6 @@
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>168h</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>会话有效期</span></td>
-</tr>
-<tr id="option-platform-grasp-auth-users">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_AUTH_USERS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>auth.users</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>YAML/JSON</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>敏感</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>静态账号数组。非本地部署必须显式配置</span></td>
 </tr>
 <tr id="option-platform-grasp-secrets-key">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SECRETS_KEY</code></span></td>

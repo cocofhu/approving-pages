@@ -140,7 +140,7 @@ solo_backup:
 <p>文件备份、校验失败时不删除原工作负载。E2B 遵循官方暂停和快照的可恢复性合同，保存失败不淘汰旧点；Grasp 不额外等待私有的上传/进程退出证明。存储故障与物理回收由 provider 处理，不保证未持久化数据能抵抗断电。</p>
 <p>删除失败会保存清理意图并重试。E2B 快照可能引用旧层，正在使用的快照、模板和 guest 引用的层不会删除，因此 <code>keep: 1</code> 不等于磁盘上只有一个文件。VM 已确认释放后不再占运行名额，剩余磁盘回收继续跟踪；不能只因控制面不再展示 guest 就认为磁盘已释放。</p>
 <h2 id="upgrade">升级与运维</h2>
-<p>升级会一次性迁移数据库中的旧分类容量设置，取较大值；已明确配置的新全局值优先。旧分类 TTL、最长保留、手动续期、周期备份间隔与恢复版本接口移除。配置文件改用上述字段，设置页保存的值优先于 YAML 默认值。降低上限不关闭正在工作的沙箱，只阻止超过配额的新建和恢复。</p>
+<p>配置文件改用上述字段，设置页保存的值优先于 YAML 默认值。降低上限不关闭正在工作的沙箱，只阻止超过配额的新建和恢复。</p>
 <p>标准 E2B 不需要私有扩展或定制 Dashboard。启用多份保留前须验证 provider 支持官方独立快照接口；不支持时会保存失败，不静默降为一份。已有自建增强部署先更新负责标准接口存储回收的 API 与迁移，再更新 gateway 和 Grasp。单节点 orchestrator 升级应安排无业务任务的维护窗口；测试使用独立沙箱，不能停止或删除业务沙箱来验证回收。具体合同见 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B 部署说明</a>。</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/sandbox-lifecycle.md">在 GitHub 编辑</a></p>

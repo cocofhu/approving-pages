@@ -99,6 +99,14 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>HTTP listen port</span></td>
 </tr>
+<tr id="option-platform-grasp-trusted-proxies">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_TRUSTED_PROXIES</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.trusted_proxies</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>IP/CIDR list</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>127.0.0.1, ::1</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Proxy IPs or CIDRs trusted to forward client IPs. Separate environment values with commas. An empty YAML list disables forwarded client IP headers</span></td>
+</tr>
 <tr id="option-platform-grasp-deployment-mode">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_DEPLOYMENT_MODE</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.deployment_mode</code></span></td>
@@ -251,14 +259,6 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Generic environment injected into every sandbox</span></td>
 </tr>
-<tr id="option-platform-grasp-agent-timeout-sec">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AGENT_TIMEOUT_SEC</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.agent_chat_timeout_seconds</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Deprecated and ignored: Agent turns no longer have a per-turn limit; set the node time limit on the canvas</span></td>
-</tr>
 <tr id="option-platform-grasp-chat-idle-sec">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_CHAT_IDLE_SEC</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.chat_idle_timeout_seconds</code></span></td>
@@ -354,14 +354,6 @@
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>168h</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Session lifetime</span></td>
-</tr>
-<tr id="option-platform-grasp-auth-users">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AUTH_USERS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>auth.users</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>YAML/JSON</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Static user array; required explicitly outside local mode</span></td>
 </tr>
 <tr id="option-platform-grasp-secrets-key">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SECRETS_KEY</code></span></td>

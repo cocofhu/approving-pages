@@ -225,29 +225,11 @@
 <td><span class="reference-label" aria-hidden="true">Default</span><span>Unset</span></td>
 <td><span class="reference-label" aria-hidden="true">Effect</span><span>Docker network to attach to.</span></td>
 </tr>
-<tr id="option-docker-nameprefix-shmsize">
-<td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>namePrefix</code> / <code>shmSize</code></span></td>
+<tr id="option-docker-shmsize">
+<td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>shmSize</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>sbx-</code> / <code>1g</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Effect</span><span>Container name prefix and shared memory size.</span></td>
-</tr>
-<tr id="option-docker-resources-default">
-<td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>resources.default</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span>CPU <code>0</code>、memory <code>0</code>、disk <code>0</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Effect</span><span>Used when the request omits resources. <code>0</code> means unlimited. Fields are <code>cpuCores</code>, <code>memoryMB</code>, and <code>diskGi</code>.</span></td>
-</tr>
-<tr id="option-docker-resources-max">
-<td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>resources.max</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span>CPU <code>8</code>、memory <code>16384</code>、disk <code>500</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Effect</span><span>Request limits. The Docker disk value does not create a storage quota.</span></td>
-</tr>
-<tr id="option-docker-profiles">
-<td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>profiles</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>{}</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Effect</span><span>Optional map of environment names to OCI images for named Grasp connections.</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>1g</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Effect</span><span>Shared memory size of sandbox containers.</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -285,12 +267,6 @@
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>SBGW_K8S_NAMESPACE</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>sandboxes</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Effect</span><span>Namespace for sandbox resources.</span></td>
-</tr>
-<tr id="option-kubernetes-nameprefix">
-<td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>namePrefix</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>sbx-</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Effect</span><span>Prefix used to name workloads.</span></td>
 </tr>
 <tr id="option-kubernetes-storageclass">
 <td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>storageClass</code></span></td>
@@ -376,12 +352,6 @@
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>SBGW_E2B_API_KEY</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span>Required</span></td>
 <td><span class="reference-label" aria-hidden="true">Effect</span><span>Provider API key. Prefer passing it through the environment.</span></td>
-</tr>
-<tr id="option-e2b-ownerid">
-<td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>ownerID</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>SBGW_E2B_OWNER_ID</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span>Required</span></td>
-<td><span class="reference-label" aria-hidden="true">Effect</span><span>Stable, unique deployment identifier for scoping resources.</span></td>
 </tr>
 <tr id="option-e2b-statedir">
 <td><span class="reference-label" aria-hidden="true">YAML key</span><span><code>stateDir</code></span></td>
