@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/gateway/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/gateway/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/en/help/" aria-current="true">Help center</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>Search docs</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/" aria-current="page">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/" aria-current="page">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>Browse documentation</summary>
       <nav aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/" aria-current="page">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/" aria-current="page">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -75,19 +80,17 @@
       <header class="doc-title"><h1>Connect a sandbox gateway</h1><p>Set gateway transport, choose a backend, configure preview exposure, and diagnose sandbox startup.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#connect">Connect Grasp and the gateway</a></li><li class="outline-level-2"><a href="#cloud">Connect a public-cloud sandbox</a></li><li class="outline-level-2"><a href="#preview">Configure app previews</a></li><li class="outline-level-2"><a href="#network">Check network reachability</a></li><li class="outline-level-2"><a href="#diagnose">Diagnose creation and restore</a></li></ul></details>
       <article class="doc-content"><h2 id="connect">Connect Grasp and the gateway</h2>
+<p><video class="doc-motion" src="/assets/help/video/transport-en.mp4" poster="/assets/help/video/transport-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: in direct mode Grasp dials sandbox endpoints; in gateway mode all data goes through the gateway's authenticated v2 channel." title="Animation: in direct mode Grasp dials sandbox endpoints; in gateway mode all data goes through the gateway's authenticated v2 channel."></video></p>
 <ol>
-<li>Configure the Docker, Kubernetes, or E2B gateway with its example. The gateway owns image, template, and resource selection.</li>
+<li>Configure the gateway with the <a href="/en/help/deploy-docker/">Docker</a>, <a href="/en/help/deploy-kubernetes/">Kubernetes</a>, or <a href="/en/help/deploy-e2b/">E2B</a> deployment tutorial. The gateway owns image, template, and resource selection.</li>
 <li>Set <code>sandbox.gateway_url</code> in Grasp and provide the matching gateway API key. Verify that gateway <code>/healthz</code> is ready.</li>
 <li>Select <code>sandbox.gateway_transport</code>. The default <code>direct</code> requires callers to reach the relevant endpoints. <code>gateway</code> sends traffic through the authenticated gateway and suits server-only endpoints. With multiple named connections, new sandboxes use the connection selected by <code>sandbox.default_gateway</code>. Existing sandboxes keep the connection they were created with.</li>
 </ol>
 <p>See the <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">deployment reference</a> and <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md">gateway contract</a> for connection and backend fields.</p>
 <h2 id="cloud">Connect a public-cloud sandbox</h2>
-<p>Grasp registers execution environments as named gateways. The repository ships E2B, Kubernetes, and Docker drivers. Each gateway deployment runs one driver, and a single Grasp control plane can register multiple gateways.</p>
-<ul>
-<li><strong>E2B-compatible services.</strong> Configure the provider’s <code>e2b.apiURL</code>, <code>e2b.sandboxURL</code>, credentials, and template in the E2B gateway. The template must include the Grasp bootstrap and reach the control plane to fetch its runtime bundle. See the <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B template and deployment guide</a>.</li>
-<li><strong>Other cloud sandbox APIs.</strong> Implement a gateway adapter that maps create, inspect, delete, and endpoint discovery to the provider’s API. The environment must support the Grasp runtime bootstrap and session endpoint. Private networks can use authenticated v2 transport. Check the required capabilities, then validate an actual create, connection, and cleanup. See the <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md#minimum-compatible-api">minimum gateway contract</a> and <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md#authenticated-tcp-transport-v2">data channel protocol</a>.</li>
-</ul>
+<p>Grasp registers execution environments as named gateways. Each gateway deployment runs one driver, and one Grasp can register several. E2B Cloud and compatible services use the <a href="/en/help/deploy-e2b/">E2B driver</a>; other cloud sandbox APIs need an adapter gateway that implements the minimum contract, see <a href="/en/help/deploy-cloud/">Public cloud sandboxes</a>.</p>
 <h2 id="preview">Configure app previews</h2>
+<p>This decides how previews reach the browser. For how an Agent registers a preview and how to annotate and share it, see <a href="/en/help/preview/">App preview and annotation</a>.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -116,7 +119,7 @@
 </table></div>
 <p>For production subdomains, use HTTPS and a root domain separate from the application. Treat a preview URL as an access credential. CDP and noVNC are proxied by the platform, with the raw ports kept on the service side. For desktop IDE access, see <a href="/en/help/local-ide/">Connect a local IDE</a>.</p>
 <h2 id="network">Check network reachability</h2>
-<p>Verify reachability from Grasp and from the sandbox. For Docker, check container DNS, host forwarding, and firewall rules. For Kubernetes, check pod DNS, network policies, and target ACLs. E2B applies its own private network access policy. Use the <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">deployment guide</a> to configure the required destinations.</p>
+<p>Verify reachability from Grasp and from the sandbox. For Docker, check container DNS, host forwarding, and firewall rules. For Kubernetes, check pod DNS, network policies, and target ACLs. E2B applies its own private network access policy. Use <a href="/en/help/deploy-e2b/#internal-network">E2B deployment</a> to configure the required destinations.</p>
 <h2 id="diagnose">Diagnose creation and restore</h2>
 <p>Start with the sandbox status in Solo or in the run detail, then check gateway logs. Missing templates, resource mismatches, failed repository access, and capacity waits can prevent readiness. Verify current settings with a new test sandbox. See <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a> for reclaim and restore and <a href="/en/help/troubleshooting/">Troubleshooting</a> for common failures.</p>
 </article>

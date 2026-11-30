@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafb">
+  <title>用 Docker 部署 · Grasp</title>
+  <meta name="description" content="在一台 Linux 主机上用 Compose 运行 Grasp 和 Docker 驱动网关，完成配置、启动、网络和验收。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/deploy-docker/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-docker/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-docker/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/deploy-docker/">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/js/locale.js" defer></script>
+  <script src="/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/help/configuration/">配置</a>
+        <a href="/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/en/help/deploy-docker/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/" aria-current="page">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/" aria-current="page">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
+      <header class="doc-title"><h1>用 Docker 部署</h1><p>在一台 Linux 主机上用 Compose 运行 Grasp 和 Docker 驱动网关，完成配置、启动、网络和验收。</p></header>
+      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#before">部署前确认</a></li><li class="outline-level-2"><a href="#config">1. 准备部署配置</a></li><li class="outline-level-2"><a href="#network">2. 配置网络与入口</a></li><li class="outline-level-2"><a href="#start">3. 校验、拉取并启动</a></li><li class="outline-level-2"><a href="#verify">4. 验收</a></li><li class="outline-level-2"><a href="#data">数据、升级与恢复</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-docker-zh.mp4" poster="/assets/help/video/deploy-docker-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：在仓库外写好 production.env，用同一组 Compose 参数校验、拉取并启动，健康检查通过；Grasp 与 Docker 网关同机 host 网络，网关经 docker.sock 创建沙箱容器；最后逐项验收终端、文件、Agent 往返、IDE、预览和 noVNC。" title="动画：在仓库外写好 production.env，用同一组 Compose 参数校验、拉取并启动，健康检查通过；Grasp 与 Docker 网关同机 host 网络，网关经 docker.sock 创建沙箱容器；最后逐项验收终端、文件、Agent 往返、IDE、预览和 noVNC。"></video></p>
+<p>Docker 驱动适合单台 Linux 主机：Grasp 和网关同机运行，沙箱是宿主 Docker 上的容器。只想本地体验时用<a href="/guide/quick-start/">快速开始</a>即可，下面是共享或生产部署的完整步骤。</p>
+<h2 id="before">部署前确认</h2>
+<ul>
+<li>Linux amd64 主机，装好 Git、Docker Engine 和 Compose v2，部署账号能访问 Docker socket。</li>
+<li>一个域名、TLS 反向代理，以及空间足够的持久磁盘。</li>
+<li>Grasp 和网关使用 <code>network_mode: host</code>，默认端口 8080 和 8899 不能被占用。</li>
+<li>网关挂载 <code>/var/run/docker.sock</code>，沙箱以 privileged 运行并支持 Docker in Docker。Docker socket 权限等同宿主管理员，这台主机只跑受信任的工作负载。</li>
+</ul>
+<h2 id="config">1. 准备部署配置</h2>
+<p>真实配置放在仓库外：</p>
+<pre><code class="language-bash">grasp_deploy_dir=&quot;$HOME/.config/grasp-deploy&quot;
+install -d -m 700 &quot;$grasp_deploy_dir&quot;
+cp sandbox-gateway/deploy/docker/compose.production.example.yaml \
+  &quot;$grasp_deploy_dir/compose.production.yaml&quot;
+umask 077
+</code></pre>
+<p>首次安装生成网关 key 和加密主密钥。<code>GRASP_SECRETS_KEY</code> 设好后不要再换，换掉会让已保存的凭据无法解密。</p>
+<pre><code class="language-bash">openssl rand -hex 32       # SANDBOX_GATEWAY_API_KEY
+openssl rand -base64 32    # GRASP_SECRETS_KEY
+</code></pre>
+<p>写入 <code>$grasp_deploy_dir/production.env</code>，替换所有占位值，然后 <code>chmod 600</code>：</p>
+<pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:4.0.4
+SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:4.0.4
+SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:4.0.4
+GRASP_PORT=8080
+GRASP_GATEWAY_PORT=8899
+SANDBOX_GATEWAY_API_KEY=REPLACE_WITH_GENERATED_GATEWAY_KEY
+GRASP_SECRETS_KEY=REPLACE_WITH_GENERATED_BASE64_KEY
+GRASP_TRUSTED_PROXIES=127.0.0.1,::1
+GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
+GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
+</code></pre>
+<ul>
+<li>三个镜像用同一次验收过的发布，生产环境固定到 digest。</li>
+<li><code>GRASP_TRUSTED_PROXIES</code> 填实际连接 Grasp 的反向代理 IP 或网段，示例适用于经回环地址转发的代理。不填时代理后的所有用户共用一份登录额度，见<a href="/help/security/#rate-limit">登录限流</a>。</li>
+<li>环境文件只是 Compose 的变量输入，不会自动进入容器。附带的 override 显式转发了上面这些变量；其他配置要加到服务的 <code>environment</code>，或挂载配置文件。</li>
+<li>沙箱镜像只传给网关。默认不限制沙箱的 CPU 和内存；需要限制时在网关 YAML 的 <code>docker.resources.default/max</code> 配置，Grasp 的内存覆盖保持 <code>0</code>。</li>
+</ul>
+<h2 id="network">2. 配置网络与入口</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GRASP_PUBLIC_ADVERTISE</code></td>
+<td>浏览器访问 Grasp 的地址，含协议和非默认端口</td>
+</tr>
+<tr>
+<td><code>GRASP_MCP_ADVERTISE</code></td>
+<td><strong>沙箱内部</strong>能访问的 Grasp 地址，用于下载运行时、MCP、模型和 Git 回连。容器里的 <code>127.0.0.1</code> 是容器自己</td>
+</tr>
+<tr>
+<td>Grasp → 网关</td>
+<td>同机 <code>http://127.0.0.1:8899</code>，两端 key 一致</td>
+</tr>
+<tr>
+<td>沙箱 → 内网</td>
+<td>容器 DNS、Docker 网络路由、宿主转发和目标服务的 ACL 都要放行</td>
+</tr>
+</tbody>
+</table></div>
+<p>反向代理对外提供 HTTPS，转发到 8080，保留原始 Host（含端口，例如 nginx 的 <code>proxy_set_header Host $http_host</code>）和 WebSocket Upgrade，并按长连接设置超时。预览走 <code>/preview/...</code>，不需要单独的预览域名。用宿主防火墙把 8080 限制为只接受反向代理和沙箱回连，不要公开 Docker socket、网关、CDP 或 noVNC。</p>
+<h2 id="start">3. 校验、拉取并启动</h2>
+<p>在仓库根目录用同一组 Compose 参数执行全部操作：</p>
+<pre><code class="language-bash">grasp_compose=(docker compose --project-name grasp \
+  --env-file &quot;$grasp_deploy_dir/production.env&quot; \
+  -f compose.release.yaml -f &quot;$grasp_deploy_dir/compose.production.yaml&quot;)
+&quot;${grasp_compose[@]}&quot; config --quiet
+&quot;${grasp_compose[@]}&quot; pull
+docker pull ghcr.io/cocofhu/universal-sandbox:4.0.4
+&quot;${grasp_compose[@]}&quot; up -d
+&quot;${grasp_compose[@]}&quot; ps
+curl --fail --silent http://127.0.0.1:8080/api/health
+curl --fail --silent http://127.0.0.1:8899/healthz
+</code></pre>
+<p>服务就绪后签发安装码，在网页填入安装码、用户名和密码创建首位管理员：</p>
+<pre><code class="language-bash">&quot;${grasp_compose[@]}&quot; exec -T grasp /app/grasp-server setup-code
+</code></pre>
+<p>安装码 30 分钟内有效。全新实例要用空数据库、空的应用和网关数据卷。<code>config --quiet</code> 只校验，不打印展开后的密钥。数据仍在仓库根目录的 <code>.localdata</code>。之后不要再用不带这份 override 的 <code>./start.sh</code> 管理这套服务。</p>
+<h2 id="verify">4. 验收</h2>
+<p>健康检查只说明进程在响应。登录 Grasp，配置模型和 Git 凭据，创建一个测试会话，逐项确认：</p>
+<ul>
+<li>沙箱启动，终端能执行命令，文件在会话之间保留；</li>
+<li>Agent 与 MCP 往返成功；</li>
+<li>IDE 的 HTTP 和 WebSocket、注册的应用预览、noVNC 桌面都能打开。</li>
+</ul>
+<p>在沙箱终端里检查内网目标，例如：</p>
+<pre><code class="language-bash">getent hosts git.internal.example.com
+curl --connect-timeout 5 --max-time 15 -I https://git.internal.example.com
+</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网关返回 401</td>
+<td>两端 API key、<code>gateway</code> transport</td>
+</tr>
+<tr>
+<td>多人同时登录返回 429</td>
+<td><code>GRASP_TRUSTED_PROXIES</code> 和代理设置的客户端 IP 头</td>
+</tr>
+<tr>
+<td>容器反复退出、运行时下载失败</td>
+<td>网关和沙箱日志，沙箱到 <code>GRASP_MCP_ADVERTISE</code> 的 DNS、路由和 TLS</td>
+</tr>
+<tr>
+<td>UI 正常，终端、IDE 或 noVNC 断开</td>
+<td>反向代理的 WebSocket、超时和 Host</td>
+</tr>
+<tr>
+<td>预览空白</td>
+<td>应用监听 <code>0.0.0.0</code>、端口已登记、页面使用相对路径</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data">数据、升级与恢复</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grasp 数据库（含账号）</td>
+<td><code>.localdata/db/</code></td>
+</tr>
+<tr>
+<td>附件和应用数据</td>
+<td><code>.localdata/app-data/</code></td>
+</tr>
+<tr>
+<td>网关沙箱清单</td>
+<td><code>.localdata/gateway/</code></td>
+</tr>
+<tr>
+<td>密钥与部署参数</td>
+<td>仓库外的 <code>production.env</code> 和 override</td>
+</tr>
+<tr>
+<td>沙箱内未提交的文件</td>
+<td>沙箱容器的可写层，<strong>不在</strong> <code>.localdata</code> 里</td>
+</tr>
+</tbody>
+</table></div>
+<p>备份时先停新任务、暂停写入，再成套备份三个数据目录和部署配置。Grasp 的停止和回收可能销毁容器，不能把界面上的停止当成备份，沙箱文件要通过 Git 或下载另行保存。升级时先保存备份和旧镜像 digest，再执行同一组 <code>pull</code> 和 <code>up -d</code>；新增环境变量要重建容器，<code>restart</code> 不会加载。存储与备份的细节见<a href="/help/storage/">存储与备份</a>。</p>
+<p>完整说明见仓库中的 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/docker/README.md">Docker 部署指南</a>。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/deploy-docker.md">在 GitHub 编辑</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/help/security/"><span>上一篇</span><strong>账号与安全</strong></a><a href="/help/deploy-kubernetes/"><span>下一篇</span><strong>Kubernetes 部署</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#before">部署前确认</a></li><li class="outline-level-2"><a href="#config">1. 准备部署配置</a></li><li class="outline-level-2"><a href="#network">2. 配置网络与入口</a></li><li class="outline-level-2"><a href="#start">3. 校验、拉取并启动</a></li><li class="outline-level-2"><a href="#verify">4. 验收</a></li><li class="outline-level-2"><a href="#data">数据、升级与恢复</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/help/">帮助中心</a>
+        <a href="/guide/quick-start/">快速开始</a>
+        <a href="/help/configuration/">配置参考</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置名或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

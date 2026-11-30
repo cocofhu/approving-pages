@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafb">
+  <title>用 Kubernetes 部署 · Grasp</title>
+  <meta name="description" content="在集群中部署 Grasp 和 Kubernetes 驱动网关，沙箱运行在独立命名空间，包含 RBAC、密钥、入口、网络和验收。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/deploy-kubernetes/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-kubernetes/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-kubernetes/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/deploy-kubernetes/">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/js/locale.js" defer></script>
+  <script src="/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/help/configuration/">配置</a>
+        <a href="/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/en/help/deploy-kubernetes/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/" aria-current="page">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/" aria-current="page">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
+      <header class="doc-title"><h1>用 Kubernetes 部署</h1><p>在集群中部署 Grasp 和 Kubernetes 驱动网关，沙箱运行在独立命名空间，包含 RBAC、密钥、入口、网络和验收。</p></header>
+      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#before">部署前确认</a></li><li class="outline-level-2"><a href="#manifests">1. 改好清单</a></li><li class="outline-level-2"><a href="#rbac">2. 先建权限，再建密钥</a></li><li class="outline-level-2"><a href="#deploy">3. 部署与入口</a></li><li class="outline-level-2"><a href="#network">4. 网络</a></li><li class="outline-level-2"><a href="#verify">5. 验收</a></li><li class="outline-level-2"><a href="#data">数据与升级</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-k8s-zh.mp4" poster="/assets/help/video/deploy-k8s-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：改好 stack.example.yaml，先 apply RBAC 并用 kubectl auth can-i 核对，再部署控制面并等待 rollout；控制面在 grasp-system，网关用 ServiceAccount 在 grasp-sandboxes 创建沙箱 Pod 和 PVC；最后逐项验收。" title="动画：改好 stack.example.yaml，先 apply RBAC 并用 kubectl auth can-i 核对，再部署控制面并等待 rollout；控制面在 grasp-system，网关用 ServiceAccount 在 grasp-sandboxes 创建沙箱 Pod 和 PVC；最后逐项验收。"></video></p>
+<p>示例部署由三部分组成：控制面命名空间 <code>grasp-system</code> 中的 Grasp 和网关，沙箱命名空间 <code>grasp-sandboxes</code>，以及可选的 Ingress。这是单副本 SQLite 基线，用 <code>Recreate</code> 更新，不提供高可用；不能只调高 replicas 或把 SQLite 放到 NFS 上当作多副本。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rbac.example.yaml</code></td>
+<td>两个命名空间、ServiceAccount 和限定作用域的 RBAC</td>
+</tr>
+<tr>
+<td><code>stack.example.yaml</code></td>
+<td>两个服务的 ConfigMap、PVC、Deployment 和 ClusterIP Service</td>
+</tr>
+<tr>
+<td><code>ingress.example.yaml</code></td>
+<td>可选的 HTTPS 入口，需要已有 Ingress controller 和证书</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="before">部署前确认</h2>
+<pre><code class="language-bash">kubectl get nodes -L kubernetes.io/arch
+kubectl get storageclass
+kubectl get ingressclass
+</code></pre>
+<ul>
+<li>发布镜像是 Linux amd64。沙箱 Pod 不带 nodeSelector，能调度沙箱的节点也必须是 amd64。</li>
+<li>需要支持 <code>ReadWriteOnce</code> 的 StorageClass，控制面两个 PVC 和每个沙箱 PVC 都要用。</li>
+<li>沙箱是 privileged 容器，<code>grasp-sandboxes</code> 的 Pod Security 标签和准入策略必须允许。它不能用来隔离互不信任的租户。</li>
+<li>私有镜像仓库时，两个命名空间各自创建拉取 Secret，不能跨命名空间引用；沙箱那份填到网关的 <code>kubernetes.imagePullSecret</code>。</li>
+</ul>
+<h2 id="manifests">1. 改好清单</h2>
+<pre><code class="language-bash">grasp_k8s_dir=&quot;$HOME/.config/grasp-k8s&quot;
+install -d -m 700 &quot;$grasp_k8s_dir&quot;
+cp sandbox-gateway/deploy/k8s/*.example.yaml &quot;$grasp_k8s_dir/&quot;
+</code></pre>
+<p>替换域名、Ingress class、镜像 digest、存储类和容量。<code>stack.example.yaml</code> 里最关键的几项：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>示例值与含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.public_advertise</code></td>
+<td><code>https://grasp.example.com</code>，浏览器实际访问的入口</td>
+</tr>
+<tr>
+<td><code>server.mcp_advertise</code></td>
+<td><code>http://grasp.grasp-system.svc.cluster.local:8080</code>，沙箱 Pod 回连 Grasp</td>
+</tr>
+<tr>
+<td><code>server.trusted_proxies</code></td>
+<td><code>192.0.2.0/24</code> 是占位值，换成 Ingress controller Pod 连接 Grasp 时所在的网段。Pod IP 会变，不要只填单个 <code>/32</code>；只用直连时填 <code>[]</code></td>
+</tr>
+<tr>
+<td><code>sandbox.gateway_url</code></td>
+<td><code>http://sandbox-gateway.grasp-system.svc.cluster.local:8080</code></td>
+</tr>
+<tr>
+<td><code>sandbox.gateway_transport</code></td>
+<td><code>gateway</code>，由网关转发沙箱连接，不要求直连 Pod IP</td>
+</tr>
+<tr>
+<td><code>kubernetes.enableLoadBalancer</code></td>
+<td><code>false</code>，沙箱只需要 ClusterIP，不为每个沙箱申请外部 IP</td>
+</tr>
+</tbody>
+</table></div>
+<p>镜像和资源只在网关配置：<code>kubernetes.image</code>，以及 <code>kubernetes.resources.default/max</code>（默认 2 CPU / 4096 MiB / 25 GiB，上限 8 CPU / 16384 MiB / 500 GiB）。Grasp 不配镜像，<code>sandbox_memory_mb: 0</code> 跟随网关。</p>
+<h2 id="rbac">2. 先建权限，再建密钥</h2>
+<pre><code class="language-bash">kubectl apply -f &quot;$grasp_k8s_dir/rbac.example.yaml&quot;
+kubectl auth can-i create deployments.apps -n grasp-sandboxes \
+  --as=system:serviceaccount:grasp-system:sandbox-gateway
+kubectl auth can-i get pods --subresource=log -n grasp-sandboxes \
+  --as=system:serviceaccount:grasp-system:sandbox-gateway
+</code></pre>
+<p>两条都应返回 <code>yes</code>。网关只拿到沙箱命名空间内 Deployment、Service、Secret、PVC 的管理权和 Pod 的读取权，不要给它 <code>cluster-admin</code>。</p>
+<p>首次安装生成密钥（迁移时从备份恢复原加密主密钥，不要重新生成）：</p>
+<pre><code class="language-bash">(
+  set -eC
+  umask 077
+  openssl rand -hex 32 &gt; &quot;$grasp_k8s_dir/gateway-api-key&quot;
+  openssl rand -base64 32 &gt; &quot;$grasp_k8s_dir/secrets-key&quot;
+)
+</code></pre>
+<p>去掉 key 文件末尾的换行后创建 Secret：</p>
+<pre><code class="language-bash">kubectl -n grasp-system create secret generic grasp-secrets \
+  --from-file=gateway-api-key=&quot;$grasp_k8s_dir/gateway-api-key&quot; \
+  --from-file=secrets-key=&quot;$grasp_k8s_dir/secrets-key&quot;
+</code></pre>
+<h2 id="deploy">3. 部署与入口</h2>
+<pre><code class="language-bash">kubectl apply --dry-run=server -f &quot;$grasp_k8s_dir/stack.example.yaml&quot;
+kubectl apply -f &quot;$grasp_k8s_dir/stack.example.yaml&quot;
+kubectl -n grasp-system rollout status deployment/sandbox-gateway --timeout=5m
+kubectl -n grasp-system rollout status deployment/grasp --timeout=5m
+kubectl apply -f &quot;$grasp_k8s_dir/ingress.example.yaml&quot;
+curl --fail --silent https://grasp.example.com/api/health
+</code></pre>
+<p>Grasp 就绪后签发安装码，在网页用它创建首位管理员（30 分钟内有效）：</p>
+<pre><code class="language-bash">kubectl -n grasp-system exec deployment/grasp -- /app/grasp-server setup-code
+</code></pre>
+<p>全新部署使用空 PVC、各自的数据库和独立的沙箱命名空间。控制面两个 PVC 应为 <code>Bound</code>；沙箱 PVC 在首次创建沙箱时才申请。Ingress 要支持 WebSocket Upgrade、长连接超时和附件大小，并保留含端口的 Host。只暴露 Grasp，网关、CDP、noVNC 保持在集群内部。</p>
+<h2 id="network">4. 网络</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>需要放行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingress → Grasp</td>
+<td>TCP 8080，HTTP 和 WebSocket</td>
+</tr>
+<tr>
+<td>Grasp → 网关</td>
+<td>TCP 8080，控制 API 和 v2 WebSocket</td>
+</tr>
+<tr>
+<td>网关 → Kubernetes API</td>
+<td>集群 API 地址，通常 443</td>
+</tr>
+<tr>
+<td>网关 → 沙箱</td>
+<td>SSH 22、会话 8765、IDE 8744、CDP 9222、noVNC 6080 和登记的应用端口</td>
+</tr>
+<tr>
+<td>沙箱 → Grasp</td>
+<td><code>mcp_advertise</code> 的 8080</td>
+</tr>
+<tr>
+<td>各 Pod → DNS 与依赖</td>
+<td>集群 DNS 的 53，以及 Git、模型和代理服务</td>
+</tr>
+</tbody>
+</table></div>
+<p>集群默认拒绝时按这张表补齐 NetworkPolicy。Pod 能否访问内网取决于 Pod DNS、CNI 路由、NetworkPolicy、节点防火墙和目标 ACL；节点能访问不代表 Pod 能访问。</p>
+<h2 id="verify">5. 验收</h2>
+<pre><code class="language-bash">kubectl -n grasp-sandboxes get deployments,pods,pvc,services
+kubectl -n grasp-system logs deployment/sandbox-gateway --tail=100
+</code></pre>
+<p>在 Grasp 里配置模型和 Git 凭据，创建测试会话。沙箱 PVC <code>Bound</code>、Pod <code>Running</code> 后，实测终端、文件、Agent 与 MCP 往返、IDE WebSocket、应用预览和 noVNC。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建资源或读日志 <code>forbidden</code></td>
+<td>网关 ServiceAccount 和 RoleBinding</td>
+</tr>
+<tr>
+<td>PVC <code>Pending</code></td>
+<td>StorageClass、CSI Events、配额和节点拓扑</td>
+</tr>
+<tr>
+<td>Pod 被准入拒绝</td>
+<td>沙箱命名空间是否允许 privileged</td>
+</tr>
+<tr>
+<td><code>ImagePullBackOff</code>、<code>exec format error</code></td>
+<td>拉取 Secret、镜像和节点架构</td>
+</tr>
+<tr>
+<td>引导超时</td>
+<td>沙箱到 Grasp Service 的 DNS 和网络策略</td>
+</tr>
+<tr>
+<td>多人同时登录返回 429</td>
+<td><code>server.trusted_proxies</code> 和 Ingress 设置的客户端 IP 头</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data">数据与升级</h2>
+<p>网关的 <strong>Stop</strong> 把沙箱缩容到 0 并保留 PVC；<strong>Destroy</strong> 删除该沙箱的 Deployment、Service、Secret 和 PVC。Grasp 的停止和空闲回收可能调用 Destroy。删除命名空间会连 PVC 一起删除，不能用来重启。</p>
+<p>升级前停新任务、暂停写入，备份两个控制面 PVC、需要保留的沙箱卷、ConfigMap、Secret 和镜像 digest。ConfigMap 或 Secret 改动后要 <code>kubectl rollout restart</code>。恢复时保持 <code>orphanGC.enabled: false</code>，确认数据库和集群资源一致后再打开，避免误删沙箱。</p>
+<p>完整说明见仓库中的 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/k8s/README.md">Kubernetes 部署指南</a>。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/deploy-kubernetes.md">在 GitHub 编辑</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/help/deploy-docker/"><span>上一篇</span><strong>Docker 部署</strong></a><a href="/help/deploy-e2b/"><span>下一篇</span><strong>E2B 部署</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#before">部署前确认</a></li><li class="outline-level-2"><a href="#manifests">1. 改好清单</a></li><li class="outline-level-2"><a href="#rbac">2. 先建权限，再建密钥</a></li><li class="outline-level-2"><a href="#deploy">3. 部署与入口</a></li><li class="outline-level-2"><a href="#network">4. 网络</a></li><li class="outline-level-2"><a href="#verify">5. 验收</a></li><li class="outline-level-2"><a href="#data">数据与升级</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/help/">帮助中心</a>
+        <a href="/guide/quick-start/">快速开始</a>
+        <a href="/help/configuration/">配置参考</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置名或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

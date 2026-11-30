@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafb">
+  <title>应用预览、标注与页面操作 · Grasp</title>
+  <meta name="description" content="Agent 如何登记预览，如何在预览里点选元素提交反馈、允许 Agent 操作页面、用 Live 比较候选，以及分享给访客。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/preview/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/preview/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/preview/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/preview/">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/js/locale.js" defer></script>
+  <script src="/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/help/configuration/">配置</a>
+        <a href="/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/en/help/preview/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/" aria-current="page">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/" aria-current="page">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
+      <header class="doc-title"><h1>应用预览、标注与页面操作</h1><p>Agent 如何登记预览，如何在预览里点选元素提交反馈、允许 Agent 操作页面、用 Live 比较候选，以及分享给访客。</p></header>
+      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#register">Agent 登记预览</a></li><li class="outline-level-2"><a href="#open">打开预览</a></li><li class="outline-level-2"><a href="#annotate">点选元素并提交反馈</a></li><li class="outline-level-2"><a href="#page-control">允许 Agent 操作页面</a></li><li class="outline-level-2"><a href="#live">Live：先看三个候选再采用</a></li><li class="outline-level-2"><a href="#share">分享给访客</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/preview-zh.mp4" poster="/assets/help/video/preview-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Agent 用 set_preview 登记前端端口，用户在预览里点选按钮写下反馈发给 Agent，Agent 修改后预览刷新；打开「允许 Agent 操作页面」后 Agent 自己点击切换深色模式；开启 Live 后页面上出现三个候选，选中第二个采用。" title="动画：Agent 用 set_preview 登记前端端口，用户在预览里点选按钮写下反馈发给 Agent，Agent 修改后预览刷新；打开「允许 Agent 操作页面」后 Agent 自己点击切换深色模式；开启 Live 后页面上出现三个候选，选中第二个采用。"></video></p>
+<h2 id="register">Agent 登记预览</h2>
+<p>Agent 在沙箱里启动前端服务后，用 grasp-tool 的 <code>set_preview</code> 登记要给人看的页面。只有在能力声明里授予了这个工具的 Agent 才能调用，Solo、澄清、自动运行和复审都可以用。</p>
+<ul>
+<li>参数是 <code>port</code>（沙箱内的端口）或 <code>url</code>（外部 <code>http(s)</code> 地址），二选一，<code>label</code> 是界面上显示的名称。</li>
+<li>服务建议后台启动并监听 <code>0.0.0.0:$PREVIEW_PORT</code>，这是平台预先映射的对外端口。项目端口改不了时也可以登记它自己的端口，平台会把 <code>$PREVIEW_PORT</code> 接过去并注入取点脚本，同时校验端口可达。</li>
+<li>已部署的环境直接登记 <code>url</code>，不必在沙箱里再起反向代理。</li>
+<li>每个沙箱同时只有一个活动预览，再次登记会替换当前预览。</li>
+<li>只登记前端页面。后端 API 或数据库端口由页面自己调用，登记它们反而会让前端失去取点；沙箱自带服务的端口会被拒绝。</li>
+<li>登记端口后，沙箱桌面里的浏览器会切到这个页面，Agent 也可以用 <code>chrome-devtools</code> MCP 在同一个浏览器里自测。</li>
+<li>外部 URL 由浏览器直接在 iframe 打开，平台不做探测；跨域站点无法取点标注。</li>
+</ul>
+<p>需要展示一份 HTML 产物而不是运行中的服务时，Agent 用 <code>set_artifact_preview</code> 把产物钉到预览区。只想在提问卡片里并排比较几个选项时，用提问卡片的 HTML 示例即可。</p>
+<h2 id="open">打开预览</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预览面板</td>
+<td>在 Solo 或运行详情里直接打开，旁边就是对话</td>
+</tr>
+<tr>
+<td>新标签打开</td>
+<td>从界面上的链接或「新标签打开」进入，会带上对话抽屉和取点；手动输入地址打开时没有这两样，需要从界面重新打开</td>
+</tr>
+<tr>
+<td>沙箱桌面</td>
+<td>经 noVNC 看沙箱里的整块屏幕。默认只观看，点画面接管；Agent 运行中接管会暂停它的键鼠操作，点「交还」后继续。首次启动要在沙箱里拉起浏览器，约 30–60 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>预览怎样暴露给浏览器（路径代理、子域名或只给桌面）由部署配置决定，见<a href="/help/gateway/#preview">网关与预览</a>。远程桌面的粘贴方式见<a href="/guide/concepts/#desktop-clipboard">核心概念</a>。</p>
+<h2 id="annotate">点选元素并提交反馈</h2>
+<ol>
+<li>在预览里点「取点」，鼠标移到页面上会高亮元素，点击选中。</li>
+<li>在弹出的反馈框写下问题，按 <code>Ctrl/⌘ + Enter</code> 或点提交。</li>
+<li>反馈连同元素的位置和自动截图一起发给 Agent，出现在对话里；Agent 改完后预览直接刷新。</li>
+</ol>
+<p>有些反馈入口要求先点选元素才能提交。如果提示窗口未就绪，等预览铺满后再取点。</p>
+<h2 id="page-control">允许 Agent 操作页面</h2>
+<p>在对话抽屉打开「允许 Agent 操作页面」后，Agent 可以用 <code>page_state</code> 读取页面，用 <code>page_click</code>、<code>page_input</code>、<code>page_select</code>、<code>page_scroll</code> 点击、输入、选择和滚动，用来复现问题或自测流程。</p>
+<ul>
+<li>Agent 读到的页面内容会出现在会话里，其他参与者也能看到，建议用测试账号。</li>
+<li>命令只发给发起这一轮的人打开的那个预览页。预览页不在前台时暂停；在另一个标签页打开后，控制会转过去。</li>
+<li>提示脚本版本过旧时，重启预览即可。</li>
+</ul>
+<h2 id="live">Live：先看三个候选再采用</h2>
+<p>开启 Live 后发送界面需求（最多 2000 字），Agent 会在预览页上为目标区域生成 3 个候选方案。在预览页切换、采用或放弃候选：</p>
+<ul>
+<li>已有候选时继续发送，会在当前候选上细化，或采用当前版本；</li>
+<li>停在原版时发送，会放弃现有候选并重新生成；</li>
+<li>关闭 Live 不会删除已有候选。</li>
+</ul>
+<h2 id="share">分享给访客</h2>
+<p>预览可以生成分享链接，知道链接的人不用登录就能打开当前应用和聊天，有效期 24 小时，再次生成同类型链接会替换上一个。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>访客进入</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主会话</td>
+<td>能看到对话历史、思考和工具调用，并在同一个会话里发消息、停止回复和切换模型，会影响其他参与者。思考中可能含文件路径或代码片段</td>
+</tr>
+<tr>
+<td>独立会话</td>
+<td>访客从空白对话开始，消息不进入主会话，仍在同一个应用和工作区里协作</td>
+</tr>
+</tbody>
+</table></div>
+<p>访客最多添加 16 个附件，总大小不超过 50 MiB。复制链接前，确认是从对方能访问的 Grasp 地址打开的；<code>localhost</code> 链接只在本机可用。门禁的临时审批链接见<a href="/help/security/#preview-links">账号与安全</a>。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/preview.md">在 GitHub 编辑</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/help/repositories/"><span>上一篇</span><strong>仓库与 Git 授权</strong></a><a href="/help/settings/"><span>下一篇</span><strong>常规设置</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#register">Agent 登记预览</a></li><li class="outline-level-2"><a href="#open">打开预览</a></li><li class="outline-level-2"><a href="#annotate">点选元素并提交反馈</a></li><li class="outline-level-2"><a href="#page-control">允许 Agent 操作页面</a></li><li class="outline-level-2"><a href="#live">Live：先看三个候选再采用</a></li><li class="outline-level-2"><a href="#share">分享给访客</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/help/">帮助中心</a>
+        <a href="/guide/quick-start/">快速开始</a>
+        <a href="/help/configuration/">配置参考</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置名或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

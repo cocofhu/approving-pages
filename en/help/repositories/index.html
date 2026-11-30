@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/repositories/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/repositories/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/en/help/" aria-current="true">Help center</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>Search docs</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/" aria-current="page">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/" aria-current="page">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>Browse documentation</summary>
       <nav aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/" aria-current="page">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/" aria-current="page">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -73,8 +78,9 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Repositories and Git access</h1><p>Register repositories, configure private clone and push access, and verify branches and commit identity.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#register">Register a repository</a></li><li class="outline-level-2"><a href="#at-runtime">What happens at runtime</a></li><li class="outline-level-2"><a href="#github-login">Sign in with GitHub</a></li></ul></details>
-      <article class="doc-content"><h2 id="register">Register a repository</h2>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#register">Register a repository</a></li><li class="outline-level-2"><a href="#at-runtime">What happens at runtime</a></li><li class="outline-level-3"><a href="#injection">How access reaches the sandbox</a></li><li class="outline-level-2"><a href="#github-login">Sign in with GitHub</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/gitauth-en.mp4" poster="/assets/help/video/gitauth-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: a GitHub token and an SSH key are saved in Settings and two repositories registered. When the sandbox starts, the token and key go into a root-only credential directory and Git and gh pick an identity per repository URL. Both repositories clone into the workspace with their own commit identity, and the Agent runs git push and gh pr create to open a PR." title="Animation: a GitHub token and an SSH key are saved in Settings and two repositories registered. When the sandbox starts, the token and key go into a root-only credential directory and Git and gh pick an identity per repository URL. Both repositories clone into the workspace with their own commit identity, and the Agent runs git push and gh pr create to open a PR."></video></p>
+<h2 id="register">Register a repository</h2>
 <ol>
 <li>Save a GitHub or GitLab token or an SSH key in Settings → Credentials. For GitHub and GitLab, choose the official host or a self-hosted domain. For SSH, configure the trusted host too.</li>
 <li>Add a record in Settings → Repositories. Enter the clone URL and select a credential for its protocol and host. A public repository can be registered without a credential.</li>
@@ -117,6 +123,14 @@
 git config --get user.name
 git config --get user.email
 </code></pre>
+<h3 id="injection">How access reaches the sandbox</h3>
+<p>Each time a sandbox starts or resumes, it first clears the credentials, gh / glab logins and Git user settings left by the previous node, then writes them again for this run’s repositories:</p>
+<ul>
+<li>Tokens, SSH keys and known_hosts go to <code>~/.grasp/git-credentials/</code>, with mode 700 on the directory and 600 on files. There are no global token environment variables in the sandbox.</li>
+<li>Git’s <code>credential.helper</code> and <code>core.sshCommand</code> point at one helper, and <code>gh</code> and <code>glab</code> are configured by the same rules. Each request picks exactly one identity by repository URL: an <strong>exact repository URL</strong> match first, then a <strong>host</strong> match, then an SSH key with no host scope. A failed authentication never retries with another account.</li>
+<li>SSH requires known_hosts; unknown hosts are never accepted automatically. HTTPS token injection isn’t supported for hosts such as Gitea or Bitbucket, so use SSH there.</li>
+<li>Repositories clone into <code>&lt;workspace&gt;/&lt;repository name&gt;/</code>, and the commit name and email go into each repository’s own Git config, so repositories in one sandbox can sign commits differently.</li>
+</ul>
 <p>For a failed clone, check the clone URL, credential host and protocol, and repository permissions. After updating a credential, follow the session prompt to reopen or retry initialization.</p>
 <h2 id="github-login">Sign in with GitHub</h2>
 <p>An admin can enable <strong>Device Flow</strong> on their GitHub OAuth App, provide its Client ID through <code>github.oauth_client_id</code> or <code>GRASP_GITHUB_OAUTH_CLIENT_ID</code>, and restart Grasp. See <a href="/en/help/configuration/#secrets">Deployment configuration</a>.</p>
@@ -124,10 +138,10 @@ git config --get user.email
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/repositories.md">Edit on GitHub</a></p>
       <nav class="doc-next" aria-label="Browse documentation">
-    <a href="/en/help/agents-models/"><span>Previous</span><strong>Model groups and agents</strong></a><a href="/en/help/settings/"><span>Next</span><strong>General settings</strong></a>
+    <a href="/en/help/agent-studio/"><span>Previous</span><strong>Agent Studio</strong></a><a href="/en/help/preview/"><span>Next</span><strong>App preview and annotation</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#register">Register a repository</a></li><li class="outline-level-2"><a href="#at-runtime">What happens at runtime</a></li><li class="outline-level-2"><a href="#github-login">Sign in with GitHub</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#register">Register a repository</a></li><li class="outline-level-2"><a href="#at-runtime">What happens at runtime</a></li><li class="outline-level-3"><a href="#injection">How access reaches the sandbox</a></li><li class="outline-level-2"><a href="#github-login">Sign in with GitHub</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

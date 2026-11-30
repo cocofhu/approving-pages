@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafb">
+  <title>Deploy with Kubernetes · Grasp</title>
+  <meta name="description" content="Deploy Grasp and the Kubernetes gateway in a cluster with sandboxes in their own namespace, covering RBAC, secrets, ingress, networking and acceptance.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/deploy-kubernetes/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-kubernetes/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-kubernetes/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/deploy-kubernetes/">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/js/locale.js" defer></script>
+  <script src="/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/en/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
+        <a href="/en/help/" aria-current="true">Help center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/help/deploy-kubernetes/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/" aria-current="page">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
+      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/" aria-current="page">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Deploy with Kubernetes</h1><p>Deploy Grasp and the Kubernetes gateway in a cluster with sandboxes in their own namespace, covering RBAC, secrets, ingress, networking and acceptance.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#before">Before you start</a></li><li class="outline-level-2"><a href="#manifests">1. Edit the manifests</a></li><li class="outline-level-2"><a href="#rbac">2. Permissions first, then secrets</a></li><li class="outline-level-2"><a href="#deploy">3. Deploy and expose</a></li><li class="outline-level-2"><a href="#network">4. Networking</a></li><li class="outline-level-2"><a href="#verify">5. Acceptance</a></li><li class="outline-level-2"><a href="#data">Data and upgrades</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-k8s-en.mp4" poster="/assets/help/video/deploy-k8s-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: stack.example.yaml is edited, RBAC is applied and checked with kubectl auth can-i, then the control plane is deployed and rolled out. The control plane runs in grasp-system and the gateway's ServiceAccount creates sandbox Pods and PVCs in grasp-sandboxes. Finally each item is checked." title="Animation: stack.example.yaml is edited, RBAC is applied and checked with kubectl auth can-i, then the control plane is deployed and rolled out. The control plane runs in grasp-system and the gateway's ServiceAccount creates sandbox Pods and PVCs in grasp-sandboxes. Finally each item is checked."></video></p>
+<p>The example has three parts: Grasp and the gateway in the control-plane namespace <code>grasp-system</code>, the sandbox namespace <code>grasp-sandboxes</code>, and an optional Ingress. It is a single-replica SQLite baseline updated with <code>Recreate</code>, without high availability; raising replicas or putting SQLite on NFS does not make it multi-replica.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rbac.example.yaml</code></td>
+<td>Both namespaces, ServiceAccounts and scoped RBAC</td>
+</tr>
+<tr>
+<td><code>stack.example.yaml</code></td>
+<td>ConfigMaps, PVCs, Deployments and ClusterIP Services for both services</td>
+</tr>
+<tr>
+<td><code>ingress.example.yaml</code></td>
+<td>Optional HTTPS ingress; needs an Ingress controller and certificate</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="before">Before you start</h2>
+<pre><code class="language-bash">kubectl get nodes -L kubernetes.io/arch
+kubectl get storageclass
+kubectl get ingressclass
+</code></pre>
+<ul>
+<li>Release images are Linux amd64. Sandbox Pods carry no nodeSelector, so nodes that can run sandboxes must be amd64 too.</li>
+<li>You need a StorageClass with <code>ReadWriteOnce</code>, used by both control-plane PVCs and every sandbox PVC.</li>
+<li>Sandboxes are privileged containers, so the Pod Security labels and admission policies of <code>grasp-sandboxes</code> must allow them. This is not isolation for mutually untrusted tenants.</li>
+<li>With a private registry, create a pull Secret in each namespace; they can’t reference each other. Put the sandbox one in the gateway’s <code>kubernetes.imagePullSecret</code>.</li>
+</ul>
+<h2 id="manifests">1. Edit the manifests</h2>
+<pre><code class="language-bash">grasp_k8s_dir=&quot;$HOME/.config/grasp-k8s&quot;
+install -d -m 700 &quot;$grasp_k8s_dir&quot;
+cp sandbox-gateway/deploy/k8s/*.example.yaml &quot;$grasp_k8s_dir/&quot;
+</code></pre>
+<p>Replace the domain, Ingress class, image digests, storage class and sizes. The key settings in <code>stack.example.yaml</code>:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Example and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.public_advertise</code></td>
+<td><code>https://grasp.example.com</code>, the address browsers use</td>
+</tr>
+<tr>
+<td><code>server.mcp_advertise</code></td>
+<td><code>http://grasp.grasp-system.svc.cluster.local:8080</code>, for sandbox Pods to call Grasp</td>
+</tr>
+<tr>
+<td><code>server.trusted_proxies</code></td>
+<td><code>192.0.2.0/24</code> is a placeholder; use the range Ingress controller Pods connect to Grasp from. Pod IPs change, so don’t use a single <code>/32</code>; use <code>[]</code> for direct access only</td>
+</tr>
+<tr>
+<td><code>sandbox.gateway_url</code></td>
+<td><code>http://sandbox-gateway.grasp-system.svc.cluster.local:8080</code></td>
+</tr>
+<tr>
+<td><code>sandbox.gateway_transport</code></td>
+<td><code>gateway</code>, so the gateway carries sandbox connections and nothing dials Pod IPs</td>
+</tr>
+<tr>
+<td><code>kubernetes.enableLoadBalancer</code></td>
+<td><code>false</code>; sandboxes need only ClusterIP, no external IP each</td>
+</tr>
+</tbody>
+</table></div>
+<p>Images and resources live only in the gateway config: <code>kubernetes.image</code> and <code>kubernetes.resources.default/max</code> (default 2 CPU / 4096 MiB / 25 GiB, maximum 8 CPU / 16384 MiB / 500 GiB). Grasp sets no image, and <code>sandbox_memory_mb: 0</code> follows the gateway.</p>
+<h2 id="rbac">2. Permissions first, then secrets</h2>
+<pre><code class="language-bash">kubectl apply -f &quot;$grasp_k8s_dir/rbac.example.yaml&quot;
+kubectl auth can-i create deployments.apps -n grasp-sandboxes \
+  --as=system:serviceaccount:grasp-system:sandbox-gateway
+kubectl auth can-i get pods --subresource=log -n grasp-sandboxes \
+  --as=system:serviceaccount:grasp-system:sandbox-gateway
+</code></pre>
+<p>Both should print <code>yes</code>. The gateway manages only Deployments, Services, Secrets and PVCs and reads Pods inside the sandbox namespace; never give it <code>cluster-admin</code>.</p>
+<p>Generate secrets on first install (when migrating, restore the original encryption key from backup instead):</p>
+<pre><code class="language-bash">(
+  set -eC
+  umask 077
+  openssl rand -hex 32 &gt; &quot;$grasp_k8s_dir/gateway-api-key&quot;
+  openssl rand -base64 32 &gt; &quot;$grasp_k8s_dir/secrets-key&quot;
+)
+</code></pre>
+<p>Strip trailing newlines from the key files and create the Secret:</p>
+<pre><code class="language-bash">kubectl -n grasp-system create secret generic grasp-secrets \
+  --from-file=gateway-api-key=&quot;$grasp_k8s_dir/gateway-api-key&quot; \
+  --from-file=secrets-key=&quot;$grasp_k8s_dir/secrets-key&quot;
+</code></pre>
+<h2 id="deploy">3. Deploy and expose</h2>
+<pre><code class="language-bash">kubectl apply --dry-run=server -f &quot;$grasp_k8s_dir/stack.example.yaml&quot;
+kubectl apply -f &quot;$grasp_k8s_dir/stack.example.yaml&quot;
+kubectl -n grasp-system rollout status deployment/sandbox-gateway --timeout=5m
+kubectl -n grasp-system rollout status deployment/grasp --timeout=5m
+kubectl apply -f &quot;$grasp_k8s_dir/ingress.example.yaml&quot;
+curl --fail --silent https://grasp.example.com/api/health
+</code></pre>
+<p>Once Grasp is ready, issue an installation code and use it on the web page to create the first admin (valid for 30 minutes):</p>
+<pre><code class="language-bash">kubectl -n grasp-system exec deployment/grasp -- /app/grasp-server setup-code
+</code></pre>
+<p>A fresh deployment uses empty PVCs, its own databases and a separate sandbox namespace. Both control-plane PVCs should be <code>Bound</code>; sandbox PVCs appear when the first sandbox is created. The Ingress must support WebSocket upgrades, long timeouts and attachment sizes, and keep the Host with port. Expose only Grasp; keep the gateway, CDP and noVNC inside the cluster.</p>
+<h2 id="network">4. Networking</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Must allow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingress → Grasp</td>
+<td>TCP 8080, HTTP and WebSocket</td>
+</tr>
+<tr>
+<td>Grasp → gateway</td>
+<td>TCP 8080, control API and v2 WebSocket</td>
+</tr>
+<tr>
+<td>Gateway → Kubernetes API</td>
+<td>The cluster API address, usually 443</td>
+</tr>
+<tr>
+<td>Gateway → sandbox</td>
+<td>SSH 22, session 8765, IDE 8744, CDP 9222, noVNC 6080 and registered app ports</td>
+</tr>
+<tr>
+<td>Sandbox → Grasp</td>
+<td>8080 on <code>mcp_advertise</code></td>
+</tr>
+<tr>
+<td>Pods → DNS and dependencies</td>
+<td>Cluster DNS on 53, plus Git, model and proxy services</td>
+</tr>
+</tbody>
+</table></div>
+<p>With default-deny clusters, add NetworkPolicies to match this table. Whether Pods reach internal services depends on Pod DNS, CNI routing, NetworkPolicy, node firewalls and target ACLs; a node reaching a service doesn’t mean a Pod can.</p>
+<h2 id="verify">5. Acceptance</h2>
+<pre><code class="language-bash">kubectl -n grasp-sandboxes get deployments,pods,pvc,services
+kubectl -n grasp-system logs deployment/sandbox-gateway --tail=100
+</code></pre>
+<p>Configure model and Git credentials in Grasp and create a test session. Once the sandbox PVC is <code>Bound</code> and the Pod <code>Running</code>, test the terminal, files, Agent and MCP round trip, IDE WebSocket, app preview and noVNC.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forbidden</code> creating resources or reading logs</td>
+<td>Gateway ServiceAccount and RoleBinding</td>
+</tr>
+<tr>
+<td>PVC <code>Pending</code></td>
+<td>StorageClass, CSI events, quota and node topology</td>
+</tr>
+<tr>
+<td>Pod rejected by admission</td>
+<td>Whether the sandbox namespace allows privileged</td>
+</tr>
+<tr>
+<td><code>ImagePullBackOff</code>, <code>exec format error</code></td>
+<td>Pull Secret, image and node architecture</td>
+</tr>
+<tr>
+<td>Bootstrap timeout</td>
+<td>DNS and network policy from the sandbox to the Grasp Service</td>
+</tr>
+<tr>
+<td>Concurrent logins return 429</td>
+<td><code>server.trusted_proxies</code> and the client IP header the Ingress sets</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data">Data and upgrades</h2>
+<p>The gateway’s <strong>Stop</strong> scales a sandbox to 0 and keeps its PVC; <strong>Destroy</strong> deletes its Deployment, Service, Secret and PVC. Grasp’s stop and idle reclaim may call Destroy. Deleting a namespace deletes its PVCs too, so never use it to restart.</p>
+<p>Before upgrading, stop new tasks, pause writes, and back up both control-plane PVCs, any sandbox volumes to keep, ConfigMaps, Secrets and image digests. After changing a ConfigMap or Secret, run <code>kubectl rollout restart</code>. When restoring, keep <code>orphanGC.enabled: false</code> until the database and cluster resources agree, so no sandbox is deleted by mistake.</p>
+<p>The full guide is the repository’s <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/k8s/README.md">Kubernetes deployment guide</a>.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-kubernetes.md">Edit on GitHub</a></p>
+      <nav class="doc-next" aria-label="Browse documentation">
+    <a href="/en/help/deploy-docker/"><span>Previous</span><strong>Docker deployment</strong></a><a href="/en/help/deploy-e2b/"><span>Next</span><strong>E2B deployment</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#before">Before you start</a></li><li class="outline-level-2"><a href="#manifests">1. Edit the manifests</a></li><li class="outline-level-2"><a href="#rbac">2. Permissions first, then secrets</a></li><li class="outline-level-2"><a href="#deploy">3. Deploy and expose</a></li><li class="outline-level-2"><a href="#network">4. Networking</a></li><li class="outline-level-2"><a href="#verify">5. Acceptance</a></li><li class="outline-level-2"><a href="#data">Data and upgrades</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/en/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help center">
+        <a href="/en/help/">Help center</a>
+        <a href="/en/guide/quick-start/">Quick start</a>
+        <a href="/en/help/configuration/">Configuration reference</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

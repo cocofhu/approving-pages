@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/first-run/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/first-run/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/help/" aria-current="true">帮助中心</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/" aria-current="page">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/" aria-current="page">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>文档目录</summary>
       <nav aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/" aria-current="page">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/" aria-current="page">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -75,6 +80,7 @@
       <header class="doc-title"><h1>完成第一次运行</h1><p>配置凭据和模型组，选择 Agent，跑通一次 Solo 或默认工作流。</p></header>
       <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#model">保存凭据与模型组</a></li><li class="outline-level-2"><a href="#repository">准备仓库</a></li><li class="outline-level-2"><a href="#solo">验证 Solo</a></li><li class="outline-level-2"><a href="#workflow">验证工作流</a></li></ul></details>
       <article class="doc-content"><p>先按<a href="/guide/quick-start/">快速开始</a>启动 Grasp。你需要一个支持的编码工具账号，或者一个提供兼容 API 的模型服务账号。</p>
+<p><video class="doc-motion" src="/assets/help/video/firstrun-zh.mp4" poster="/assets/help/video/firstrun-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：首次引导依次经过偏好、凭据、工具与模型、Git、Agent 团队和发布六步，最后发布默认工作流，进入 Solo 或启动第一次运行。" title="动画：首次引导依次经过偏好、凭据、工具与模型、Git、Agent 团队和发布六步，最后发布默认工作流，进入 Solo 或启动第一次运行。"></video></p>
 <h2 id="model">保存凭据与模型组</h2>
 <ol>
 <li>登录后的引导中选择<strong>编码工具授权</strong>或<strong>通用模型 API</strong>。也可以从「设置 → 凭据」添加。</li>

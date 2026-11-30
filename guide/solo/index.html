@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/solo/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/solo/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/help/" aria-current="true">帮助中心</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/" aria-current="page">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/" aria-current="page">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>文档目录</summary>
       <nav aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/" aria-current="page">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/" aria-current="page">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -73,8 +78,9 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>在 Solo 中工作</h1><p>打开会话、切换模型、查看预览，并在停止后恢复沙箱。</p></header>
-      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></details>
-      <article class="doc-content"><h2 id="create">创建会话</h2>
+      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/solo-zh.mp4" poster="/assets/help/video/solo-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Solo 会话中发送消息、Agent 在沙箱里工作、用卡片提问、检查预览与改动、下一轮切换模型。" title="动画：Solo 会话中发送消息、Agent 在沙箱里工作、用卡片提问、检查预览与改动、下一轮切换模型。"></video></p>
+<h2 id="create">创建会话</h2>
 <p>在首页选择 Solo，挑选 Agent、模型及任务需要的仓库，然后发送第一条消息。没有仓库也能开始对话。如果这是第一次使用，先<a href="/guide/first-run/#model">配置模型组</a>。</p>
 <p>会话使用持续的沙箱工作目录。要了解 Agent 实际执行的操作，查看回复旁的运行信息和工具记录。可从会话打开终端、浏览器 IDE 或预览，方便检查当前改动。应用出现在预览中前，需要在沙箱里启动对应服务并登记预览，连接方式由部署策略决定。</p>
 <h2 id="switch-model">切换模型和工具</h2>
@@ -87,16 +93,42 @@
 <li><strong>本地 IDE</strong>在管理员启用 SSH 网关且你登记公钥后可用。按<a href="/help/local-ide/">本地 IDE 指南</a>连接。</li>
 <li><strong>附件</strong>可拖入或粘贴到输入区域。单文件上限 50 MiB。工作流聊天和 Agent 测试也能使用同套附件操作。</li>
 </ul>
+<p>输入 <code>@</code> 可以引用其他会话、GitHub issue / PR / Discussion 和工作区产物，见 <a href="/guide/concepts/#references">@ 引用</a>；右上角的「更改」查看工作区改动，见<a href="/guide/concepts/#workspace-changes">查看工作区改动</a>。</p>
+<h2 id="commands">对话命令</h2>
+<p>在输入框单独发送以下命令：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/new</code></td>
+<td>开始新的上下文。之后的回合不再带入之前的对话，原记录仍保留在页面上。工作目录和文件不受影响</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>压缩上下文。下一回合重开编码工具的会话，只带入平台整理的对话摘录，适合对话很长、模型开始遗忘时使用</td>
+</tr>
+<tr>
+<td><code>/skill &lt;名称&gt; [本轮任务]</code></td>
+<td>本轮使用 Agent 工作目录里 <code>skills/&lt;名称&gt;/SKILL.md</code> 定义的 skill，名称后面可以接这一轮的任务</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/new</code> 和 <code>/compact</code> 要单独发送，不能带附件、引用或标注；它们在下一回合开始时生效，那一轮成功之前状态保持「待生效」。在分享给访客的预览对话里不能重设上下文。skill 名称不存在时会提示，可用的 skill 在 <a href="/help/agent-studio/#files">Agent Studio</a> 里管理。</p>
 <h2 id="lifecycle">停止、恢复与关闭</h2>
 <p>在会话顶栏的沙箱信息里查看环境和状态。暂时离开时用「停止」保存环境并释放资源，之后用「恢复」继续。文件归档与 E2B 快照保留的状态不同，详见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
 <p>关闭会话会清理环境和恢复点。需要保留的代码先提交到仓库，或从沙箱导出。容量满时先查看已停止与仍占用名额的沙箱，再决定恢复哪个会话。</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/guide/solo.md">在 GitHub 编辑</a></p>
       <nav class="doc-next" aria-label="文档目录">
-    <a href="/guide/concepts/"><span>上一篇</span><strong>核心概念</strong></a><a href="/guide/workflows/"><span>下一篇</span><strong>工作流</strong></a>
+    <a href="/guide/modules/"><span>上一篇</span><strong>模块架构</strong></a><a href="/guide/workflows/"><span>下一篇</span><strong>工作流</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

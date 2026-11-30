@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/sandbox-lifecycle/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/sandbox-lifecycle/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/help/" aria-current="true">帮助中心</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/" aria-current="page">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/" aria-current="page">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>文档目录</summary>
       <nav aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/" aria-current="page">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/" aria-current="page">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -75,6 +80,7 @@
       <header class="doc-title"><h1>沙箱保存、回收与恢复</h1><p>比较三个后端的空闲回收、停止、恢复、容量和清理行为。</p></header>
       <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#active-work">等待人工和正在工作的任务</a></li><li class="outline-level-2"><a href="#memory-trim">E2B 空闲内存归还</a></li><li class="outline-level-2"><a href="#restore-points">恢复点数量与失败处理</a></li><li class="outline-level-2"><a href="#upgrade">升级与运维</a></li></ul></details>
       <article class="doc-content"><p>设置页只保留一个沙箱空闲时长和一个容量上限。空闲时长只对 E2B 生效，默认在模型回合结束 <strong>6 小时（360 分钟）</strong> 后回收；Docker、Kubernetes 沙箱不会因空闲被保存或释放，进程一直运行，直到手动停止、关闭会话或取消运行。容量上限适用于所有后端和用途，最多同时占用 <strong>15 个</strong>沙箱。同一设置值也供工作流并发控制使用。</p>
+<p><video class="doc-motion" src="/assets/help/video/lifecycle-zh.mp4" poster="/assets/help/video/lifecycle-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。" title="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。"></video></p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -135,7 +141,7 @@ solo_backup:
   keep: 1
 </code></pre>
 <h2 id="restore-points">恢复点数量与失败处理</h2>
-<p><code>solo_backup.keep</code> 同时控制文件归档与 E2B 的成功恢复点数量，默认 1，可配置为更大正数。名称沿用现有配置，作用于全部沙箱。新保存成功后才淘汰旧版本；恢复始终选择最新成功版本，不提供版本选择，也不会在最新归档损坏时悄悄回退。现有归档保留引用并迁入统一记录，不作为无用历史直接删除。</p>
+<p><code>solo_backup.keep</code> 同时控制文件归档与 E2B 的成功恢复点数量，默认 1，可配置为更大正数。名称沿用现有配置，作用于全部沙箱。新保存成功后才淘汰旧版本；恢复始终选择最新成功版本，不提供版本选择，也不会在最新归档损坏时悄悄回退。现有归档保留引用并迁入统一记录，不作为无用历史直接删除。文件归档默认写入本地目录，配置 S3 兼容存储的方法见<a href="/help/storage/#s3">存储与备份</a>。</p>
 <p>E2B 默认 <code>keep: 1</code> 使用原生暂停/恢复，保留多份时用官方独立快照接口保存，成功后释放源 guest 并淘汰超出数量的旧点。恢复优先连接原 guest，只有它明确不存在时才使用最新保存对应的独立快照。此时 provider ID 会变，Grasp 中的沙箱身份不变。多份保留增加存储和保存时间，不增加运行中的周期备份。</p>
 <p>文件备份、校验失败时不删除原工作负载。E2B 遵循官方暂停和快照的可恢复性合同，保存失败不淘汰旧点；Grasp 不额外等待私有的上传/进程退出证明。存储故障与物理回收由 provider 处理，不保证未持久化数据能抵抗断电。</p>
 <p>删除失败会保存清理意图并重试。E2B 快照可能引用旧层，正在使用的快照、模板和 guest 引用的层不会删除，因此 <code>keep: 1</code> 不等于磁盘上只有一个文件。VM 已确认释放后不再占运行名额，剩余磁盘回收继续跟踪；不能只因控制面不再展示 guest 就认为磁盘已释放。</p>

@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/concepts/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/concepts/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/en/help/" aria-current="true">Help center</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>Search docs</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/" aria-current="page">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/" aria-current="page">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>Browse documentation</summary>
       <nav aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/" aria-current="page">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/" aria-current="page">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -79,14 +84,16 @@
 <h2 id="workflows">Workflows, runs, and human gates</h2>
 <p>A workflow is a graph of steps and transitions. You can start a published version. Each run records its inputs, active nodes, conversations, and artifacts. A human gate pauses the run for a decision, then follows the applicable transition. The run page, inbox, and artifacts help you follow that work.</p>
 <h2 id="sandboxes">Solo and sandboxes</h2>
-<p>Solo is a task session where you can continue a conversation. Both Solo and workflows execute in sandboxes managed by the gateway. A sandbox provides a workspace, terminal, and optional IDE and app preview. The gateway selects an image or template. Grasp requests environments for sessions and runs as needed. See <a href="/en/guide/solo/">Solo sessions</a> and <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
+<p>Solo is a task session where you can continue a conversation. Both Solo and workflows execute in sandboxes managed by the gateway. A sandbox provides a workspace, terminal, and optional IDE and <a href="/en/help/preview/">app preview</a>. The gateway selects an image or template. Grasp requests environments for sessions and runs as needed. See <a href="/en/guide/solo/">Solo sessions</a> and <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
 <h3 id="desktop-clipboard">Paste into a remote desktop</h3>
 <p>After taking control of a sandbox Browser or Computer view, select a remote input and press <code>Ctrl+V</code> (<code>⌘V</code> on macOS) to paste up to 128 KiB of plain text from your device. The paste shortcut uses the sandbox clipboard while the screen keeps focus after a copy or cut shortcut updates it, or after you select <strong>Copy to sandbox clipboard</strong> in the toolbar. Moving focus away gives priority to text from your device again. If your device clipboard has no text, the shortcut tries pasting from the sandbox clipboard.</p>
 <p>You can also enter text in the toolbar’s Clipboard dialog and select <strong>Paste into focused window</strong>. To paste into the terminal on a computer sandbox, select <strong>Terminal paste (Ctrl+Shift+V)</strong> first. You can still paste from your device after pressing <code>Ctrl+C</code> to interrupt a terminal command.</p>
 <h2 id="workspace-changes">Review workspace changes</h2>
+<p><video class="doc-motion" src="/assets/help/video/changes-en.mp4" poster="/assets/help/video/changes-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: open Changes in Solo to see branches and line counts per repository, open a file for a highlighted diff, view only this turn, and switch to an archived workspace." title="Animation: open Changes in Solo to see branches and line counts per repository, open a file for a highlighted diff, view only this turn, and switch to an archived workspace."></video></p>
 <p>Open <strong>Changes</strong> in the toolbar of a Solo session or workflow run to see the branch and line counts for each repository. Select a repository to open its file diffs. The cumulative view compares against the initial checkout and includes changes after the agent commits them. The last archived view remains available after the workflow releases its sandbox. When multiple workspaces are available, use <strong>Workspace</strong> next to the file counts to switch which files and line totals are shown.</p>
 <p>Open <strong>Turn changes</strong> above the composer to see what changed between the start and end of the last turn. Diffs show syntax highlighting and line markers for recognized code files. The viewer offers read-only source and rendered Markdown. For deleted files, it shows the version before deletion.</p>
 <h2 id="references">@ references in Solo</h2>
+<p><video class="doc-motion" src="/assets/help/video/references-en.mp4" poster="/assets/help/video/references-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: type @ in the Solo composer, reference a GitHub issue with #128, add a session and an artifact, then the agent reads them with read_reference and gh, frozen at the turn's snapshot." title="Animation: type @ in the Solo composer, reference a GitHub issue with #128, add a session and an artifact, then the agent reads them with read_reference and gh, frozen at the turn's snapshot."></video></p>
 <p>Type <code>@</code> to search in the Solo composer, including when starting a session from the home page. You can also choose a reference type from the <strong>+</strong> menu.</p>
 <ul>
 <li><strong>Your other Solo sessions</strong>, searched by title; closed sessions work too. The agent first sees a summary of the user’s requests in that session and reads the full conversation page by page with the grasp-tool <code>read_reference</code> tool. It sees the session as it was when the turn began; later messages there are not included.</li>
@@ -105,7 +112,7 @@
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/concepts.md">Edit on GitHub</a></p>
       <nav class="doc-next" aria-label="Browse documentation">
-    <a href="/en/guide/first-run/"><span>Previous</span><strong>First run</strong></a><a href="/en/guide/solo/"><span>Next</span><strong>Solo sessions</strong></a>
+    <a href="/en/guide/first-run/"><span>Previous</span><strong>First run</strong></a><a href="/en/guide/architecture/"><span>Next</span><strong>Architecture</strong></a>
   </nav>
     </main>
     <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in Solo</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and tools</a></li></ul></nav>

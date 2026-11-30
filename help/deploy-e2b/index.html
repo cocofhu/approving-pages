@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafb">
+  <title>用 E2B 部署 · Grasp</title>
+  <meta name="description" content="从固定镜像构建 E2B 模板，配置 E2B 网关并与 Grasp 同机启动，处理内网访问、暂停恢复和验收。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/deploy-e2b/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-e2b/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-e2b/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/deploy-e2b/">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/js/locale.js" defer></script>
+  <script src="/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/help/configuration/">配置</a>
+        <a href="/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/en/help/deploy-e2b/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/" aria-current="page">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/" aria-current="page">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
+      <header class="doc-title"><h1>用 E2B 部署</h1><p>从固定镜像构建 E2B 模板，配置 E2B 网关并与 Grasp 同机启动，处理内网访问、暂停恢复和验收。</p></header>
+      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#boundary">部署边界</a></li><li class="outline-level-2"><a href="#template">1. 从固定镜像构建模板</a></li><li class="outline-level-2"><a href="#start">2. 配置并启动</a></li><li class="outline-level-2"><a href="#internal-network">3. 内网访问</a></li><li class="outline-level-2"><a href="#lifecycle">4. 暂停、恢复与回收</a></li><li class="outline-level-2"><a href="#verify">5. 验收</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-e2b-zh.mp4" poster="/assets/help/video/deploy-e2b-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：网关 YAML 指向 E2B 并按名称登记模板；用 @sha256 固定的镜像构建模板，临时探针 guest 核对依赖和空间，再用 compose.e2b.yaml 启动；Grasp 与网关同机 host 网络，guest 端口转成宿主 loopback；最后验收创建、暂停恢复和各个连接。" title="动画：网关 YAML 指向 E2B 并按名称登记模板；用 @sha256 固定的镜像构建模板，临时探针 guest 核对依赖和空间，再用 compose.e2b.yaml 启动；Grasp 与网关同机 host 网络，guest 端口转成宿主 loopback；最后验收创建、暂停恢复和各个连接。"></video></p>
+<p>E2B 驱动连接 E2B Cloud 或自托管 E2B / Embed。与 Docker、Kubernetes 相比，它的沙箱可以<strong>连内存一起暂停和恢复</strong>，空闲回收也只对 E2B 生效。完整的真机验收针对自托管 E2B / Embed；接入 Cloud 时同样要做下面的产品验收。</p>
+<h2 id="boundary">部署边界</h2>
+<ul>
+<li>Linux amd64 宿主机，模板与宿主同架构。</li>
+<li>Grasp 和网关<strong>必须在同一台宿主机</strong>共享网络（<code>network_mode: host</code>）。guest 的 SSH、会话、IDE、CDP、noVNC 和应用端口都由网关转成宿主机 <code>127.0.0.1</code> 端口，不能拆到两台机器。</li>
+<li>E2B 的 API key 和各类 guest 访问凭据只留在网关。浏览器只经 Grasp 的 <code>/preview/...</code> 访问预览。</li>
+<li>guest 回连 Grasp 的入口只转发 <code>/mcp/</code>、<code>/sandbox-inject/</code> 和 <code>GET /embed-api/origin/&lt;runID&gt;</code>，不转发 <code>/api/</code> 或整个界面。用户访问的地址和 guest 回连的地址分开配置。</li>
+<li>网关控制面只监听 loopback，不要把 E2B 管理端口、relay、CDP 或动态端口暴露到公网。</li>
+</ul>
+<h2 id="template">1. 从固定镜像构建模板</h2>
+<p>模板来自 Grasp 的环境 OCI 镜像，必须用 <code>@sha256:</code> 固定。模板里只有系统包、Agent CLI、SSH、code-server、Chromium 和引导程序；Grasp 的运行时逻辑在创建时由服务端下发，更新逻辑不需要重建模板。</p>
+<p>在仓库根目录执行，API key 从环境变量提供，不写进命令和结果文件。自托管还要设置 <code>E2B_API_URL</code> 和 <code>E2B_SANDBOX_URL</code>。</p>
+<pre><code class="language-bash">python3 -m venv /tmp/grasp-e2b-builder
+/tmp/grasp-e2b-builder/bin/python -m pip install -r sandbox-gateway/deploy/e2b/requirements-build.txt
+/tmp/grasp-e2b-builder/bin/python sandbox-gateway/deploy/e2b/prepare-template.py \
+  --image &quot;${SANDBOX_OCI_IMAGE:?Set an immutable OCI image with sha256 digest}&quot; \
+  --alias grasp-production-v1 \
+  --name standard \
+  --cpu-count 2 \
+  --memory-mb 3072 \
+  --minimum-workspace-gib 20 \
+  --output /tmp/grasp-e2b-template.json
+</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--image</code></td>
+<td>不可变的 OCI 镜像引用</td>
+</tr>
+<tr>
+<td><code>--alias</code></td>
+<td>E2B 构建管理用的名称，每次用新的版本号，避免改到别的部署</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>网关里给这份模板起的名字，也是 Grasp 命名连接里的 <code>profile</code></td>
+</tr>
+<tr>
+<td><code>--minimum-workspace-gib</code></td>
+<td>创建时 <code>/root/workspace</code> 至少要有的可用空间，不是磁盘配额</td>
+</tr>
+</tbody>
+</table></div>
+<p>构建后，工具用返回的 <code>templateID</code> 起一个禁止公网入站和出网、300 秒后自动销毁的<strong>探针 guest</strong>，核对 CPU、内存、引导程序摘要、<code>IMAGE_LEVEL</code>、各个 CLI 和实际可用空间，然后删除它。成功的结果里有可以直接复制的 <code>gatewayTemplates</code>。只想校验计划时加 <code>--dry-run</code>。</p>
+<p>需要桌面镜像时，用桌面镜像的 digest 加 <code>--desktop</code> 另建一份模板（至少 4 CPU、8192 MiB、30 GiB），再在命名连接里写 <code>profile: desktop</code> 选用。</p>
+<h2 id="start">2. 配置并启动</h2>
+<p>把 <code>gatewayTemplates</code> 填到网关 YAML 的 <code>e2b.templates</code>：</p>
+<pre><code class="language-yaml">driver: e2b
+e2b:
+  apiURL: https://api.e2b.example.com
+  sandboxURL: https://sandbox.e2b.example.com
+  stateDir: /data/e2b
+  templates:
+    standard:
+      templateID: replace-with-resolved-template-id
+      cpuCores: 2
+      memoryMB: 3072
+      diskGi: 20
+</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>自托管 E2B / Embed</th>
+<th>E2B Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e2b.apiURL</code></td>
+<td>你的控制 API 地址</td>
+<td>显式填 <code>https://api.e2b.app</code></td>
+</tr>
+<tr>
+<td><code>e2b.sandboxURL</code></td>
+<td>你的沙箱流量代理地址</td>
+<td>通常留空</td>
+</tr>
+<tr>
+<td><code>e2b.apiKey</code></td>
+<td>自托管服务颁发的 key</td>
+<td>云服务的 key</td>
+</tr>
+</tbody>
+</table></div>
+<p>只有一份模板时它自动成为默认，多份时写 <code>defaultTemplate</code>。Grasp 不填 <code>image</code>，<code>sandbox_memory_mb: 0</code>，资源跟随所选模板。</p>
+<p>在仓库外写一份权限受保护的环境文件，例如 <code>/absolute/private/grasp-e2b.env</code>：</p>
+<pre><code class="language-dotenv">GRASP_CONFIG=/absolute/private/grasp.yaml
+E2B_GATEWAY_CONFIG=/absolute/private/gateway.e2b.yaml
+E2B_API_KEY=replace-with-provider-key
+SANDBOX_GATEWAY_API_KEY=replace-with-shared-gateway-key
+GRASP_SECRETS_KEY=replace-with-stable-encryption-key
+GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
+GRASP_MCP_ADVERTISE=https://grasp.example.com
+</code></pre>
+<p><code>E2B_API_KEY</code> 给网关调用 E2B，<code>SANDBOX_GATEWAY_API_KEY</code> 是 Grasp 和网关之间共享的 key，两者不要混用。</p>
+<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml config --quiet
+docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml up -d --build
+</code></pre>
+<p>Grasp 就绪后，用同一份环境文件签发安装码，在网页用它创建首位管理员：</p>
+<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
+</code></pre>
+<p>全新部署使用空卷，网关从自己的数据库获取 E2B 资源归属。网关监听 <code>127.0.0.1:8899</code>，Grasp 默认 8080。</p>
+<h2 id="internal-network">3. 内网访问</h2>
+<p>guest 的出站规则和宿主机分开：宿主机能访问内网 Git、模型服务或 Grasp 回连入口，不代表 guest 能访问。E2B 默认拦截 <code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>。</p>
+<p>支持的自托管版本可以在 <strong>E2B 的 orchestrator 进程环境</strong>里设置例外，它不属于网关 YAML、Grasp 配置或 guest 环境：</p>
+<pre><code class="language-yaml">services:
+  orchestrator:
+    environment:
+      ALLOW_SANDBOX_INTERNAL_CIDRS: &quot;10.20.30.10/32,10.20.30.11/32&quot;
+</code></pre>
+<ul>
+<li>例外对节点上所有沙箱生效，用目标服务的 <code>/32</code>，并保留已有条目。用内网 DNS 时，DNS 服务器也要放行。</li>
+<li>改完要重建 orchestrator 容器（<code>docker compose up -d --no-deps orchestrator</code>），<code>restart</code> 不会加载新环境；安排维护窗口。</li>
+<li>在 <strong>guest 内部</strong>用 <code>getent</code> 和 <code>curl</code> 验证，以目标服务的 HTTP 或 TLS 响应为准。</li>
+<li>E2B Cloud 的网络由服务商管理，不能这样设置。</li>
+</ul>
+<h2 id="lifecycle">4. 暂停、恢复与回收</h2>
+<ul>
+<li>空闲回收和手动「停止环境」走同一条保存流程。<code>sandbox.idle_ttl_minutes</code>（默认 360）只对 E2B 生效。</li>
+<li><code>solo_backup.keep: 1</code> 时用官方暂停（含内存），恢复时连回原 guest；<code>keep &gt; 1</code> 时创建具名内存快照，保留最近 N 个。</li>
+<li>模型回合结束 10 分钟后，Grasp 会在 guest 里整理内存，把空闲内存还给主机，不停止 guest。</li>
+<li>内存快照不包含网络连接：终端、模型请求和 Agent 控制连接恢复后会重建。</li>
+<li>网关的数据卷保存 guest 的恢复凭据（目录 0700、文件 0600），要当作凭据备份，不要用 <code>docker compose down -v</code> 删除。</li>
+</ul>
+<p>细节见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
+<h2 id="verify">5. 验收</h2>
+<p>模板探针不替代运行验证。在目标 provider 上通过 Grasp 创建会话，实测：</p>
+<ul>
+<li>创建 guest，暂停后恢复的仍是原 guest；</li>
+<li>SSH 与文件，Agent 与 MCP 往返；</li>
+<li>IDE、应用预览、CDP 和 noVNC。</li>
+</ul>
+<p>只看到 provider 显示 running 不算通过。</p>
+<p>完整说明见仓库中的 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B 部署指南</a>。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/deploy-e2b.md">在 GitHub 编辑</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/help/deploy-kubernetes/"><span>上一篇</span><strong>Kubernetes 部署</strong></a><a href="/help/deploy-cloud/"><span>下一篇</span><strong>公有云沙箱</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#boundary">部署边界</a></li><li class="outline-level-2"><a href="#template">1. 从固定镜像构建模板</a></li><li class="outline-level-2"><a href="#start">2. 配置并启动</a></li><li class="outline-level-2"><a href="#internal-network">3. 内网访问</a></li><li class="outline-level-2"><a href="#lifecycle">4. 暂停、恢复与回收</a></li><li class="outline-level-2"><a href="#verify">5. 验收</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/help/">帮助中心</a>
+        <a href="/guide/quick-start/">快速开始</a>
+        <a href="/help/configuration/">配置参考</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置名或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

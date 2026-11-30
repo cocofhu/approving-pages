@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/en/help/" aria-current="true">Help center</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>Search docs</span>
     <kbd aria-hidden="true">/</kbd>
@@ -48,7 +53,7 @@
           <div class="help-hero__copy">
             <h1><span class="title-wordmark">Grasp</span> Help Center</h1>
             <p>Run your first cloud agent, look up a setting, or troubleshoot a deployment.</p>
-            <button type="button" class="search-trigger search-trigger--hero" data-search-open hidden>
+            <button type="button" class="search-trigger search-trigger--hero" data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>Find a feature, setting, or error</span>
     <kbd aria-hidden="true">/</kbd>
@@ -107,6 +112,12 @@
           </a></li><li><a class="help-card" href="/en/guide/concepts/">
             <h3>Core concepts</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Understand agents, model groups, runs, human gates, sandboxes, and artifacts.</p>
+          </a></li><li><a class="help-card" href="/en/guide/architecture/">
+            <h3>Architecture</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>What the control plane, sandbox gateway, sandboxes and browser each do, and how data moves between them.</p>
+          </a></li><li><a class="help-card" href="/en/guide/modules/">
+            <h3>Module architecture</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Responsibilities and dependency direction of the web front end, each server layer, sandbox-gateway and the in-sandbox backend, module by module.</p>
           </a></li></ul>
         </section><section class="help-group" aria-labelledby="use">
           <h2 id="use"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Use Grasp</h2>
@@ -116,15 +127,27 @@
           </a></li><li><a class="help-card" href="/en/guide/workflows/">
             <h3>Workflows</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Connect agent nodes and human gates on the canvas, publish a version, and review its runs.</p>
+          </a></li><li><a class="help-card" href="/en/help/api/">
+            <h3>Workflow API</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Create API keys for a published workflow, then start runs, check status, download artifacts, and cancel runs from external systems.</p>
           </a></li><li><a class="help-card" href="/en/help/agents-models/">
             <h3>Model groups and agents</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Understand how accounts, tools, model groups, and agents fit together and verify the model a turn used.</p>
+          </a></li><li><a class="help-card" href="/en/help/agent-studio/">
+            <h3>Agent Studio</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, test it in chat, and import or export agents and teams.</p>
           </a></li><li><a class="help-card" href="/en/help/repositories/">
             <h3>Repositories and Git access</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Register repositories, configure private clone and push access, and verify branches and commit identity.</p>
+          </a></li><li><a class="help-card" href="/en/help/preview/">
+            <h3>App preview and annotation</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>How an Agent registers a preview, and how you pick elements to send feedback, let the Agent operate the page, compare Live candidates, and share with guests.</p>
           </a></li><li><a class="help-card" href="/en/help/settings/">
             <h3>General settings</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Look up the defaults, scope, effective time, and verification for the fields in General settings.</p>
+          </a></li><li><a class="help-card" href="/en/help/tracking/">
+            <h3>Tracking and audit</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Follow active work on the run board, check notifications and artifacts, analyze tokens and cost by model, and query or export the audit log.</p>
           </a></li><li><a class="help-card" href="/en/help/local-ide/">
             <h3>Local IDE</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Enable the SSH gateway, register a public key, and connect from a desktop IDE or terminal.</p>
@@ -134,6 +157,24 @@
           <ul class="help-group__items"><li><a class="help-card" href="/en/help/configuration/">
             <h3>Deployment configuration</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Choose Docker, Kubernetes, or E2B and understand where settings live, which value wins, and when changes apply.</p>
+          </a></li><li><a class="help-card" href="/en/help/storage/">
+            <h3>Storage and backups</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Choose SQLite, MySQL, or PostgreSQL, configure attachment storage and S3 workspace backups, and plan consistent backup and restore.</p>
+          </a></li><li><a class="help-card" href="/en/help/security/">
+            <h3>Accounts and security</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Configure login accounts and admins, deployment mode, browser and sandbox addresses, page embedding, and the security boundary of preview and share links.</p>
+          </a></li><li><a class="help-card" href="/en/help/deploy-docker/">
+            <h3>Docker deployment</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Run Grasp and the Docker gateway with Compose on one Linux host, from configuration and startup to networking and acceptance.</p>
+          </a></li><li><a class="help-card" href="/en/help/deploy-kubernetes/">
+            <h3>Kubernetes deployment</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Deploy Grasp and the Kubernetes gateway in a cluster with sandboxes in their own namespace, covering RBAC, secrets, ingress, networking and acceptance.</p>
+          </a></li><li><a class="help-card" href="/en/help/deploy-e2b/">
+            <h3>E2B deployment</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Build an E2B template from a pinned image, configure the E2B gateway on the same host as Grasp, and handle internal networking, pause and resume, and acceptance.</p>
+          </a></li><li><a class="help-card" href="/en/help/deploy-cloud/">
+            <h3>Public cloud sandboxes</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Connect a cloud vendor's sandboxes through an E2B-compatible service or your own adapter gateway, with the minimum gateway contract, runtime bootstrap, data channel and named connections.</p>
           </a></li><li><a class="help-card" href="/en/help/configuration-reference/">
             <h3>Configuration index</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>Find Grasp environment variables, YAML keys, their defaults, and what they control.</p>

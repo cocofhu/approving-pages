@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/workflows/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/workflows/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/en/help/" aria-current="true">Help center</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>Search docs</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/" aria-current="page">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/" aria-current="page">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>Browse documentation</summary>
       <nav aria-label="Browse documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
-    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li></ul>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/" aria-current="page">Workflows</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/" aria-current="page">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -73,12 +78,98 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Build, run, and review a workflow</h1><p>Connect agent nodes and human gates on the canvas, publish a version, and review its runs.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#canvas">Define delivery steps on the canvas</a></li><li class="outline-level-2"><a href="#run">Start a run</a></li><li class="outline-level-2"><a href="#review">Review a human gate</a></li><li class="outline-level-2"><a href="#artifacts">Verify the outputs</a></li></ul></details>
-      <article class="doc-content"><h2 id="canvas">Define delivery steps on the canvas</h2>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#canvas">Define delivery steps on the canvas</a></li><li class="outline-level-2"><a href="#nodes">Node types</a></li><li class="outline-level-2"><a href="#edges">Edges, outlets and conditions</a></li><li class="outline-level-2"><a href="#failure">Failure, rollback and retry</a></li><li class="outline-level-2"><a href="#variables">Variables and node limits</a></li><li class="outline-level-2"><a href="#run">Start a run</a></li><li class="outline-level-2"><a href="#review">Review a human gate</a></li><li class="outline-level-2"><a href="#artifacts">Verify the outputs</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/workflow-en.mp4" poster="/assets/help/video/workflow-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: a workflow run moves from request through clarify, spec review, implement and test to delivery, returning to implement on the failure edge." title="Animation: a workflow run moves from request through clarify, spec review, implement and test to delivery, returning to implement on the failure edge."></video></p>
+<h2 id="canvas">Define delivery steps on the canvas</h2>
 <p>Open an existing workflow or create one for your team’s delivery steps. Use input nodes for requirements and run parameters, agent nodes for roles and objectives, conditions for test outcomes, and output nodes for deliverables.</p>
 <p>Add a human gate at a decision that needs review. Decide what reviewers will inspect and what they can approve, then reference upstream inputs or artifacts in node instructions. Workflow variables can be used in supported nodes. Save your changes, validate the canvas, and publish the version you want your team to run.</p>
+<h2 id="nodes">Node types</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Where a run starts. Workflow variables marked “Ask” are filled in at start, or passed as <code>inputs</code> through the API</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Runs an Agent in the sandbox; what it may do comes from its <a href="/en/help/agent-studio/#capabilities">capabilities</a></td>
+</tr>
+<tr>
+<td>Human gate</td>
+<td>Pauses the run until someone reviews the artifacts and picks an action, such as approve or send back</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>Chooses an outlet by condition</td>
+</tr>
+<tr>
+<td>Set variable</td>
+<td>Writes variables for later conditions and prompts</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Where a run ends, collecting the deliverables</td>
+</tr>
+</tbody>
+</table></div>
+<p>A run has one active node at a time, and all nodes share one sandbox, so the working directory and uncommitted changes carry through.</p>
+<h2 id="edges">Edges, outlets and conditions</h2>
+<p>There are three kinds of edge: <strong>success</strong> (the default), <strong>failure</strong> and <strong>rollback</strong>. Branch cases, the pass and fail of a verdict artifact, and a gate’s actions are <strong>named outlets</strong> on the node. When a node finishes, the chosen outlet goes into <code>outputs.action</code> and the engine follows that outlet’s edge.</p>
+<p>An outlet can have only one success edge without a condition, because the engine follows one edge at a time and never forks.</p>
+<p>Edges can carry a <code>when</code> condition. An empty condition or <code>default</code> always passes; a malformed condition or a missing reference counts as <strong>not met</strong>, so the run never takes a wrong path by accident. Supported forms:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparison and logic</td>
+<td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&amp;&amp;</code>, `</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td><code>vars.priority == &quot;high&quot;</code>, or just the variable name</td>
+</tr>
+<tr>
+<td>Upstream outputs</td>
+<td><code>nodes.test.outputs.failed &gt; 0</code></td>
+</tr>
+<tr>
+<td>Gate action</td>
+<td><code>action == &quot;approve&quot;</code></td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td><code>exists(&quot;spec.md&quot;)</code>, <code>json(&quot;report.json&quot;).coverage &gt;= 80</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="failure">Failure, rollback and retry</h2>
+<p>When a node fails, the error is written to the variable <code>last_error</code>, then handled in order:</p>
+<ol>
+<li>With a <strong>rollback</strong> edge, the run goes back to the target node. Each rollback counts as an attempt, and past the edge’s “max attempts” it stops rolling back. If the target is marked as a <strong>checkpoint</strong>, the variable snapshot saved when the run entered it is restored, and the carry variables listed on the edge (such as <code>last_error</code>) come along so the next round knows why the last one failed.</li>
+<li>Without a usable rollback, the <strong>failure</strong> edge is followed.</li>
+<li>With neither, retryable faults are retried in place up to <code>engine.node_auto_retry_max</code> times (default 3).</li>
+<li>If it still fails, the whole run fails.</li>
+</ol>
+<h2 id="variables">Variables and node limits</h2>
+<ul>
+<li>Workflow variables are global. Those marked “Ask” are collected at start; the rest are working state changed by set-variable nodes or Agents.</li>
+<li>An Agent node can have a total time limit in minutes. Empty falls back to <code>sandbox.agent_node_hard_cap_hours</code>, 24 hours by default.</li>
+<li>If the Agent ends without its required artifacts or plan, the node nudges it again, up to a count you can set from 0 to 10 per node; empty uses the default.</li>
+<li>When a turn has no output or activity for the “Agent inactivity timeout”, it is resumed once, and if still idle the turn ends. See <a href="/en/help/settings/#agent-idle">General settings</a>.</li>
+</ul>
 <h2 id="run">Start a run</h2>
-<p>Choose <strong>Run</strong>, enter the request, and check which repositories and branches to clone. The selection, order, and branches are fixed for the run at launch. To add a repository, register and bind it in <a href="/en/help/repositories/">Repository settings</a>.</p>
+<p>Choose <strong>Run</strong>, enter the request, and check which repositories and branches to clone. The selection, order, and branches are fixed for the run at launch. To add a repository, register and bind it in <a href="/en/help/repositories/">Repository settings</a>. To start runs from CI or other external systems, see <a href="/en/help/api/">Workflow API</a>.</p>
 <p>Open run details to inspect each node and its inputs and artifacts. A run can queue while waiting for sandbox capacity. If a node reaches its total time limit, is cancelled, or is taken over, the run shows that reason.</p>
 <h2 id="review">Review a human gate</h2>
 <p>Open the pending item and inspect its conversation, preview, and artifacts. Use the actions available to submit a decision or continue the conversation so the run can advance or return for changes. Check the recipient and expiry before sharing a temporary approval link.</p>
@@ -88,10 +179,10 @@
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/workflows.md">Edit on GitHub</a></p>
       <nav class="doc-next" aria-label="Browse documentation">
-    <a href="/en/guide/solo/"><span>Previous</span><strong>Solo sessions</strong></a><a href="/en/help/agents-models/"><span>Next</span><strong>Model groups and agents</strong></a>
+    <a href="/en/guide/solo/"><span>Previous</span><strong>Solo sessions</strong></a><a href="/en/help/api/"><span>Next</span><strong>Workflow API</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#canvas">Define delivery steps on the canvas</a></li><li class="outline-level-2"><a href="#run">Start a run</a></li><li class="outline-level-2"><a href="#review">Review a human gate</a></li><li class="outline-level-2"><a href="#artifacts">Verify the outputs</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#canvas">Define delivery steps on the canvas</a></li><li class="outline-level-2"><a href="#nodes">Node types</a></li><li class="outline-level-2"><a href="#edges">Edges, outlets and conditions</a></li><li class="outline-level-2"><a href="#failure">Failure, rollback and retry</a></li><li class="outline-level-2"><a href="#variables">Variables and node limits</a></li><li class="outline-level-2"><a href="#run">Start a run</a></li><li class="outline-level-2"><a href="#review">Review a human gate</a></li><li class="outline-level-2"><a href="#artifacts">Verify the outputs</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

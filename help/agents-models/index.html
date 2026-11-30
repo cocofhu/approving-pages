@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/agents-models/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/agents-models/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/help/" aria-current="true">帮助中心</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/" aria-current="page">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/" aria-current="page">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>文档目录</summary>
       <nav aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/" aria-current="page">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/" aria-current="page">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -73,8 +78,9 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>配置凭据、模型组和智能体</h1><p>了解账号、编码工具、模型组和 Agent 的绑定关系，核对一次对话的实际模型。</p></header>
-      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#credentials">添加账号</a></li><li class="outline-level-2"><a href="#model-groups">保存模型组</a></li><li class="outline-level-2"><a href="#binding">绑定到智能体</a></li></ul></details>
-      <article class="doc-content"><h2 id="credentials">添加账号</h2>
+      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#credentials">添加账号</a></li><li class="outline-level-2"><a href="#model-groups">保存模型组</a></li><li class="outline-level-2"><a href="#binding">绑定到智能体</a></li><li class="outline-level-2"><a href="#resolution">一轮对话实际用哪个模型</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/modelchain-zh.mp4" poster="/assets/help/video/modelchain-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：先在凭据里添加账号，再把编码工具、账号、主模型、辅助模型和推理强度保存成模型组；智能体可以继承默认配置或选择几个模型组并标出默认组；会话运行时按这条链路确定实际模型，回复旁的运行信息记录工具、模型和用量。" title="动画：先在凭据里添加账号，再把编码工具、账号、主模型、辅助模型和推理强度保存成模型组；智能体可以继承默认配置或选择几个模型组并标出默认组；会话运行时按这条链路确定实际模型，回复旁的运行信息记录工具、模型和用量。"></video></p>
+<h2 id="credentials">添加账号</h2>
 <p>在「设置 → 凭据」添加工具平台授权或 API 账号。部分工具通过平台登录，有兼容协议的工具也可连接模型服务。在选择编码工具后查看表单提供的方式。</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -157,13 +163,20 @@
 <li><strong>停用和删除</strong>会让引用该组的选择失效。打开受影响的 Agent，重新选择可用组后再运行。</li>
 </ul>
 <p>模型组保存后，同一浏览器的其他标签页会更新可选项。会话中切换组从下一轮生效。要核对实际执行结果，在回复旁查看运行信息，其中记录该轮的工具、模型、推理强度和用量。</p>
+<h2 id="resolution">一轮对话实际用哪个模型</h2>
+<ol>
+<li>Agent 设为继承时，先换成默认配置上的模型组和默认组。</li>
+<li>工作流自动执行时，用默认组的主模型和推理设置。</li>
+<li>Solo 和对话中可以在 Agent 允许的范围内切换模型组、模型和推理强度，从下一轮开始生效。</li>
+</ol>
+<p>在同一个模型组里换模型或推理强度，只改聊天设置。切到另一个模型组（尤其换了编码工具）时，平台在同一个沙箱里更新工具配置和环境变量并重启 Agent 进程，工作区、未提交的改动和 Git 授权保持不变，也不会重新克隆仓库；切换失败会退回原来的配置。</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/agents-models.md">在 GitHub 编辑</a></p>
       <nav class="doc-next" aria-label="文档目录">
-    <a href="/guide/workflows/"><span>上一篇</span><strong>工作流</strong></a><a href="/help/repositories/"><span>下一篇</span><strong>仓库与 Git 授权</strong></a>
+    <a href="/help/api/"><span>上一篇</span><strong>工作流 API</strong></a><a href="/help/agent-studio/"><span>下一篇</span><strong>Agent Studio</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#credentials">添加账号</a></li><li class="outline-level-2"><a href="#model-groups">保存模型组</a></li><li class="outline-level-2"><a href="#binding">绑定到智能体</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#credentials">添加账号</a></li><li class="outline-level-2"><a href="#model-groups">保存模型组</a></li><li class="outline-level-2"><a href="#binding">绑定到智能体</a></li><li class="outline-level-2"><a href="#resolution">一轮对话实际用哪个模型</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

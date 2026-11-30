@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/gateway/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/gateway/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/help/" aria-current="true">帮助中心</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/" aria-current="page">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/" aria-current="page">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>文档目录</summary>
       <nav aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/" aria-current="page">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/" aria-current="page">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -75,19 +80,17 @@
       <header class="doc-title"><h1>连接沙箱网关</h1><p>核对网关连接、后端选择与预览策略，连接本地 IDE 或排查启动失败。</p></header>
       <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#connect">连接 Grasp 与 Gateway</a></li><li class="outline-level-2"><a href="#cloud">接入公有云沙箱</a></li><li class="outline-level-2"><a href="#preview">配置应用预览</a></li><li class="outline-level-2"><a href="#network">核对网络可达性</a></li><li class="outline-level-2"><a href="#diagnose">检查创建和恢复</a></li></ul></details>
       <article class="doc-content"><h2 id="connect">连接 Grasp 与 Gateway</h2>
+<p><video class="doc-motion" src="/assets/help/video/transport-zh.mp4" poster="/assets/help/video/transport-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：direct 模式下 Grasp 直连沙箱端点；gateway 模式下所有数据经网关的 v2 认证通道。" title="动画：direct 模式下 Grasp 直连沙箱端点；gateway 模式下所有数据经网关的 v2 认证通道。"></video></p>
 <ol>
-<li>用对应示例配置 Docker、Kubernetes 或 E2B 网关。网关负责镜像、模板和资源规格。</li>
+<li>按 <a href="/help/deploy-docker/">Docker</a>、<a href="/help/deploy-kubernetes/">Kubernetes</a> 或 <a href="/help/deploy-e2b/">E2B</a> 部署教程配置网关。网关负责镜像、模板和资源规格。</li>
 <li>在 Grasp 配置 <code>sandbox.gateway_url</code>，并提供与网关匹配的 API Key。访问 <code>/healthz</code> 确认网关服务已就绪。</li>
 <li>选择 <code>sandbox.gateway_transport</code>。默认 <code>direct</code> 需要客户端和服务端访问对应端点。<code>gateway</code> 通过鉴权后的网关传输，适合端点只在服务端可达的部署。配置了多个命名连接时，新沙箱使用 <code>sandbox.default_gateway</code> 指定的默认连接。已有沙箱沿用创建时的连接。</li>
 </ol>
 <p>完整连接、资源和后端字段见<a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">部署参数参考</a>和<a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md">网关契约</a>。</p>
 <h2 id="cloud">接入公有云沙箱</h2>
-<p>Grasp 通过命名网关连接执行环境。仓库提供 E2B、Kubernetes 和 Docker 三种驱动，每个网关部署运行一种驱动。可以在同一个 Grasp 控制面登记多个网关。</p>
-<ul>
-<li><strong>E2B 兼容服务</strong>。在 E2B 网关配置中填写服务的 <code>e2b.apiURL</code>、<code>e2b.sandboxURL</code>、访问凭据和模板。模板需要包含 Grasp 的引导程序，并能从沙箱回连控制面获取运行时包。参见 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B 模板与网关部署</a>。</li>
-<li><strong>其他云厂商的沙箱 API</strong>。为服务实现适配网关，将创建、查询、销毁和端口发现映射到厂商 API。执行环境需要支持 Grasp 运行时引导与会话端点。私有网络可以通过带鉴权的 v2 通道转发连接。适配前核对平台所需能力，并用一次实际创建、连接和清理验证。参见<a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md#minimum-compatible-api">最小网关契约</a>和<a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md#authenticated-tcp-transport-v2">数据通道协议</a>。</li>
-</ul>
+<p>Grasp 通过命名网关连接执行环境，每个网关部署运行一种驱动，一个 Grasp 可以登记多个网关。E2B Cloud 或兼容服务直接用 <a href="/help/deploy-e2b/">E2B 驱动</a>；其他云厂商的沙箱 API 需要写一个实现最小契约的适配网关，见<a href="/help/deploy-cloud/">接入公有云沙箱</a>。</p>
 <h2 id="preview">配置应用预览</h2>
+<p>这里决定预览怎样暴露给浏览器。Agent 如何登记预览、怎样取点标注和分享，见<a href="/help/preview/">应用预览与标注</a>。</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -116,7 +119,7 @@
 </table></div>
 <p>在 production 使用子域名模式时，配置 HTTPS 及与平台不同的根域。将预览链接按访问凭证处理。CDP 与 noVNC 使用平台代理，保持原始端口在服务侧。要从桌面 IDE 访问沙箱，参阅<a href="/help/local-ide/">本地 IDE</a>。</p>
 <h2 id="network">核对网络可达性</h2>
-<p>分别从 Grasp 和从沙箱验证访问。Docker 检查容器 DNS、宿主转发和防火墙。Kubernetes 检查 Pod DNS、网络策略和目标 ACL。E2B 对内网访问有独立策略，按<a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">部署文档</a>配置必要的目标范围。</p>
+<p>分别从 Grasp 和从沙箱验证访问。Docker 检查容器 DNS、宿主转发和防火墙。Kubernetes 检查 Pod DNS、网络策略和目标 ACL。E2B 对内网访问有独立策略，按 <a href="/help/deploy-e2b/#internal-network">E2B 部署</a>配置必要的目标范围。</p>
 <h2 id="diagnose">检查创建和恢复</h2>
 <p>先看运行详情或 Solo 的沙箱状态，并对照 Gateway 日志。缺失模板、资源不匹配、仓库授权失败和等待容量都可能让环境无法就绪。用新建测试沙箱核对当前配置。空闲回收与恢复行为见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>，常见失败和下一步见<a href="/help/troubleshooting/">排查</a>。</p>
 </article>

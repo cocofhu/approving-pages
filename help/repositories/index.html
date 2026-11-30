@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/repositories/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/repositories/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/help/" aria-current="true">帮助中心</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
@@ -45,13 +50,13 @@
   <div class="docs-layout">
     <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/" aria-current="page">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/" aria-current="page">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -59,13 +64,13 @@
     <details class="docs-nav__mobile"><summary>文档目录</summary>
       <nav aria-label="文档目录"><section class="docs-nav__group">
     <h2>开始使用</h2>
-    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li></ul>
+    <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/repositories/" aria-current="page">仓库与 Git 授权</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/" aria-current="page">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -73,8 +78,9 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>仓库与 Git 授权</h1><p>登记仓库，为私有克隆和推送配置授权，并核对运行采用的分支和提交身份。</p></header>
-      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#register">登记仓库</a></li><li class="outline-level-2"><a href="#at-runtime">运行时如何使用</a></li><li class="outline-level-2"><a href="#github-login">用 GitHub 登录</a></li></ul></details>
-      <article class="doc-content"><h2 id="register">登记仓库</h2>
+      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#register">登记仓库</a></li><li class="outline-level-2"><a href="#at-runtime">运行时如何使用</a></li><li class="outline-level-3"><a href="#injection">授权如何进入沙箱</a></li><li class="outline-level-2"><a href="#github-login">用 GitHub 登录</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/gitauth-zh.mp4" poster="/assets/help/video/gitauth-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：在设置里保存 GitHub Token 和 SSH 密钥并登记两个仓库；沙箱启动时 Token 和 SSH 密钥写入仅 root 可读的凭据目录，Git 和 gh 按仓库地址选用身份；两个仓库克隆到工作区并各自设置提交身份；Agent 最后 git push 并用 gh pr create 开出 PR。" title="动画：在设置里保存 GitHub Token 和 SSH 密钥并登记两个仓库；沙箱启动时 Token 和 SSH 密钥写入仅 root 可读的凭据目录，Git 和 gh 按仓库地址选用身份；两个仓库克隆到工作区并各自设置提交身份；Agent 最后 git push 并用 gh pr create 开出 PR。"></video></p>
+<h2 id="register">登记仓库</h2>
 <ol>
 <li>在「设置 → 凭据」保存 GitHub、GitLab Token 或 SSH 密钥。GitHub 与 GitLab 的 Host 可填官方站点或自己的域名。用 SSH 时一并配置可信主机。</li>
 <li>打开「设置 → 仓库」新增记录。填入仓库 URL，选择与协议和主机匹配的凭据。公开仓库可不选择凭据。</li>
@@ -117,6 +123,14 @@
 git config --get user.name
 git config --get user.email
 </code></pre>
+<h3 id="injection">授权如何进入沙箱</h3>
+<p>沙箱每次启动或恢复时，先清掉上一个节点留下的凭据、gh / glab 登录和 Git 用户信息，再按本次运行的仓库重新写入：</p>
+<ul>
+<li>Token、SSH 私钥和 known_hosts 写入 <code>~/.grasp/git-credentials/</code>，目录权限 700，文件 600。沙箱里没有全局的 Token 环境变量。</li>
+<li>Git 的 <code>credential.helper</code> 和 <code>core.sshCommand</code> 指向同一个助手，<code>gh</code> 和 <code>glab</code> 也按同样的规则配置。每次请求按仓库地址只选一个身份：<strong>仓库 URL 完全匹配</strong>的优先，其次是<strong>主机</strong>匹配，最后是不限主机的 SSH 密钥。认证失败不会换另一个账号重试。</li>
+<li>SSH 必须配置 known_hosts，不会自动接受未知主机。Gitea、Bitbucket 等的 HTTPS 不支持 Token 注入，请改用 SSH。</li>
+<li>仓库克隆到 <code>&lt;工作区&gt;/&lt;仓库名&gt;/</code>，提交用户名和邮箱写进各仓库自己的 Git 配置，同一个沙箱里的多个仓库可以用不同署名。</li>
+</ul>
 <p>如果无法克隆，先检查地址、凭据的 Host 和协议，再确认账号能访问该仓库。修改凭据后，按界面提示重开会话或重试初始化。</p>
 <h2 id="github-login">用 GitHub 登录</h2>
 <p>管理员为自己的 GitHub OAuth App 开启 <strong>Device Flow</strong> 后，可通过 <code>github.oauth_client_id</code> 或 <code>GRASP_GITHUB_OAUTH_CLIENT_ID</code> 提供 Client ID 并重启 Grasp。详见<a href="/help/configuration/#secrets">部署配置</a>。</p>
@@ -124,10 +138,10 @@ git config --get user.email
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/repositories.md">在 GitHub 编辑</a></p>
       <nav class="doc-next" aria-label="文档目录">
-    <a href="/help/agents-models/"><span>上一篇</span><strong>模型组与智能体</strong></a><a href="/help/settings/"><span>下一篇</span><strong>常规设置</strong></a>
+    <a href="/help/agent-studio/"><span>上一篇</span><strong>Agent Studio</strong></a><a href="/help/preview/"><span>下一篇</span><strong>应用预览与标注</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#register">登记仓库</a></li><li class="outline-level-2"><a href="#at-runtime">运行时如何使用</a></li><li class="outline-level-2"><a href="#github-login">用 GitHub 登录</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#register">登记仓库</a></li><li class="outline-level-2"><a href="#at-runtime">运行时如何使用</a></li><li class="outline-level-3"><a href="#injection">授权如何进入沙箱</a></li><li class="outline-level-2"><a href="#github-login">用 GitHub 登录</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

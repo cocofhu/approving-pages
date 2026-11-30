@@ -11,9 +11,14 @@
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/">
   <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/js/locale.js" defer></script>
   <script src="/js/docs.js" defer></script>
   
@@ -32,7 +37,7 @@
         <a href="/help/" aria-current="true">帮助中心</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger " data-search-open hidden>
+        <button type="button" class="search-trigger " data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
@@ -48,7 +53,7 @@
           <div class="help-hero__copy">
             <h1><span class="title-wordmark">Grasp</span> 帮助中心</h1>
             <p>启动云端 Agent，查阅配置项说明，排查运行问题。</p>
-            <button type="button" class="search-trigger search-trigger--hero" data-search-open hidden>
+            <button type="button" class="search-trigger search-trigger--hero" data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索功能、配置名或错误信息</span>
     <kbd aria-hidden="true">/</kbd>
@@ -107,6 +112,12 @@
           </a></li><li><a class="help-card" href="/guide/concepts/">
             <h3>核心概念</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>理解 Agent、模型组、运行、人工门禁、沙箱和产物之间的关系。</p>
+          </a></li><li><a class="help-card" href="/guide/architecture/">
+            <h3>系统架构</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>控制面、沙箱网关、沙箱和浏览器各自负责什么，数据怎样在它们之间流动。</p>
+          </a></li><li><a class="help-card" href="/guide/modules/">
+            <h3>模块架构</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>按代码模块拆解 Web 前端、服务端各层、sandbox-gateway 和沙箱内 backend 的职责与依赖方向。</p>
           </a></li></ul>
         </section><section class="help-group" aria-labelledby="use">
           <h2 id="use"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>使用 Grasp</h2>
@@ -116,15 +127,27 @@
           </a></li><li><a class="help-card" href="/guide/workflows/">
             <h3>工作流</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>用画布连接 Agent 节点与人工门禁，发布后启动、查看结果并处理待办。</p>
+          </a></li><li><a class="help-card" href="/help/api/">
+            <h3>工作流 API</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>为已发布的工作流创建 API Key，从外部系统启动运行、查询状态、下载产物和取消运行。</p>
           </a></li><li><a class="help-card" href="/help/agents-models/">
             <h3>模型组与智能体</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>了解账号、编码工具、模型组和 Agent 的绑定关系，核对一次对话的实际模型。</p>
+          </a></li><li><a class="help-card" href="/help/agent-studio/">
+            <h3>Agent Studio</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>管理 Agent 的工作目录、规则与 skill、MCP、环境变量和能力声明，测试对话，导入导出 Agent 与团队。</p>
           </a></li><li><a class="help-card" href="/help/repositories/">
             <h3>仓库与 Git 授权</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>登记仓库，为私有克隆和推送配置授权，并核对运行采用的分支和提交身份。</p>
+          </a></li><li><a class="help-card" href="/help/preview/">
+            <h3>应用预览与标注</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>Agent 如何登记预览，如何在预览里点选元素提交反馈、允许 Agent 操作页面、用 Live 比较候选，以及分享给访客。</p>
           </a></li><li><a class="help-card" href="/help/settings/">
             <h3>常规设置</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>查看每个界面字段的默认值、影响范围、生效时机和验证方式。</p>
+          </a></li><li><a class="help-card" href="/help/tracking/">
+            <h3>追踪与审计</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>用运行看板跟进进行中的工作，查看通知和产物，按模型统计 Token 与费用，查询和导出审计日志。</p>
           </a></li><li><a class="help-card" href="/help/local-ide/">
             <h3>本地 IDE</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>启用 SSH 网关，登记公钥并从桌面 IDE 或终端连接。</p>
@@ -134,6 +157,24 @@
           <ul class="help-group__items"><li><a class="help-card" href="/help/configuration/">
             <h3>部署配置</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>选择 Docker、Kubernetes 或 E2B 后端，掌握配置入口、覆盖顺序和生效时机。</p>
+          </a></li><li><a class="help-card" href="/help/storage/">
+            <h3>存储与备份</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>选择 SQLite、MySQL 或 PostgreSQL，配置附件目录和 S3 工作区备份，规划一致的备份与恢复。</p>
+          </a></li><li><a class="help-card" href="/help/security/">
+            <h3>账号与安全</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>配置登录账号与管理员、部署模式、浏览器与沙箱访问地址、页面嵌入和预览链接的安全边界。</p>
+          </a></li><li><a class="help-card" href="/help/deploy-docker/">
+            <h3>Docker 部署</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>在一台 Linux 主机上用 Compose 运行 Grasp 和 Docker 驱动网关，完成配置、启动、网络和验收。</p>
+          </a></li><li><a class="help-card" href="/help/deploy-kubernetes/">
+            <h3>Kubernetes 部署</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>在集群中部署 Grasp 和 Kubernetes 驱动网关，沙箱运行在独立命名空间，包含 RBAC、密钥、入口、网络和验收。</p>
+          </a></li><li><a class="help-card" href="/help/deploy-e2b/">
+            <h3>E2B 部署</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>从固定镜像构建 E2B 模板，配置 E2B 网关并与 Grasp 同机启动，处理内网访问、暂停恢复和验收。</p>
+          </a></li><li><a class="help-card" href="/help/deploy-cloud/">
+            <h3>公有云沙箱</h3><span class="link-arrow" aria-hidden="true">→</span>
+            <p>用 E2B 兼容服务或自写的适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、数据通道和多网关登记。</p>
           </a></li><li><a class="help-card" href="/help/configuration-reference/">
             <h3>配置项索引</h3><span class="link-arrow" aria-hidden="true">→</span>
             <p>按配置名查找 Grasp 环境变量、YAML 键、默认值与用途。</p>
