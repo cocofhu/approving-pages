@@ -56,7 +56,7 @@
     <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -70,7 +70,7 @@
     <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -80,7 +80,7 @@
       <header class="doc-title"><h1>Connect public cloud sandboxes</h1><p>Connect a cloud vendor's sandboxes through an E2B-compatible service or your own adapter gateway, with the minimum gateway contract, runtime bootstrap, data channel and named connections.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#contract">Minimum gateway contract</a></li><li class="outline-level-2"><a href="#runtime">What the sandbox needs</a></li><li class="outline-level-2"><a href="#data-plane">Data channel</a></li><li class="outline-level-2"><a href="#named-connections">Register several gateways in Grasp</a></li><li class="outline-level-2"><a href="#verify">Acceptance</a></li></ul></details>
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-cloud-en.mp4" poster="/assets/help/video/deploy-cloud-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: an adapter gateway exposes health, create, get, list, logs, delete and an optional v2 connect endpoint to Grasp. grasp doctor --run-demo creates a sandbox through runtime injection and cleans up. The gateway translates requests to the vendor API, and each item is checked at the end." title="Animation: an adapter gateway exposes health, create, get, list, logs, delete and an optional v2 connect endpoint to Grasp. grasp doctor --run-demo creates a sandbox through runtime injection and cleans up. The gateway translates requests to the vendor API, and each item is checked at the end."></video></p>
-<p>Grasp never calls a cloud vendor’s API directly; it creates and connects sandboxes through a <strong>gateway</strong>. Each gateway deployment runs one driver, and one Grasp can register several gateways. There are two ways to connect cloud sandboxes:</p>
+<p>Grasp never calls a cloud vendor’s API directly; it creates and connects sandboxes through a <strong>gateway</strong>. Each gateway deployment runs one driver, and one Grasp can register several gateways. Pick the approach that fits your service:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -92,6 +92,10 @@
 <tr>
 <td>E2B Cloud or an E2B-compatible service</td>
 <td>Use the repository’s E2B driver, see <a href="/en/help/deploy-e2b/">E2B deployment</a></td>
+</tr>
+<tr>
+<td>Tencent Cloud Agent Sandbox (AGS)</td>
+<td>Use the E2B driver with <code>e2b.dialect: tencent-ags</code> and publish the image as a sandbox tool, see <a href="/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a></td>
 </tr>
 <tr>
 <td>Another vendor’s sandbox API</td>
@@ -185,7 +189,7 @@
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-cloud.md">Edit on GitHub</a></p>
       <nav class="doc-next" aria-label="Browse documentation">
-    <a href="/en/help/deploy-e2b/"><span>Previous</span><strong>E2B deployment</strong></a><a href="/en/help/configuration-reference/"><span>Next</span><strong>Configuration index</strong></a>
+    <a href="/en/help/deploy-ags/"><span>Previous</span><strong>Tencent Cloud AGS</strong></a><a href="/en/help/configuration-reference/"><span>Next</span><strong>Configuration index</strong></a>
   </nav>
     </main>
     <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#contract">Minimum gateway contract</a></li><li class="outline-level-2"><a href="#runtime">What the sandbox needs</a></li><li class="outline-level-2"><a href="#data-plane">Data channel</a></li><li class="outline-level-2"><a href="#named-connections">Register several gateways in Grasp</a></li><li class="outline-level-2"><a href="#verify">Acceptance</a></li></ul></nav>

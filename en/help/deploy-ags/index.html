@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafb">
+  <title>Connect Tencent Cloud Agent Sandbox · Grasp</title>
+  <meta name="description" content="Run Grasp sandboxes on Tencent Cloud Agent Sandbox (AGS) — prepare the registry and permissions, publish a sandbox tool, configure the E2B gateway, then verify and troubleshoot.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/deploy-ags/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-ags/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-ags/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/deploy-ags/">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/js/locale.js" defer></script>
+  <script src="/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/en/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
+        <a href="/en/help/" aria-current="true">Help center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/help/deploy-ags/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/" aria-current="page">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
+      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/" aria-current="page">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Connect Tencent Cloud Agent Sandbox</h1><p>Run Grasp sandboxes on Tencent Cloud Agent Sandbox (AGS) — prepare the registry and permissions, publish a sandbox tool, configure the E2B gateway, then verify and troubleshoot.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#differences">Differences from standard E2B</a></li><li class="outline-level-2"><a href="#prerequisites">Before you start</a></li><li class="outline-level-3"><a href="#role">1. CAM role for image pulls</a></li><li class="outline-level-3"><a href="#permissions">2. Permissions for the publishing account</a></li><li class="outline-level-3"><a href="#credentials">3. Credentials</a></li><li class="outline-level-2"><a href="#image">Step 1: Build and push the image</a></li><li class="outline-level-2"><a href="#publish">Step 2: Publish the sandbox tool</a></li><li class="outline-level-2"><a href="#configure">Step 3: Configure the gateway and Grasp</a></li><li class="outline-level-2"><a href="#verify">Step 4: Verify</a></li><li class="outline-level-2"><a href="#release">Releases and rollback</a></li><li class="outline-level-2"><a href="#troubleshooting">Troubleshooting</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-ags-en.mp4" poster="/assets/help/video/deploy-ags-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: the gateway YAML keeps the E2B driver and sets dialect: tencent-ags, the regional apiURL and the sandbox tool ID. On the build host, ags.Dockerfile adds envd and the image is pushed; prepare-ags-template.py precaches it, creates the sandbox tool and probes it. Grasp and the gateway share a host, and the gateway calls the AGS control API with its API key and reaches sandboxes over the 8081 relay. Finally create, pause and resume, and every connection are checked." title="Animation: the gateway YAML keeps the E2B driver and sets dialect: tencent-ags, the regional apiURL and the sandbox tool ID. On the build host, ags.Dockerfile adds envd and the image is pushed; prepare-ags-template.py precaches it, creates the sandbox tool and probes it. Grasp and the gateway share a host, and the gateway calls the AGS control API with its API key and reaches sandboxes over the 8081 relay. Finally create, pause and resume, and every connection are checked."></video></p>
+<p>Tencent Cloud Agent Sandbox (AGS, part of the Agent Runtime product) exposes an E2B-compatible control API and private traffic channel. Grasp connects to it with the existing E2B gateway driver; set <code>e2b.dialect: tencent-ags</code> in the gateway configuration and no separate adapter gateway is needed. Sandboxes can still <strong>pause and resume with memory</strong>, and idle reclaim follows the E2B rules.</p>
+<p>This chapter walks through one complete setup:</p>
+<ol>
+<li>Prepare Tencent Cloud resources: an image registry, a pull role and account permissions.</li>
+<li>Build and push an image that contains envd.</li>
+<li>Publish the image as an AGS sandbox tool with the preparation tool.</li>
+<li>Configure and start the gateway and Grasp.</li>
+<li>Verify the deployment.</li>
+</ol>
+<p>The deployment boundary (Grasp and the gateway on one host, credentials kept in the gateway, and so on) is the same as in <a href="/en/help/deploy-e2b/#boundary">E2B deployment</a> and isn’t repeated here.</p>
+<h2 id="differences">Differences from standard E2B</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Standard E2B</th>
+<th>Tencent Cloud AGS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Template</td>
+<td>E2B builds a template from the image with its SDK</td>
+<td>A sandbox tool runs the image directly, so the image must contain envd</td>
+</tr>
+<tr>
+<td><code>templateID</code></td>
+<td>The template ID returned by E2B</td>
+<td>The sandbox tool ID, such as <code>sdt-xxxxxxxx</code></td>
+</tr>
+<tr>
+<td>Preparation tool</td>
+<td><code>prepare-template.py</code></td>
+<td><code>prepare-ags-template.py</code></td>
+</tr>
+<tr>
+<td>Gateway settings</td>
+<td><code>apiURL</code>, plus <code>sandboxURL</code> when self-hosted</td>
+<td><code>dialect: tencent-ags</code>, the regional <code>apiURL</code>, <code>sandboxURL</code> left empty</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>Set by the template</td>
+<td>Only 1, 5, 10 or 20 GiB; 20 GiB leaves about 19.6 GiB usable</td>
+</tr>
+<tr>
+<td>Desktop workspace minimum</td>
+<td>30 GiB</td>
+<td>10 GiB</td>
+</tr>
+<tr>
+<td>Internal network access</td>
+<td>Self-hosted setups can add exceptions in the orchestrator</td>
+<td>This chapter covers public mode only; sandboxes reach the Grasp callback over the internet</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under <code>tencent-ags</code> the gateway adapts in two places. AGS always reports envd version <code>0.2.10</code>, whatever envd actually runs in the image, so that value is no longer a gate (sandbox identity, token and ownership checks are unchanged). Bootstrap processes also start with an explicit root working directory, so AGS’s <code>/workspace</code> default doesn’t matter. The preparation tool checks the real envd version in its probe instead.</p>
+<h2 id="prerequisites">Before you start</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Region</td>
+<td>Pick one AGS region, such as <code>ap-guangzhou</code>. The registry, precache and sandbox tools all live there</td>
+</tr>
+<tr>
+<td>Registry</td>
+<td><strong>TCR Enterprise</strong> in the same region (recommended for production) or <strong>CCR Personal</strong> (fine for trials)</td>
+</tr>
+<tr>
+<td>Build host</td>
+<td>Linux amd64 with Docker and Python 3, ideally in the same Tencent Cloud region. The full image is about 4 GB, and cross-border pushes can take over 10 minutes</td>
+</tr>
+<tr>
+<td>Runtime host</td>
+<td>Same as <a href="/en/help/deploy-e2b/#boundary">E2B deployment</a>: Linux amd64, Docker Compose, Grasp and the gateway on one host</td>
+</tr>
+<tr>
+<td>Callback address</td>
+<td>An <strong>HTTPS address reachable from the internet</strong> that sandboxes use for the Grasp callback entry (<code>GRASP_MCP_ADVERTISE</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="role">1. CAM role for image pulls</h3>
+<p>AGS assumes this role to pull images from your private registry.</p>
+<ol>
+<li>In the Tencent Cloud CAM console, open Roles and choose Create Role.</li>
+<li>Choose “Tencent Cloud product service” as the carrier, then <strong>Agent Runtime</strong>. When creating it through the API or Terraform, the trusted principal is the service <code>ags.cloud.tencent.com</code>.</li>
+<li>Attach the preset policy <strong><code>QcloudTCRReadOnlyAccess</code></strong>. CCR Personal needs it too: with only <code>QcloudCCRReadOnlyAccess</code>, sandbox tool creation fails with <code>AuthFailure.Registry</code>.</li>
+<li>Name the role, for example <code>grasp-ags-pull</code>, and note its RoleArn: <code>qcs::cam::uin/&lt;owner UIN&gt;:roleName/grasp-ags-pull</code>.</li>
+</ol>
+<p>For finer-grained access, follow the minimum-permission example in <a href="https://cloud.tencent.com/document/product/1814/129691">Tencent Cloud’s documentation</a> and scope it to your repositories.</p>
+<h3 id="permissions">2. Permissions for the publishing account</h3>
+<p>The sub-account that runs the preparation tool needs the following, and can be limited to your release tool-name prefix:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AGS</td>
+<td><code>CreatePreCacheImageTask</code>, <code>DescribePreCacheImageTask</code>, <code>CreateSandboxTool</code>, <code>DescribeSandboxToolList</code>; add <code>DeleteSandboxTool</code> and <code>DeletePreCacheImage</code> to retire old releases</td>
+</tr>
+<tr>
+<td>CAM</td>
+<td><code>cam:PassRole</code> on the role above</td>
+</tr>
+<tr>
+<td>Registry</td>
+<td>Push access (a CI account is enough)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example custom policy for <code>cam:PassRole</code>:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;2.0&quot;,
+  &quot;statement&quot;: [
+    {&quot;effect&quot;: &quot;allow&quot;, &quot;action&quot;: [&quot;cam:PassRole&quot;],
+     &quot;resource&quot;: [&quot;qcs::cam::uin/&lt;owner UIN&gt;:roleName/grasp-ags-pull&quot;]}
+  ]
+}
+</code></pre>
+<h3 id="credentials">3. Credentials</h3>
+<p>The setup uses two separate credentials. Pass both through the environment only, never on the command line, in configuration files or in the repository:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Source</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tencent Cloud API key (<code>TENCENTCLOUD_SECRET_ID</code> / <code>TENCENTCLOUD_SECRET_KEY</code>, plus <code>TENCENTCLOUD_SESSION_TOKEN</code> for STS temporary credentials)</td>
+<td>The publishing account’s API key or temporary credentials</td>
+<td>Preparation tool: precache and sandbox tool creation</td>
+</tr>
+<tr>
+<td>AGS API key</td>
+<td>API Key management in the AGS console, or the <code>CreateAPIKey</code> API</td>
+<td>The preparation tool’s probe (<code>E2B_API_KEY</code>) and the running gateway</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="image">Step 1: Build and push the image</h2>
+<p>AGS runs the image directly, so it must contain envd. The repository’s <code>ags.Dockerfile</code> adds <a href="https://cloud.tencent.com/document/product/1814/137275">Tencent’s modified envd</a> <code>v0.5.14</code> to a pinned Grasp environment image and writes the same login environment that E2B templates get; nothing else changes.</p>
+<p>From the repository root:</p>
+<pre><code class="language-bash">export SANDBOX_OCI_IMAGE=ghcr.io/cocofhu/universal-sandbox@sha256:&lt;environment image digest&gt;
+export AGS_IMAGE_TAG=&lt;registry&gt;/&lt;namespace&gt;/grasp-ags:&lt;version&gt;
+
+docker build --platform=linux/amd64 \
+  -f sandbox-gateway/deploy/e2b/ags.Dockerfile \
+  --build-arg BASE_IMAGE=&quot;$SANDBOX_OCI_IMAGE&quot; \
+  -t &quot;$AGS_IMAGE_TAG&quot; sandbox-gateway/deploy/e2b
+docker push &quot;$AGS_IMAGE_TAG&quot;
+</code></pre>
+<p>Note the <code>digest: sha256:…</code> on the last line of the <code>docker push</code> output; the next step needs it. The environment image must be pinned with <code>@sha256:</code>. For a desktop template, use the digest of <code>universal-sandbox:&lt;version&gt;-desktop</code> instead.</p>
+<h2 id="publish">Step 2: Publish the sandbox tool</h2>
+<pre><code class="language-bash">python3 -m venv /tmp/grasp-ags-builder
+/tmp/grasp-ags-builder/bin/python -m pip install -r sandbox-gateway/deploy/e2b/requirements-ags.txt
+
+# Set TENCENTCLOUD_SECRET_ID, TENCENTCLOUD_SECRET_KEY and E2B_API_KEY (the AGS API key) first.
+/tmp/grasp-ags-builder/bin/python sandbox-gateway/deploy/e2b/prepare-ags-template.py \
+  --image &quot;$AGS_IMAGE_TAG@sha256:&lt;digest from the push&gt;&quot; \
+  --registry-type enterprise \
+  --role-arn &quot;qcs::cam::uin/&lt;owner UIN&gt;:roleName/grasp-ags-pull&quot; \
+  --region ap-guangzhou \
+  --tool-name grasp-standard-v1 \
+  --name standard \
+  --cpu-count 4 --memory-mb 8192 \
+  --output /tmp/grasp-ags-template.json
+</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--image</code></td>
+<td><code>repository:tag@sha256:digest</code>. The full reference goes to AGS, which rejects both precache and tool creation if the tag now points elsewhere</td>
+</tr>
+<tr>
+<td><code>--registry-type</code></td>
+<td><code>enterprise</code> (TCR Enterprise) or <code>personal</code> (CCR Personal)</td>
+</tr>
+<tr>
+<td><code>--role-arn</code></td>
+<td>The pull role from the previous section</td>
+</tr>
+<tr>
+<td><code>--tool-name</code></td>
+<td>A new sandbox tool name; bump the version on every release, such as <code>grasp-standard-v2</code></td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>The template name in the gateway, also the <code>profile</code> in Grasp named connections</td>
+</tr>
+<tr>
+<td><code>--cpu-count</code> / <code>--memory-mb</code></td>
+<td>Sandbox size; memory must be a multiple of 1024</td>
+</tr>
+<tr>
+<td><code>--storage-gib</code></td>
+<td>Disk tier, default 20; one of 1, 5, 10 or 20</td>
+</tr>
+<tr>
+<td><code>--minimum-workspace-gib</code></td>
+<td>Free space <code>/root/workspace</code> must have at creation; defaults to the disk tier minus 1 and must be below it</td>
+</tr>
+<tr>
+<td><code>--desktop</code></td>
+<td>The image is the desktop variant; also checks desktop dependencies and needs at least 4 CPU, 8192 MiB and 10 GiB of workspace, so only the 20 GiB tier works</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>Validate arguments only, without contacting Tencent Cloud</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tool runs three stages in order:</p>
+<ol>
+<li><strong>Precache the image</strong> with the full <code>tag@digest</code> reference. If the tag now points at a different image, the platform rejects it; the tool also checks the precached digest.</li>
+<li><strong>Create the sandbox tool</strong> with the same <code>tag@digest</code> reference: start command <code>/usr/bin/envd</code>, a <code>/health</code> probe, ports 49983 (envd) and 8081 (gateway relay), public networking. It waits for <code>ACTIVE</code> and checks the digest again.</li>
+<li><strong>Probe</strong>: start a temporary sandbox from the tool with no public ingress or egress and a 5-minute expiry, check the bootstrap, <code>IMAGE_LEVEL</code>, every Agent CLI, the envd version (0.3.0 or later) and the actual free space, then delete it.</li>
+</ol>
+<p>Measured times: about 4 minutes to precache the standard image and 6 for the desktop image; tool creation and the probe take a few seconds each. Re-running with the same tag reuses the existing precache.</p>
+<p>On success the JSON output includes two ready-to-use blocks:</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: &quot;passed&quot;,
+  &quot;envdVersion&quot;: &quot;0.5.14&quot;,
+  &quot;workspaceAvailableBytes&quot;: 21052461056,
+  &quot;gatewayE2B&quot;: {&quot;dialect&quot;: &quot;tencent-ags&quot;, &quot;apiURL&quot;: &quot;https://api.ap-guangzhou.tencentags.com&quot;},
+  &quot;gatewayTemplates&quot;: {&quot;standard&quot;: {&quot;templateID&quot;: &quot;sdt-xxxxxxxx&quot;, &quot;cpuCores&quot;: 4, &quot;memoryMB&quot;: 8192, &quot;diskGi&quot;: 19}}
+}
+</code></pre>
+<p>On failure, <code>stage</code> shows where it stopped (<code>precache</code>, <code>tool</code>, <code>probe</code> or <code>cleanup</code>) and <code>message</code> explains why; when the sandbox tool fails, <code>toolStatusReason</code> carries Tencent Cloud’s error code. If the <code>tool</code> or <code>probe</code> stage fails (the tool never becomes <code>ACTIVE</code>, the wait times out, the digest differs, or the probe fails), the sandbox tool is kept and <code>toolID</code> is reported for investigation; delete it in the AGS console when you’re done.</p>
+<p>A sandbox tool pins the image digest when it is created. In testing, re-pushing the same tag with a different image did not change what new sandboxes from that tool ran. Still use a new tag for every release and turn on tag immutability in TCR Enterprise, so versions stay easy to trace.</p>
+<p>Publish the desktop template separately:</p>
+<pre><code class="language-bash">/tmp/grasp-ags-builder/bin/python sandbox-gateway/deploy/e2b/prepare-ags-template.py \
+  --image &quot;$AGS_DESKTOP_IMAGE_TAG@sha256:&lt;digest&gt;&quot; \
+  --registry-type enterprise --role-arn &quot;qcs::cam::uin/&lt;owner UIN&gt;:roleName/grasp-ags-pull&quot; \
+  --tool-name grasp-desktop-v1 --name desktop --desktop \
+  --cpu-count 4 --memory-mb 8192 --minimum-workspace-gib 10 \
+  --output /tmp/grasp-ags-desktop.json
+</code></pre>
+<h2 id="configure">Step 3: Configure the gateway and Grasp</h2>
+<p>Copy <code>gatewayE2B</code> and <code>gatewayTemplates</code> into the gateway YAML (start from <code>sandbox-gateway/deploy/e2b/gateway.example.yaml</code> and keep it outside the repository):</p>
+<pre><code class="language-yaml">driver: e2b
+e2b:
+  dialect: tencent-ags
+  apiURL: https://api.ap-guangzhou.tencentags.com
+  stateDir: /data/e2b
+  defaultTemplate: standard
+  templates:
+    standard: {templateID: sdt-xxxxxxxx, cpuCores: 4, memoryMB: 8192, diskGi: 19}
+    desktop:  {templateID: sdt-yyyyyyyy, cpuCores: 4, memoryMB: 8192, diskGi: 10}
+</code></pre>
+<p>Leave <code>sandboxURL</code> out; the gateway uses the domain AGS returns for each sandbox. With a single template, <code>defaultTemplate</code> can be omitted.</p>
+<p>Keep the environment file outside the repository with restricted permissions, for example <code>/absolute/private/grasp-ags.env</code>:</p>
+<pre><code class="language-dotenv">GRASP_CONFIG=/absolute/private/grasp.yaml
+E2B_GATEWAY_CONFIG=/absolute/private/gateway.ags.yaml
+E2B_API_KEY=&lt;AGS API key&gt;
+SANDBOX_GATEWAY_API_KEY=&lt;key shared by Grasp and the gateway&gt;
+GRASP_SECRETS_KEY=&lt;stable encryption key&gt;
+GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
+GRASP_MCP_ADVERTISE=https://grasp-callback.example.com
+</code></pre>
+<ul>
+<li><code>E2B_API_KEY</code> is the AGS API key; the gateway uses it to call AGS.</li>
+<li><code>GRASP_MCP_ADVERTISE</code> must be an HTTPS address AGS sandboxes can reach from the internet. It only needs to forward <code>/mcp/</code>, <code>/sandbox-inject/</code> and <code>GET /embed-api/origin/&lt;runID&gt;</code>; see the <a href="/en/help/deploy-e2b/#boundary">E2B deployment boundary</a>.</li>
+<li>Instead of putting <code>dialect</code> and <code>apiURL</code> in the YAML, you can set <code>E2B_DIALECT=tencent-ags</code> and <code>E2B_API_URL=https://api.ap-guangzhou.tencentags.com</code> in the environment file. When both are set, the environment wins.</li>
+</ul>
+<p>Start the stack and issue a setup code:</p>
+<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml config --quiet
+docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml up -d --build
+docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
+</code></pre>
+<p>Use the setup code in the web UI to create the first administrator. To use the desktop template, set <code>profile: desktop</code> in a Grasp named connection.</p>
+<h2 id="verify">Step 4: Verify</h2>
+<p>The template probe doesn’t replace a real run. Create a Solo session in Grasp and confirm each item:</p>
+<ul>
+<li>The session starts, and the agent reads and writes <code>/root/workspace</code> and finishes a turn.</li>
+<li>The terminal, browser IDE (code-server) and app preview work, and the agent’s MCP calls reach Grasp.</li>
+<li>After Stop environment, reopening the session resumes the same sandbox with files and background processes intact.</li>
+<li>With the SSH gateway enabled, a local IDE can connect; see <a href="/en/help/local-ide/">Local IDE</a>.</li>
+<li>On the desktop template, the desktop is visible, the desktop MCP can take screenshots and launch apps, and the Blender MCP can edit the scene.</li>
+<li>After deleting the session, the matching sandbox instance is gone from the AGS console.</li>
+</ul>
+<p>This repository has been tested with the gateway code in the Guangzhou region: create and ready in about 10–13 seconds, pause in about 10 seconds, resume in about 1–4 seconds, with SSH, IDE, preview, CDP, noVNC, the desktop MCP and the Blender MCP all working and processes and scenes kept across resume. Not yet accepted on AGS: Docker inside the sandbox, multiple snapshots (<code>solo_backup.keep &gt; 1</code>) and VPC networking.</p>
+<h2 id="release">Releases and rollback</h2>
+<ul>
+<li>To upgrade the environment image, build a new tag (never overwrite an existing one), publish it with a new <code>--tool-name</code>, replace <code>templateID</code> in the gateway YAML with the new tool ID, and restart the gateway.</li>
+<li>Keep the previous sandbox tool. To roll back, change <code>templateID</code> back; existing sandboxes are unaffected.</li>
+<li>For gradual rollout, register the old and new template names in one gateway or run a separate gateway, and shift traffic with the named connection’s <code>profile</code> or <code>default_gateway</code>.</li>
+<li>For multiple regions, precache and create tools in each region and run one gateway per region with its own <code>apiURL</code> and <code>stateDir</code>.</li>
+<li>Delete unused tools and precaches in the AGS console; the platform refuses to delete precaches still referenced by sandboxes.</li>
+</ul>
+<p>Billing covers AGS CPU and memory run time plus storage; paused sandboxes, precache and the registry are billed separately. See <a href="https://cloud.tencent.com/document/product/1814/133249">Tencent Cloud billing</a>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>toolStatusReason</code> is <code>AuthFailure.Registry</code></td>
+<td>The pull role lacks <code>QcloudTCRReadOnlyAccess</code>, or its carrier isn’t Agent Runtime</td>
+</tr>
+<tr>
+<td><code>CreateSandboxTool was rejected</code> with <code>UnauthorizedOperation</code></td>
+<td>The publishing account lacks the AGS actions or <code>cam:PassRole</code></td>
+</tr>
+<tr>
+<td><code>does not resolve to the supplied digest</code>, or <code>the precached image digest differs from the pinned --image digest</code></td>
+<td>The tag was pushed with a different image. Confirm the digest or use a new tag</td>
+</tr>
+<tr>
+<td>Sandbox tool <code>FAILED</code> with <code>DependencyUnavailable</code></td>
+<td>The platform couldn’t pull the image, usually from a third-party registry or a network glitch. Confirm the registry is in the same region and retry</td>
+</tr>
+<tr>
+<td><code>private dependency/capacity probe failed</code></td>
+<td>The image isn’t a Grasp environment image, or its envd, CLIs or bootstrap don’t match this code version. Rebuild from the environment image for your Grasp version</td>
+</tr>
+<tr>
+<td>Not enough free space</td>
+<td><code>--minimum-workspace-gib</code> exceeds what the disk tier provides; the 20 GiB tier allows at most 19</td>
+</tr>
+<tr>
+<td>Bootstrap fails or waits until it times out after a session is created</td>
+<td>Under <code>tencent-ags</code> the gateway can’t see the real envd version and relies on the preparation tool’s probe. Make sure the sandbox tool was published with <code>prepare-ags-template.py</code>: a hand-made tool, or an image with an older envd, fails only at this point</td>
+</tr>
+<tr>
+<td>Gateway log shows <code>unsupported envd version</code></td>
+<td>The gateway configuration is missing <code>dialect: tencent-ags</code>, or the gateway is too old</td>
+</tr>
+<tr>
+<td>Gateway log shows <code>cwd '/workspace' does not exist</code></td>
+<td>The gateway is too old; upgrade to a version that supports <code>tencent-ags</code></td>
+</tr>
+<tr>
+<td>A new session hangs while downloading the runtime</td>
+<td>Sandboxes can’t reach <code>GRASP_MCP_ADVERTISE</code>. Make sure it’s an internet-reachable HTTPS address that exposes only the callback paths</td>
+</tr>
+</tbody>
+</table></div>
+<p>See the <a href="/en/help/gateway-reference/#e2b">gateway configuration index</a> for every setting, and the repository’s full <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B deployment guide</a>.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-ags.md">Edit on GitHub</a></p>
+      <nav class="doc-next" aria-label="Browse documentation">
+    <a href="/en/help/deploy-e2b/"><span>Previous</span><strong>E2B deployment</strong></a><a href="/en/help/deploy-cloud/"><span>Next</span><strong>Public cloud sandboxes</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#differences">Differences from standard E2B</a></li><li class="outline-level-2"><a href="#prerequisites">Before you start</a></li><li class="outline-level-3"><a href="#role">1. CAM role for image pulls</a></li><li class="outline-level-3"><a href="#permissions">2. Permissions for the publishing account</a></li><li class="outline-level-3"><a href="#credentials">3. Credentials</a></li><li class="outline-level-2"><a href="#image">Step 1: Build and push the image</a></li><li class="outline-level-2"><a href="#publish">Step 2: Publish the sandbox tool</a></li><li class="outline-level-2"><a href="#configure">Step 3: Configure the gateway and Grasp</a></li><li class="outline-level-2"><a href="#verify">Step 4: Verify</a></li><li class="outline-level-2"><a href="#release">Releases and rollback</a></li><li class="outline-level-2"><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/en/">
+    <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help center">
+        <a href="/en/help/">Help center</a>
+        <a href="/en/guide/quick-start/">Quick start</a>
+        <a href="/en/help/configuration/">Configuration reference</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

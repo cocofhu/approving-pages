@@ -56,7 +56,7 @@
     <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -70,7 +70,7 @@
     <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -80,7 +80,7 @@
       <header class="doc-title"><h1>接入公有云沙箱</h1><p>用 E2B 兼容服务或自写的适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、数据通道和多网关登记。</p></header>
       <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#contract">最小网关契约</a></li><li class="outline-level-2"><a href="#runtime">沙箱里要有什么</a></li><li class="outline-level-2"><a href="#data-plane">数据通道</a></li><li class="outline-level-2"><a href="#named-connections">在 Grasp 登记多个网关</a></li><li class="outline-level-2"><a href="#verify">验收</a></li></ul></details>
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-cloud-zh.mp4" poster="/assets/help/video/deploy-cloud-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：适配网关对 Grasp 暴露健康、创建、查询、列表、日志、删除和可选的 v2 连接接口；grasp doctor --run-demo 经运行时注入创建沙箱并清理；网关把请求翻译成厂商 API；最后逐项验收。" title="动画：适配网关对 Grasp 暴露健康、创建、查询、列表、日志、删除和可选的 v2 连接接口；grasp doctor --run-demo 经运行时注入创建沙箱并清理；网关把请求翻译成厂商 API；最后逐项验收。"></video></p>
-<p>Grasp 不直接调用云厂商的 API，而是通过<strong>网关</strong>创建和连接沙箱。每个网关部署运行一种驱动，一个 Grasp 可以登记多个网关。接入云沙箱有两条路：</p>
+<p>Grasp 不直接调用云厂商的 API，而是通过<strong>网关</strong>创建和连接沙箱。每个网关部署运行一种驱动，一个 Grasp 可以登记多个网关。按你的服务选择接入方式：</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -92,6 +92,10 @@
 <tr>
 <td>E2B Cloud 或 E2B 兼容服务</td>
 <td>直接用仓库里的 E2B 驱动，见 <a href="/help/deploy-e2b/">E2B 部署</a></td>
+</tr>
+<tr>
+<td>腾讯云 Agent Sandbox（AGS）</td>
+<td>用 E2B 驱动并设置 <code>e2b.dialect: tencent-ags</code>，镜像发布为沙箱工具，见<a href="/help/deploy-ags/">接入腾讯云 Agent Sandbox</a></td>
 </tr>
 <tr>
 <td>其他云厂商的沙箱 API</td>
@@ -185,7 +189,7 @@
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/deploy-cloud.md">在 GitHub 编辑</a></p>
       <nav class="doc-next" aria-label="文档目录">
-    <a href="/help/deploy-e2b/"><span>上一篇</span><strong>E2B 部署</strong></a><a href="/help/configuration-reference/"><span>下一篇</span><strong>配置项索引</strong></a>
+    <a href="/help/deploy-ags/"><span>上一篇</span><strong>腾讯云 AGS</strong></a><a href="/help/configuration-reference/"><span>下一篇</span><strong>配置项索引</strong></a>
   </nav>
     </main>
     <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#contract">最小网关契约</a></li><li class="outline-level-2"><a href="#runtime">沙箱里要有什么</a></li><li class="outline-level-2"><a href="#data-plane">数据通道</a></li><li class="outline-level-2"><a href="#named-connections">在 Grasp 登记多个网关</a></li><li class="outline-level-2"><a href="#verify">验收</a></li></ul></nav>
