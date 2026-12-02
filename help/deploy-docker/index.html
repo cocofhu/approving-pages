@@ -101,9 +101,9 @@ umask 077
 openssl rand -base64 32    # GRASP_SECRETS_KEY
 </code></pre>
 <p>编写 <code>$grasp_deploy_dir/production.env</code>，替换所有占位值后执行 <code>chmod 600</code>：</p>
-<pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:4.0.4
-SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:4.0.4
-SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:4.0.4
+<pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:5.0.0
+SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:5.0.0
+SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:5.0.0
 GRASP_PORT=8080
 GRASP_GATEWAY_PORT=8899
 SANDBOX_GATEWAY_API_KEY=REPLACE_WITH_GENERATED_GATEWAY_KEY
@@ -153,7 +153,7 @@ GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
   -f compose.release.yaml -f &quot;$grasp_deploy_dir/compose.production.yaml&quot;)
 &quot;${grasp_compose[@]}&quot; config --quiet
 &quot;${grasp_compose[@]}&quot; pull
-docker pull ghcr.io/cocofhu/universal-sandbox:4.0.4
+docker pull ghcr.io/cocofhu/universal-sandbox:5.0.0
 &quot;${grasp_compose[@]}&quot; up -d
 &quot;${grasp_compose[@]}&quot; ps
 curl --fail --silent http://127.0.0.1:8080/api/health
