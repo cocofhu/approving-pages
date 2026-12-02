@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Accounts, addresses, and deployment security · Grasp</title>
   <meta name="description" content="Configure login accounts and admins, deployment mode, browser and sandbox addresses, page embedding, and the security boundary of preview and share links.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/security/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,43 +76,43 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
       <header class="doc-title"><h1>Accounts, addresses, and deployment security</h1><p>Configure login accounts and admins, deployment mode, browser and sandbox addresses, page embedding, and the security boundary of preview and share links.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#deployment-mode">Deployment mode</a></li><li class="outline-level-2"><a href="#accounts">Login accounts</a></li><li class="outline-level-3"><a href="#rate-limit">Login rate limits</a></li><li class="outline-level-3"><a href="#admins">What admins can do</a></li><li class="outline-level-2"><a href="#addresses">Addresses</a></li><li class="outline-level-2"><a href="#embedding">Embedding in another portal</a></li><li class="outline-level-2"><a href="#preview-links">Preview and share links</a></li><li class="outline-level-2"><a href="#checklist">Before going live</a></li></ul></details>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#deployment-mode">Deployment mode</a></li><li class="outline-level-2"><a href="#accounts">Login accounts</a></li><li class="outline-level-3"><a href="#rate-limit">Login rate limits</a></li><li class="outline-level-3"><a href="#admins">Administrator permissions</a></li><li class="outline-level-2"><a href="#addresses">Addresses</a></li><li class="outline-level-2"><a href="#embedding">Embedding in another portal</a></li><li class="outline-level-2"><a href="#preview-links">Preview and share links</a></li><li class="outline-level-2"><a href="#checklist">Before going live</a></li></ul></details>
       <article class="doc-content"><h2 id="deployment-mode">Deployment mode</h2>
-<p><code>server.deployment_mode</code> / <code>GRASP_DEPLOYMENT_MODE</code> describes the trust boundary of a deployment.</p>
+<p><code>server.deployment_mode</code> / <code>GRASP_DEPLOYMENT_MODE</code> defines the deployment's trust boundary:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Value</th>
-<th>For</th>
+<th>Intended for</th>
 <th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>development</code> (default)</td>
-<td>Source development</td>
-<td>The default</td>
+<td>Local source development</td>
+<td>Relaxes production-only checks for local development and debugging</td>
 </tr>
 <tr>
 <td><code>local-demo</code></td>
 <td>The <code>./start.sh</code> release stack</td>
-<td>Local trials only, loopback only</td>
+<td>Local evaluation only, restricted to loopback</td>
 </tr>
 <tr>
 <td><code>production</code></td>
 <td>Shared or public deployments</td>
-<td>Requires an explicit credential encryption key; subdomain previews require HTTPS on a different registrable domain</td>
+<td>Requires an explicit credential encryption key; subdomain previews require HTTPS on a separate registrable domain</td>
 </tr>
 </tbody>
 </table></div>
-<p>Use <code>production</code> for any shared, remote, or production deployment.</p>
+<p>Always use <code>production</code> for shared, remote, or production deployments.</p>
 <h2 id="accounts">Login accounts</h2>
-<p>Accounts live in the Grasp database, and web login, the API and the SSH gateway share them.</p>
+<p>Accounts are stored in the Grasp database. Web sessions (<code>/api</code>) and the SSH gateway share these accounts, while external <code>/v1</code> workflow triggers authenticate with per-workflow API keys.</p>
 <ol>
 <li>
-<p>Start a fresh deployment with an empty database, then issue a one-time installation code from the deploy terminal:</p>
+<p>Start a fresh deployment with an empty database, then issue a one-time installation code from the deployment terminal:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -145,26 +145,26 @@
 </table></div>
 </li>
 <li>
-<p>On the login page, enter the installation code, a username and a password to create the first admin. The code is valid for 30 minutes and expires once used.</p>
+<p>On the login page, enter the installation code, a username, and a password to create the initial administrator. The code remains valid for 30 minutes and expires immediately upon use.</p>
 </li>
 <li>
-<p>After signing in, change your password under “Account”. Admins use “Manage accounts” to create accounts, make them admins or members, disable them and reset passwords; at least one enabled admin must remain.</p>
+<p>After signing in, change your password under <strong>Account</strong>. Admins use <strong>Manage accounts</strong> to create users, assign admin or member roles, disable accounts, and reset passwords; at least one enabled admin must remain.</p>
 </li>
 </ol>
 <ul>
-<li>Usernames are 3–32 letters, digits, dots, underscores or hyphens; passwords are at least 12 characters and at most 72 bytes.</li>
-<li><code>auth.session_ttl</code> / <code>GRASP_AUTH_SESSION_TTL</code> sets how long a login lasts, <code>168h</code> by default; forms like <code>7d</code> work too.</li>
+<li>Usernames must be 3–32 characters using letters, digits, dots, underscores, or hyphens; passwords must be at least 12 characters and at most 72 bytes.</li>
+<li><code>auth.session_ttl</code> / <code>GRASP_AUTH_SESSION_TTL</code> sets login session duration (<code>168h</code> by default; forms such as <code>7d</code> are also accepted).</li>
 </ul>
 <h3 id="rate-limit">Login rate limits</h3>
-<p>The window is one minute: first-time setup, login and password changes share 10 attempts per source IP, and at most 5 per account from the same source.</p>
-<p>Behind a reverse proxy, set <code>server.trusted_proxies</code> / <code>GRASP_TRUSTED_PROXIES</code> to the proxy IPs or private ranges Grasp actually sees, and have the proxy set a trusted client IP header. Otherwise everyone behind the proxy shares one allowance and concurrent logins get 429. Kubernetes Ingress Pod IPs change, so use a range rather than a single <code>/32</code>. Direct deployments use <code>[]</code>. Restart Grasp after changing it.</p>
-<h3 id="admins">What admins can do</h3>
-<p>Admin accounts can also:</p>
+<p>Rate limiting uses a one-minute window: initial setup, login, and password changes share a cap of 10 attempts per source IP, with at most 5 attempts per account from the same source.</p>
+<p>Behind a reverse proxy, set <code>server.trusted_proxies</code> / <code>GRASP_TRUSTED_PROXIES</code> to the proxy IP addresses or private CIDR ranges Grasp actually observes, and configure the proxy to set a trusted client IP header. Otherwise all users behind the proxy share one rate-limit bucket and concurrent logins hit <code>429</code>. Because Kubernetes Ingress Pod IPs change across restarts, specify a CIDR range rather than a single <code>/32</code>. Direct deployments should use <code>[]</code>. Restart Grasp after changing this setting.</p>
+<h3 id="admins">Administrator permissions</h3>
+<p>Admin accounts can additionally:</p>
 <ul>
-<li>save Settings → General, see <a href="/en/help/settings/">General settings</a>;</li>
-<li>edit model prices in usage analytics;</li>
-<li>run workspace maintenance;</li>
-<li>enter any sandbox through the SSH gateway. Other accounts can only enter their own Solo sandboxes, and <code>ssh_gateway.admins_only</code> restricts it to admins; see <a href="/en/help/local-ide/">Local IDE</a>.</li>
+<li>save changes under Settings → General; see <a href="/en/help/settings/">General settings</a>;</li>
+<li>edit model pricing in usage analytics;</li>
+<li>run workspace maintenance operations;</li>
+<li>connect to any sandbox through the SSH gateway. Regular members may connect only to their own Solo sandboxes, and <code>ssh_gateway.admins_only</code> restricts access solely to admins; see <a href="/en/help/local-ide/">Local IDE</a>.</li>
 </ul>
 <h2 id="addresses">Addresses</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -179,57 +179,57 @@
 <tr>
 <td><code>server.public_advertise</code> / <code>GRASP_PUBLIC_ADVERTISE</code></td>
 <td><code>http://localhost:&lt;port&gt;</code></td>
-<td>The address browsers use for Grasp, used for preview proxy links</td>
+<td>External address browsers use to reach Grasp, used when building preview proxy links</td>
 </tr>
 <tr>
 <td><code>server.mcp_advertise</code> / <code>GRASP_MCP_ADVERTISE</code></td>
 <td><code>http://host.docker.internal:&lt;port&gt;</code></td>
-<td>The address sandboxes use to reach Grasp for runtime and configuration bundles and MCP</td>
+<td>Address sandboxes use to reach Grasp for runtime and configuration bundles and MCP calls</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>mcp_advertise</code> must be reachable <strong>from inside the sandbox</strong> and point at the API entry that serves <code>/mcp/runs/:runId</code>, not a front-end-only host. The gateway data channel does not replace it. When sandboxes never become ready or agents cannot reach grasp-tool, check this first. For all connection directions, see <a href="/en/guide/architecture/#network">Architecture</a>.</p>
+<p><code>mcp_advertise</code> must be reachable <strong>from inside each sandbox</strong> and point to the API endpoint serving <code>/mcp/runs/:runId</code> rather than a static-frontend-only host. The gateway data channel does not replace this path. If sandboxes stall during startup or agents cannot call grasp-tool, verify this setting first. See <a href="/en/guide/architecture/#network">Architecture</a> for the full connection map.</p>
 <h2 id="embedding">Embedding in another portal</h2>
-<p>Other sites cannot embed Grasp in an iframe by default. To allow it, list origins in <code>server.frame_ancestors</code> / <code>GRASP_FRAME_ANCESTORS</code>, separated by spaces or commas, for example <code>https://portal.example.com</code>.</p>
+<p>Embedding Grasp inside an iframe is blocked by default. To permit it, list allowed origins in <code>server.frame_ancestors</code> / <code>GRASP_FRAME_ANCESTORS</code> separated by spaces or commas (for example <code>https://portal.example.com</code>).</p>
 <h2 id="preview-links">Preview and share links</h2>
 <ul>
-<li>App previews open through Grasp’s path proxy, and the link itself is the credential. Check who can see the content before sharing it.</li>
-<li>For wildcard-subdomain previews, <code>preview.expose.subdomain.base_url</code> accepts host names only, not IPs; production requires HTTPS on a different registrable domain from the platform so preview pages cannot read platform cookies. See <a href="/en/help/gateway/#preview">Gateway and previews</a>.</li>
-<li>Temporary gate approval links grant the permissions chosen at creation: reply, cancel, decide, or live preview. They can be regenerated or revoked, and creation, use, and revocation are audited; see <a href="/en/help/tracking/#audit">Tracking and audit</a>.</li>
-<li>Sandbox CDP and noVNC have no application-level authentication and stay on the container or cluster network; users always reach the desktop through Grasp’s proxy.</li>
+<li>App previews are served through Grasp's path proxy, where the URL itself acts as a bearer capability; verify who should see the preview before sharing it.</li>
+<li>For wildcard-subdomain previews, <code>preview.expose.subdomain.base_url</code> accepts domain names only (not IP addresses); <code>production</code> mode requires HTTPS on a separate registrable domain from the platform so preview pages cannot access platform cookies. See <a href="/en/help/gateway/#preview">Gateway and previews</a>.</li>
+<li>Temporary gate approval links expose only the permissions selected at creation (reply, cancel, decide, or live preview). They can be regenerated or revoked at any time, and creation, access, and revocation are audited; see <a href="/en/help/tracking/#audit">Tracking and audit</a>.</li>
+<li>Sandbox CDP and noVNC endpoints carry no application-level authentication and remain private to the container or cluster network; users always reach the desktop through Grasp's proxy.</li>
 </ul>
 <h2 id="checklist">Before going live</h2>
 <ol>
-<li><code>GRASP_DEPLOYMENT_MODE=production</code>, the first admin was created with an installation code, and <code>trusted_proxies</code> matches the real proxy.</li>
-<li><code>GRASP_SECRETS_KEY</code> is set and backed up; see <a href="/en/help/storage/#secrets-key">Storage and backups</a>.</li>
-<li>Grasp and the gateway share a long random API key, and the gateway is not exposed to the internet.</li>
-<li><code>public_advertise</code> uses HTTPS and <code>mcp_advertise</code> is reachable from inside sandboxes.</li>
-<li>Ports such as 8080 and 8899 are open only to the networks that need them; open the SSH gateway port separately when you enable it.</li>
+<li><code>GRASP_DEPLOYMENT_MODE=production</code>, the initial admin has been created via installation code, and <code>trusted_proxies</code> matches the active proxy CIDR.</li>
+<li><code>GRASP_SECRETS_KEY</code> is configured and backed up; see <a href="/en/help/storage/#secrets-key">Storage and backups</a>.</li>
+<li>Grasp and the sandbox gateway share a strong random API key, and the gateway is not exposed to the public internet.</li>
+<li><code>public_advertise</code> serves over HTTPS and <code>mcp_advertise</code> is reachable from inside sandboxes.</li>
+<li>Ports such as <code>8080</code> and <code>8899</code> are restricted to required networks; open the SSH gateway port separately if enabled.</li>
 </ol>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/security.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/security.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/help/storage/"><span>Previous</span><strong>Storage and backups</strong></a><a href="/en/help/deploy-docker/"><span>Next</span><strong>Docker deployment</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#deployment-mode">Deployment mode</a></li><li class="outline-level-2"><a href="#accounts">Login accounts</a></li><li class="outline-level-3"><a href="#rate-limit">Login rate limits</a></li><li class="outline-level-3"><a href="#admins">What admins can do</a></li><li class="outline-level-2"><a href="#addresses">Addresses</a></li><li class="outline-level-2"><a href="#embedding">Embedding in another portal</a></li><li class="outline-level-2"><a href="#preview-links">Preview and share links</a></li><li class="outline-level-2"><a href="#checklist">Before going live</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#deployment-mode">Deployment mode</a></li><li class="outline-level-2"><a href="#accounts">Login accounts</a></li><li class="outline-level-3"><a href="#rate-limit">Login rate limits</a></li><li class="outline-level-3"><a href="#admins">Administrator permissions</a></li><li class="outline-level-2"><a href="#addresses">Addresses</a></li><li class="outline-level-2"><a href="#embedding">Embedding in another portal</a></li><li class="outline-level-2"><a href="#preview-links">Preview and share links</a></li><li class="outline-level-2"><a href="#checklist">Before going live</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

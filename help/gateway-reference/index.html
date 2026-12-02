@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>网关与沙箱参数索引 · Grasp</title>
-  <meta name="description" content="查询 Gateway 公共字段、Docker、Kubernetes、E2B 与沙箱运行时变量的默认值和影响。">
+  <meta name="description" content="查询沙箱网关公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。">
   <link rel="canonical" href="https://www.approving-ai.com/help/gateway-reference/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/gateway-reference/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/gateway-reference/">
@@ -31,7 +31,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" href="/help/configuration/">配置</a>
         <a href="/help/" aria-current="true">帮助中心</a>
@@ -77,9 +77,9 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
-      <header class="doc-title"><h1>网关与沙箱参数索引</h1><p>查询 Gateway 公共字段、Docker、Kubernetes、E2B 与沙箱运行时变量的默认值和影响。</p></header>
-      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#common">网关公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></details>
-      <article class="doc-content"><p>修改网关配置后重启对应服务，并用新建测试环境验证。选用与 <code>driver</code> 一致的后端段。时间为秒，内存为 MiB，磁盘为 GiB。Grasp 平台字段在<a href="/help/configuration-reference/">配置项索引</a>，连接步骤见<a href="/help/gateway/">网关与预览</a>。</p>
+      <header class="doc-title"><h1>网关与沙箱参数索引</h1><p>查询沙箱网关公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#common">网关公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></details>
+      <article class="doc-content"><p>修改沙箱网关配置后需重启网关服务，并通过新建测试沙箱验证。请选用与 <code>driver</code> 对应的后端配置段；除特别标注外，时间单位均为秒，内存为 MiB，磁盘为 GiB。Grasp 服务端参数见<a href="/help/configuration-reference/">配置项索引</a>，网关接入与预览策略见<a href="/help/gateway/">网关与预览</a>。</p>
 <h2 id="common">网关公共设置</h2>
 <div class="table-scroll" tabindex="0"><table class="reference-table" role="table">
 <thead>
@@ -481,12 +481,12 @@
 </tbody>
 </table></div>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/gateway-reference.md">在 GitHub 编辑</a></p>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/gateway-reference.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
     <a href="/help/gateway/"><span>上一篇</span><strong>网关与预览</strong></a><a href="/help/sandbox-lifecycle/"><span>下一篇</span><strong>沙箱生命周期</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#common">网关公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#common">网关公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -496,20 +496,20 @@
       <nav aria-label="帮助中心">
         <a href="/help/">帮助中心</a>
         <a href="/guide/quick-start/">快速开始</a>
-        <a href="/help/configuration/">配置参考</a>
+        <a href="/help/configuration-reference/">配置项索引</a>
         
         <a href="https://github.com/cocofhu/grasp">源码</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
       <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
         role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
-        placeholder="搜索功能、配置名或错误信息">
+        placeholder="搜索功能、配置项或错误信息">
       <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
     </div>
     <p class="search-dialog__status" data-search-status role="status" hidden></p>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>General settings explained · Grasp</title>
-  <meta name="description" content="Look up the defaults, scope, effective time, and verification for the fields in General settings.">
+  <meta name="description" content="Look up the defaults, scope, effective timing, and verification method for each field in General settings.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/settings/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/settings/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/settings/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,22 +76,22 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
-      <header class="doc-title"><h1>General settings explained</h1><p>Look up the defaults, scope, effective time, and verification for the fields in General settings.</p></header>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
+      <header class="doc-title"><h1>General settings explained</h1><p>Look up the defaults, scope, effective timing, and verification method for each field in General settings.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#sandbox-idle">Sandbox idle reclaim</a></li><li class="outline-level-2"><a href="#sandbox-capacity">Maximum active sandboxes</a></li><li class="outline-level-2"><a href="#sandbox-memory">Sandbox memory override</a></li><li class="outline-level-2"><a href="#agent-idle">Agent inactivity timeout</a></li><li class="outline-level-2"><a href="#workspace-brand">Workspace and branding</a></li></ul></details>
-      <article class="doc-content"><p>Open Settings → General. Numeric fields display the source of their current value. Environment overrides lock the relevant fields. An administrator can change deployment variables and restart the service.</p>
+      <article class="doc-content"><p>Open Settings → General. Each numeric field displays the source of its active value. Fields overridden by environment variables appear read-only; administrators must update the deployment configuration and restart the relevant service to change them.</p>
 <h2 id="sandbox-idle">Sandbox idle reclaim</h2>
-<p><strong>Default 360 minutes. Minimum 1 minute.</strong> Applies to automatic reclaim for E2B. Time starts after a complete model turn when the queue is empty. Opening the page, preview, or regular terminal leaves the timer as it was. An active local IDE connection through the Grasp SSH gateway defers reclaim. A new interval starts when the last connection closes.</p>
-<p>Changes apply on future idle checks. Verify the timer and backend in Solo’s sandbox information. An individual session can choose <strong>Never auto-reclaim</strong> or <strong>Keep running</strong>, depending on the surface. Release Docker and Kubernetes environments by stopping, closing, or cancelling. YAML: <code>sandbox.idle_ttl_minutes</code>.</p>
+<p><strong>Default 360 minutes; minimum 1 minute.</strong> Applies to automatic idle reclaim on E2B backends only. The countdown begins once a complete model turn finishes and the message queue is empty; viewing the web UI, opening previews, or using a regular terminal does not reset it. While a local IDE remains connected through the Grasp SSH gateway, reclaim is deferred until the last connection closes, after which a fresh interval starts.</p>
+<p>Changes take effect on subsequent idle checks and can be verified alongside the backend type in Solo's sandbox info panel. To exempt a single session, toggle <strong>Never auto-reclaim</strong> from the sidebar context menu or <strong>Keep running</strong> in the sandbox info panel. Docker and Kubernetes sandboxes are released when stopped, closed, or cancelled. YAML key: <code>sandbox.idle_ttl_minutes</code>.</p>
 <h2 id="sandbox-capacity">Maximum active sandboxes</h2>
-<p><strong>Default 15. Minimum 1.</strong> Shared across all purposes and backends. Creating, running, and releasing sandboxes occupy slots. Reaching the limit restricts new sandboxes and restores, and new workflow runs can queue. This value also supplies the workflow concurrency limit.</p>
-<p>Check the usage and limit after saving. Lowering the limit allows existing work to continue and holds new requests until there is room. YAML: <code>sandbox.max_sandboxes</code>.</p>
+<p><strong>Default 15; minimum 1.</strong> Shared across all workloads and backends; sandboxes that are provisioning, active, or still tearing down all count toward the cap. Once reached, new creations and restores are throttled and incoming workflow runs queue; this cap also serves as the workflow concurrency limit.</p>
+<p>Verify active usage against the limit after saving. Lowering the cap allows existing workloads to finish and holds new requests until slots become available. YAML key: <code>sandbox.max_sandboxes</code>.</p>
 <h2 id="sandbox-memory">Sandbox memory override</h2>
-<p><strong>Default 0, following the gateway or template.</strong> A nonzero value of at least 1024 MiB applies to newly created sandboxes. Docker and Kubernetes values must fit their gateway limit. On E2B the value must match the selected template. The agent, builds, and browser share that environment’s memory.</p>
-<p>Create a new sandbox to verify the resources. Enter <code>0</code> to clear the override. YAML: <code>sandbox.sandbox_memory_mb</code>. The <code>GRASP_SANDBOX_MEMORY_MB</code> environment variable locks the field.</p>
+<p><strong>Default 0 (follows gateway or template defaults).</strong> Any nonzero value must be at least <code>1024</code> MiB and applies to newly created sandboxes only. Docker and Kubernetes values must fit within the gateway resource cap, while E2B values must match the selected template specification. The agent, build processes, and embedded browser share this memory allocation.</p>
+<p>Create a new sandbox to verify the applied limit, or enter <code>0</code> to clear the override. YAML key: <code>sandbox.sandbox_memory_mb</code>; setting the <code>GRASP_SANDBOX_MEMORY_MB</code> environment variable locks this UI field.</p>
 <h2 id="agent-idle">Agent inactivity timeout</h2>
-<p><strong>Default 20 minutes. UI range 2–120 minutes.</strong> With no output, CPU activity, or disk activity for this interval, the system first attempts to resume. If the agent remains inactive, it ends that turn. A change applies starting on the next turn.</p>
-<p>Check the run details for a turn that ended because of inactivity. Canvas node duration and sandbox readiness are separate limits. YAML <code>sandbox.chat_idle_timeout_seconds</code> and environment variable <code>GRASP_CHAT_IDLE_SEC</code> use seconds.</p>
+<p><strong>Default 20 minutes; UI range 2–120 minutes.</strong> If no output, CPU activity, or disk activity occurs for this interval, Grasp attempts one recovery before ending the turn if inactivity persists. Changes apply starting on the next turn.</p>
+<p>Turns terminated for inactivity are marked in run details. Canvas node duration limits and sandbox readiness timeouts are configured independently. YAML key <code>sandbox.chat_idle_timeout_seconds</code> and environment variable <code>GRASP_CHAT_IDLE_SEC</code> are specified in seconds.</p>
 <h2 id="workspace-brand">Workspace and branding</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -103,26 +103,26 @@
 <tbody>
 <tr>
 <td>Workspace name and description</td>
-<td>Change the workspace’s display information.</td>
+<td>Updates the workspace's displayed name and summary.</td>
 </tr>
 <tr>
 <td>Unknown model display name</td>
-<td>Changes the label in usage reports, chart legends, and run details. Up to 64 characters. Blank restores the default label. Recorded usage retains its original attribution.</td>
+<td>Updates the fallback label in usage reports, chart legends, and run details (up to 64 characters; blank restores the default). Historical usage retains its original attribution.</td>
 </tr>
 <tr>
 <td>Product name</td>
-<td>Admins can change the name shared by the sidebar and application home. Up to 40 characters. Blank uses Grasp.</td>
+<td>Admins can customize the product name shown in the sidebar and app home (up to 40 characters; blank defaults to Grasp).</td>
 </tr>
 <tr>
 <td>Home subtitle</td>
-<td>Admins can change the subtitle on the application home page. Up to 80 characters. Blank uses the default for the current language.</td>
+<td>Admins can customize the subtitle on the application home page (up to 80 characters; blank uses the active language's default).</td>
 </tr>
 </tbody>
 </table></div>
-<p>Use the <a href="/en/help/configuration-reference/">Configuration index</a> for deployment keys and <a href="/en/help/configuration/">Deployment and configuration</a> for gateway and backend behavior.</p>
+<p>See the <a href="/en/help/configuration-reference/">Configuration index</a> for deployment keys and <a href="/en/help/configuration/">Deployment configuration</a> for gateway and backend behavior.</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/settings.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/settings.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/help/preview/"><span>Previous</span><strong>App preview and annotation</strong></a><a href="/en/help/tracking/"><span>Next</span><strong>Tracking and audit</strong></a>
   </nav>
     </main>
@@ -133,17 +133,17 @@
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>接入公有云沙箱 · Grasp</title>
-  <meta name="description" content="用 E2B 兼容服务或自写的适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、数据通道和多网关登记。">
+  <meta name="description" content="通过 E2B 兼容服务或自定义适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、v2 数据通道与多网关登记。">
   <link rel="canonical" href="https://www.approving-ai.com/help/deploy-cloud/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-cloud/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-cloud/">
@@ -31,7 +31,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" href="/help/configuration/">配置</a>
         <a href="/help/" aria-current="true">帮助中心</a>
@@ -77,29 +77,29 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
-      <header class="doc-title"><h1>接入公有云沙箱</h1><p>用 E2B 兼容服务或自写的适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、数据通道和多网关登记。</p></header>
-      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#contract">最小网关契约</a></li><li class="outline-level-2"><a href="#runtime">沙箱里要有什么</a></li><li class="outline-level-2"><a href="#data-plane">数据通道</a></li><li class="outline-level-2"><a href="#named-connections">在 Grasp 登记多个网关</a></li><li class="outline-level-2"><a href="#verify">验收</a></li></ul></details>
+      <header class="doc-title"><h1>接入公有云沙箱</h1><p>通过 E2B 兼容服务或自定义适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、v2 数据通道与多网关登记。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#contract">最小网关契约</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时要求</a></li><li class="outline-level-2"><a href="#data-plane">数据通道</a></li><li class="outline-level-2"><a href="#named-connections">在 Grasp 登记多个网关</a></li><li class="outline-level-2"><a href="#verify">验证</a></li></ul></details>
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-cloud-zh.mp4" poster="/assets/help/video/deploy-cloud-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：适配网关对 Grasp 暴露健康、创建、查询、列表、日志、删除和可选的 v2 连接接口；grasp doctor --run-demo 经运行时注入创建沙箱并清理；网关把请求翻译成厂商 API；最后逐项验收。" title="动画：适配网关对 Grasp 暴露健康、创建、查询、列表、日志、删除和可选的 v2 连接接口；grasp doctor --run-demo 经运行时注入创建沙箱并清理；网关把请求翻译成厂商 API；最后逐项验收。"></video></p>
-<p>Grasp 不直接调用云厂商的 API，而是通过<strong>网关</strong>创建和连接沙箱。每个网关部署运行一种驱动，一个 Grasp 可以登记多个网关。按你的服务选择接入方式：</p>
+<p>Grasp 不直接对接各云厂商私有 API，而是统一通过<strong>沙箱网关</strong>创建和连接沙箱。每个网关实例运行单一驱动，一个 Grasp 服务可同时登记多个命名网关。按所用云服务选择接入路径：</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>你的服务</th>
-<th>做法</th>
+<th>目标服务</th>
+<th>接入方式</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>E2B Cloud 或 E2B 兼容服务</td>
-<td>直接用仓库里的 E2B 驱动，见 <a href="/help/deploy-e2b/">E2B 部署</a></td>
+<td>直接使用仓库内置的 E2B 驱动，见 <a href="/help/deploy-e2b/">E2B 部署</a></td>
 </tr>
 <tr>
 <td>腾讯云 Agent Sandbox（AGS）</td>
-<td>用 E2B 驱动并设置 <code>e2b.dialect: tencent-ags</code>，镜像发布为沙箱工具，见<a href="/help/deploy-ags/">接入腾讯云 Agent Sandbox</a></td>
+<td>复用 E2B 驱动并配置 <code>e2b.dialect: tencent-ags</code>，将镜像发布为沙箱工具，见<a href="/help/deploy-ags/">接入腾讯云 Agent Sandbox</a></td>
 </tr>
 <tr>
 <td>其他云厂商的沙箱 API</td>
-<td>写一个适配网关，实现下面的最小契约，把请求翻译成厂商 API</td>
+<td>实现一个遵循下方最小契约的适配网关，将请求转换为目标厂商 API</td>
 </tr>
 </tbody>
 </table></div>
@@ -108,29 +108,29 @@
 <thead>
 <tr>
 <th>能力</th>
-<th>接口</th>
+<th>接口要求</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>健康检查</td>
-<td><code>GET /healthz</code> 返回 2xx</td>
+<td><code>GET /healthz</code> 返回 <code>2xx</code></td>
 </tr>
 <tr>
 <td>创建</td>
-<td><code>POST /api/v1/sandboxes</code>，接受镜像、环境变量、标签、端口、资源和 <code>config.bundleUrl</code>；返回 <code>202</code>，状态 <code>creating</code>，下载镜像时可以是 <code>pulling</code></td>
+<td><code>POST /api/v1/sandboxes</code>，接受镜像、环境变量、标签、端口、资源与 <code>config.bundleUrl</code>；返回 <code>202</code> 与状态 <code>creating</code>（拉取镜像阶段可返回 <code>pulling</code>）</td>
 </tr>
 <tr>
 <td>查询</td>
-<td><code>GET /api/v1/sandboxes/{id}</code> 返回状态和端点</td>
+<td><code>GET /api/v1/sandboxes/{id}</code> 返回当前状态与服务端点</td>
 </tr>
 <tr>
 <td>列表</td>
-<td><code>GET /api/v1/sandboxes?label=key:value</code>，多个标签取交集</td>
+<td><code>GET /api/v1/sandboxes?label=key:value</code>，多个标签按交集（AND）过滤</td>
 </tr>
 <tr>
 <td>删除</td>
-<td><code>DELETE /api/v1/sandboxes/{id}</code> 返回 2xx</td>
+<td><code>DELETE /api/v1/sandboxes/{id}</code> 返回 <code>2xx</code></td>
 </tr>
 <tr>
 <td>日志</td>
@@ -138,30 +138,30 @@
 </tr>
 <tr>
 <td>就绪</td>
-<td>状态 <code>running</code>，并带 <code>session</code> 端点</td>
+<td>状态进入 <code>running</code> 并返回 <code>session</code> 端点</td>
 </tr>
 <tr>
 <td>鉴权</td>
-<td>Bearer token，网关侧 <code>SBGW_API_KEYS</code>，Grasp 侧 <code>GRASP_SANDBOX_GATEWAY_API_KEY</code></td>
+<td>Bearer Token：网关侧配置 <code>SBGW_API_KEYS</code>，Grasp 侧配置 <code>GRASP_SANDBOX_GATEWAY_API_KEY</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>接口细节见仓库的<a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md#minimum-compatible-api">网关契约</a>。</p>
-<h2 id="runtime">沙箱里要有什么</h2>
+<p>完整接口定义见仓库中的<a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md#minimum-compatible-api">网关契约</a>。</p>
+<h2 id="runtime">沙箱运行时要求</h2>
 <ul>
-<li>镜像只包含环境和 <code>/grasp-bootstrap.sh</code>（作为入口）。Grasp 在创建请求的环境变量里传 <code>GRASP_RUNTIME_URL</code> 和下载鉴权，引导程序下载运行时包并启动；拿不到时容器以 1 退出。</li>
-<li>运行中的沙箱通过 SSH 更新运行时。退出码 4 表示运行时包需要更新的镜像，所以要<strong>先升级 Grasp 服务端，再换新镜像</strong>。</li>
-<li>沙箱内部要能访问 <code>server.mcp_advertise</code>，用于下载运行时、配置、产物和 MCP 回连。数据通道不能代替这条路由。</li>
+<li>沙箱镜像仅封装基础环境与入口脚本 <code>/grasp-bootstrap.sh</code>。Grasp 在创建请求的环境变量中注入 <code>GRASP_RUNTIME_URL</code> 与下载凭证，引导程序拉取运行时包并启动；无法拉取时容器以退出码 <code>1</code> 退出。</li>
+<li>运行中的沙箱通过 SSH 热更新运行时包。退出码 <code>4</code> 表示新运行时包依赖更新版本的基础镜像，因此升级顺序始终为<strong>先升级 Grasp 服务端，再切换新沙箱镜像</strong>。</li>
+<li>沙箱内部必须能连通 <code>server.mcp_advertise</code>，用于拉取运行时包、配置包、产物文件与回连 MCP；网关数据通道不替代该路径。</li>
 </ul>
 <h2 id="data-plane">数据通道</h2>
-<p>SSH、会话、IDE 可以直连，各自有鉴权。Grasp 不在厂商网络里时，网关可以实现可选的 <strong>v2 认证通道</strong>：</p>
+<p>SSH、会话与 IDE 端口均具备独立鉴权，可在网络互通时直连。当 Grasp 位于云厂商专有网络外部时，适配网关可实现可选的 <strong>v2 认证通道</strong>：</p>
 <ul>
-<li><code>GET /api/v2/info</code> 声明协议、端口、profile 和能力；</li>
-<li><code>GET /api/v2/sandboxes/{nativeID}/connect/{guestPort}</code> 升级为 <code>grasp-tcp-v1</code>，所有服务都经这条通道转发；</li>
-<li>中间的反向代理要转发 WebSocket Upgrade 并允许长连接；</li>
-<li>CDP 和 noVNC 保持私有，浏览器仍走 Grasp 的会话鉴权。</li>
+<li><code>GET /api/v2/info</code> 声明协议版本、端口、profile 与支持的能力；</li>
+<li><code>GET /api/v2/sandboxes/{nativeID}/connect/{guestPort}</code> 升级为 <code>grasp-tcp-v1</code> 协议，统一转发沙箱内各项服务流量；</li>
+<li>链路中间的反向代理须透传 WebSocket Upgrade 并支持长连接；</li>
+<li>CDP 与 noVNC 始终保持私有，浏览器侧沿用 Grasp 会话鉴权。</li>
 </ul>
-<p>协议见<a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md#authenticated-tcp-transport-v2">数据通道说明</a>。</p>
+<p>详细协议见<a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md#authenticated-tcp-transport-v2">数据通道说明</a>。</p>
 <h2 id="named-connections">在 Grasp 登记多个网关</h2>
 <pre><code class="language-yaml">sandbox:
   gateway_url: https://gateway-docker.example.test
@@ -177,22 +177,22 @@
   default_gateway: cloud-v1
 </code></pre>
 <ul>
-<li>新沙箱用 <code>default_gateway</code>（或 <code>GRASP_SANDBOX_DEFAULT_GATEWAY</code>）；已有沙箱沿用创建时的连接，工作区不会迁移。</li>
-<li>连接的 <code>id</code> 写进沙箱 ID，是永久的路由键。还有沙箱在用时不要改名或改地址。</li>
-<li>命名连接默认走 <code>gateway</code> transport；key 只留在服务端，不进入浏览器地址或沙箱环境。</li>
-<li>改连接或默认值后重启 Grasp。</li>
+<li>新建沙箱默认路由至 <code>default_gateway</code>（或 <code>GRASP_SANDBOX_DEFAULT_GATEWAY</code>）；已有沙箱继续沿用创建时的网关连接，工作区不会自动跨网关迁移。</li>
+<li>连接 <code>id</code> 会编码进沙箱 ID 作为永久路由键；只要仍有沙箱在使用该连接，切勿重命名或更改其目标地址。</li>
+<li>命名连接默认采用 <code>gateway</code> 传输模式；API Key 仅驻留服务端，不会暴露至浏览器地址或沙箱环境。</li>
+<li>修改网关列表或默认网关后需重启 Grasp。</li>
 </ul>
-<h2 id="verify">验收</h2>
+<h2 id="verify">验证</h2>
 <pre><code class="language-bash">grasp doctor --run-demo
 </code></pre>
-<p>它检查网关健康，经 Grasp 正常的运行时注入路径创建沙箱，检查产物隔离，然后清理。之后再用真实会话确认终端、Agent 往返、IDE、预览和删除后的清理；私有网络还要确认 v2 通道。</p>
+<p>该命令会依次校验网关健康状态、经标准运行时注入路径创建沙箱、检查产物隔离性并自动清理资源。完成后再通过真实会话验证终端、Agent 往返调用、浏览器 IDE、应用预览与删除后清理；私有网络部署另需确认 v2 通道稳定连通。</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/deploy-cloud.md">在 GitHub 编辑</a></p>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/deploy-cloud.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
     <a href="/help/deploy-ags/"><span>上一篇</span><strong>腾讯云 AGS</strong></a><a href="/help/configuration-reference/"><span>下一篇</span><strong>配置项索引</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#contract">最小网关契约</a></li><li class="outline-level-2"><a href="#runtime">沙箱里要有什么</a></li><li class="outline-level-2"><a href="#data-plane">数据通道</a></li><li class="outline-level-2"><a href="#named-connections">在 Grasp 登记多个网关</a></li><li class="outline-level-2"><a href="#verify">验收</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#contract">最小网关契约</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时要求</a></li><li class="outline-level-2"><a href="#data-plane">数据通道</a></li><li class="outline-level-2"><a href="#named-connections">在 Grasp 登记多个网关</a></li><li class="outline-level-2"><a href="#verify">验证</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -202,20 +202,20 @@
       <nav aria-label="帮助中心">
         <a href="/help/">帮助中心</a>
         <a href="/guide/quick-start/">快速开始</a>
-        <a href="/help/configuration/">配置参考</a>
+        <a href="/help/configuration-reference/">配置项索引</a>
         
         <a href="https://github.com/cocofhu/grasp">源码</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
       <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
         role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
-        placeholder="搜索功能、配置名或错误信息">
+        placeholder="搜索功能、配置项或错误信息">
       <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
     </div>
     <p class="search-dialog__status" data-search-status role="status" hidden></p>

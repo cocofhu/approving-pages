@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Deploy with Docker · Grasp</title>
-  <meta name="description" content="Run Grasp and the Docker gateway with Compose on one Linux host, from configuration and startup to networking and acceptance.">
+  <meta name="description" content="Run Grasp and the Docker sandbox gateway with Compose on a single Linux host, covering configuration, startup, networking, and verification.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/deploy-docker/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-docker/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-docker/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,31 +76,31 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
-      <header class="doc-title"><h1>Deploy with Docker</h1><p>Run Grasp and the Docker gateway with Compose on one Linux host, from configuration and startup to networking and acceptance.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#before">Before you start</a></li><li class="outline-level-2"><a href="#config">1. Prepare the deploy config</a></li><li class="outline-level-2"><a href="#network">2. Network and ingress</a></li><li class="outline-level-2"><a href="#start">3. Validate, pull and start</a></li><li class="outline-level-2"><a href="#verify">4. Acceptance</a></li><li class="outline-level-2"><a href="#data">Data, upgrades and recovery</a></li></ul></details>
-      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-docker-en.mp4" poster="/assets/help/video/deploy-docker-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: production.env is written outside the repo, one set of Compose arguments validates, pulls and starts the stack, and the health checks pass. Grasp and the Docker gateway share host networking and the gateway creates sandbox containers through docker.sock. Finally the terminal, files, Agent round trip, IDE, preview and noVNC are checked one by one." title="Animation: production.env is written outside the repo, one set of Compose arguments validates, pulls and starts the stack, and the health checks pass. Grasp and the Docker gateway share host networking and the gateway creates sandbox containers through docker.sock. Finally the terminal, files, Agent round trip, IDE, preview and noVNC are checked one by one."></video></p>
-<p>The Docker driver suits a single Linux host: Grasp and the gateway run side by side, and sandboxes are containers on the host’s Docker. For a local trial, <a href="/en/guide/quick-start/">Quick start</a> is enough; these are the full steps for a shared or production deployment.</p>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Deploy with Docker</h1><p>Run Grasp and the Docker sandbox gateway with Compose on a single Linux host, covering configuration, startup, networking, and verification.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#before">Before you start</a></li><li class="outline-level-2"><a href="#config">1. Prepare the deployment config</a></li><li class="outline-level-2"><a href="#network">2. Network and ingress</a></li><li class="outline-level-2"><a href="#start">3. Validate, pull, and start</a></li><li class="outline-level-2"><a href="#verify">4. Verify the deployment</a></li><li class="outline-level-2"><a href="#data">Data, upgrades, and recovery</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-docker-en.mp4" poster="/assets/help/video/deploy-docker-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: production.env is written outside the repo, one set of Compose arguments validates, pulls and starts the stack, and the health checks pass. Grasp and the Docker gateway share host networking and the gateway creates sandbox containers through docker.sock. Finally the terminal, files, agent round trip, IDE, preview and noVNC are checked one by one." title="Animation: production.env is written outside the repo, one set of Compose arguments validates, pulls and starts the stack, and the health checks pass. Grasp and the Docker gateway share host networking and the gateway creates sandbox containers through docker.sock. Finally the terminal, files, agent round trip, IDE, preview and noVNC are checked one by one."></video></p>
+<p>The Docker driver is designed for a single Linux host: Grasp and the sandbox gateway run side by side while sandboxes run as containers on the host's Docker Engine. For a local trial, <a href="/en/guide/quick-start/">Quick start</a> is sufficient; follow the steps below for a shared or production deployment.</p>
 <h2 id="before">Before you start</h2>
 <ul>
-<li>A Linux amd64 host with Git, Docker Engine and Compose v2, and an account that can use the Docker socket.</li>
-<li>A domain, a TLS reverse proxy, and a persistent disk with enough space.</li>
-<li>Grasp and the gateway use <code>network_mode: host</code>, so ports 8080 and 8899 must be free.</li>
-<li>The gateway mounts <code>/var/run/docker.sock</code>, and sandboxes run privileged with Docker in Docker. Docker socket access equals host admin rights, so run only trusted workloads on this host.</li>
+<li>A Linux amd64 host with Git, Docker Engine, and Compose v2 installed, plus an operator account with Docker socket access.</li>
+<li>A domain name, a TLS reverse proxy, and persistent disk storage with adequate capacity.</li>
+<li>Grasp and the gateway use <code>network_mode: host</code>, so default ports <code>8080</code> and <code>8899</code> must be available.</li>
+<li>The gateway mounts <code>/var/run/docker.sock</code>, and sandboxes run <code>privileged</code> to support Docker-in-Docker. Because Docker socket access grants host-root equivalence, run only trusted workloads on this host.</li>
 </ul>
-<h2 id="config">1. Prepare the deploy config</h2>
-<p>Keep the real configuration outside the repository:</p>
+<h2 id="config">1. Prepare the deployment config</h2>
+<p>Keep production configuration files outside the Git repository:</p>
 <pre><code class="language-bash">grasp_deploy_dir=&quot;$HOME/.config/grasp-deploy&quot;
 install -d -m 700 &quot;$grasp_deploy_dir&quot;
 cp sandbox-gateway/deploy/docker/compose.production.example.yaml \
   &quot;$grasp_deploy_dir/compose.production.yaml&quot;
 umask 077
 </code></pre>
-<p>On first install, generate the gateway key and the encryption key. Never change <code>GRASP_SECRETS_KEY</code> once set; changing it makes saved credentials unreadable.</p>
+<p>On first install, generate the gateway API key and credential master key. Never rotate <code>GRASP_SECRETS_KEY</code> once set, or existing encrypted credentials will become unreadable:</p>
 <pre><code class="language-bash">openssl rand -hex 32       # SANDBOX_GATEWAY_API_KEY
 openssl rand -base64 32    # GRASP_SECRETS_KEY
 </code></pre>
-<p>Write <code>$grasp_deploy_dir/production.env</code>, replace every placeholder, then <code>chmod 600</code> it:</p>
+<p>Create <code>$grasp_deploy_dir/production.env</code>, replace all placeholder values, and lock permissions with <code>chmod 600</code>:</p>
 <pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:4.0.4
 SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:4.0.4
 SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:4.0.4
@@ -113,10 +113,10 @@ GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
 GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
 </code></pre>
 <ul>
-<li>Use the three images from one accepted release, pinned to digests in production.</li>
-<li>Set <code>GRASP_TRUSTED_PROXIES</code> to the reverse proxy IPs or ranges that actually connect to Grasp; the example fits a proxy forwarding over loopback. Without it, everyone behind the proxy shares one login allowance, see <a href="/en/help/security/#rate-limit">Login rate limits</a>.</li>
-<li>The env file only feeds Compose variables; it doesn’t reach containers by itself. The bundled override forwards the variables above explicitly. Add other settings to the service <code>environment</code> or mount a config file.</li>
-<li>The sandbox image goes only to the gateway. Sandbox CPU and memory are unlimited by default; to limit them, set <code>docker.resources.default/max</code> in the gateway YAML and keep Grasp’s memory override at <code>0</code>.</li>
+<li>Pull all three images from the same verified release, and pin them by digest in production.</li>
+<li>Set <code>GRASP_TRUSTED_PROXIES</code> to the reverse proxy IP addresses or CIDRs that connect to Grasp (the example fits a local loopback proxy). Without it, all proxied users share one login rate-limit bucket; see <a href="/en/help/security/#rate-limit">Login rate limits</a>.</li>
+<li>The <code>.env</code> file only supplies Compose substitution variables—it is not injected automatically into containers. The bundled override (<code>compose.production.yaml</code>) forwards the variables above explicitly; add extra settings under service <code>environment</code> or mount a config file.</li>
+<li>The sandbox image is passed only to the gateway. Sandbox CPU and memory are uncapped by default; set <code>docker.resources.default/max</code> in the gateway YAML and leave Grasp's memory override at <code>0</code> to enforce caps.</li>
 </ul>
 <h2 id="network">2. Network and ingress</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -129,25 +129,25 @@ GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
 <tbody>
 <tr>
 <td><code>GRASP_PUBLIC_ADVERTISE</code></td>
-<td>The address browsers use for Grasp, with scheme and any non-default port</td>
+<td>Browser-facing URL for Grasp, including scheme and any non-default port</td>
 </tr>
 <tr>
 <td><code>GRASP_MCP_ADVERTISE</code></td>
-<td>A Grasp address reachable <strong>from inside the sandbox</strong>, for runtime downloads, MCP, model and Git callbacks. <code>127.0.0.1</code> inside a container is the container itself</td>
+<td>Grasp address reachable <strong>from inside sandboxes</strong> for runtime downloads, MCP calls, and callbacks; <code>127.0.0.1</code> inside a container refers to the container itself</td>
 </tr>
 <tr>
 <td>Grasp → gateway</td>
-<td><code>http://127.0.0.1:8899</code> on the same host, with matching keys</td>
+<td>Local <code>http://127.0.0.1:8899</code> with matching API keys</td>
 </tr>
 <tr>
 <td>Sandbox → internal network</td>
-<td>Container DNS, Docker network routes, host forwarding and the target’s ACL must all allow it</td>
+<td>Container DNS, Docker routes, host forwarding, and target service ACLs must all permit traffic</td>
 </tr>
 </tbody>
 </table></div>
-<p>The reverse proxy serves HTTPS and forwards to 8080, keeping the original Host with port (for example nginx <code>proxy_set_header Host $http_host</code>) and WebSocket upgrades, with long-connection timeouts. Previews use <code>/preview/...</code>, so no separate preview domain is needed. Use the host firewall so 8080 accepts only the reverse proxy and sandbox callbacks, and never expose the Docker socket, gateway, CDP or noVNC.</p>
-<h2 id="start">3. Validate, pull and start</h2>
-<p>From the repository root, use one set of Compose arguments for everything:</p>
+<p>Configure the reverse proxy to terminate HTTPS and forward to port <code>8080</code>, preserving the original <code>Host</code> header with port (for example <code>proxy_set_header Host $http_host</code> in Nginx), forwarding WebSocket upgrades, and setting long-lived timeouts. Previews serve under <code>/preview/...</code>, so no separate preview domain is required. Restrict host port <code>8080</code> via firewall to the reverse proxy and sandbox callbacks, and never expose the Docker socket, gateway, CDP, or noVNC publicly.</p>
+<h2 id="start">3. Validate, pull, and start</h2>
+<p>From the repository root, run every command with the same Compose flags:</p>
 <pre><code class="language-bash">grasp_compose=(docker compose --project-name grasp \
   --env-file &quot;$grasp_deploy_dir/production.env&quot; \
   -f compose.release.yaml -f &quot;$grasp_deploy_dir/compose.production.yaml&quot;)
@@ -159,18 +159,18 @@ docker pull ghcr.io/cocofhu/universal-sandbox:4.0.4
 curl --fail --silent http://127.0.0.1:8080/api/health
 curl --fail --silent http://127.0.0.1:8899/healthz
 </code></pre>
-<p>Once the services are ready, issue an installation code and enter it with a username and password on the web page to create the first admin:</p>
+<p>Once healthy, issue a one-time installation code and create the first administrator on the web login page:</p>
 <pre><code class="language-bash">&quot;${grasp_compose[@]}&quot; exec -T grasp /app/grasp-server setup-code
 </code></pre>
-<p>The code is valid for 30 minutes. A fresh instance needs an empty database and empty app and gateway volumes. <code>config --quiet</code> validates without printing expanded secrets. Data stays in <code>.localdata</code> at the repository root. Don’t manage this stack with <code>./start.sh</code> afterwards, since it doesn’t carry the override.</p>
-<h2 id="verify">4. Acceptance</h2>
-<p>Health checks only show the processes respond. Sign in to Grasp, configure model and Git credentials, create a test session and confirm:</p>
+<p>The code expires after 30 minutes. A fresh deployment requires an empty database and clean app/gateway data volumes. <code>config --quiet</code> validates syntax without printing expanded secrets. Persistent data stays under <code>.localdata</code> in the repository root. Do not run <code>./start.sh</code> against this stack afterwards because it omits the production override.</p>
+<h2 id="verify">4. Verify the deployment</h2>
+<p>Health endpoints only confirm that processes respond. Sign in to Grasp, configure model and Git credentials, start a test session, and verify each path:</p>
 <ul>
-<li>the sandbox starts, the terminal runs commands, and files persist across sessions;</li>
-<li>the Agent and MCP round trip works;</li>
-<li>IDE over HTTP and WebSocket, a registered app preview and the noVNC desktop all open.</li>
+<li>a sandbox provisions cleanly, terminal commands succeed, and workspace files persist across stop/restore;</li>
+<li>the agent and MCP round trip succeeds;</li>
+<li>the browser IDE (HTTP and WebSocket), registered app preview, and noVNC desktop all open cleanly.</li>
 </ul>
-<p>Check internal targets from the sandbox terminal, for example:</p>
+<p>Verify internal network targets from inside the sandbox terminal:</p>
 <pre><code class="language-bash">getent hosts git.internal.example.com
 curl --connect-timeout 5 --max-time 15 -I https://git.internal.example.com
 </code></pre>
@@ -183,28 +183,28 @@ curl --connect-timeout 5 --max-time 15 -I https://git.internal.example.com
 </thead>
 <tbody>
 <tr>
-<td>Gateway returns 401</td>
-<td>API keys on both sides, <code>gateway</code> transport</td>
+<td>Gateway returns <code>401</code></td>
+<td>API keys on both sides, <code>gateway</code> transport setting</td>
 </tr>
 <tr>
-<td>Concurrent logins return 429</td>
-<td><code>GRASP_TRUSTED_PROXIES</code> and the client IP header the proxy sets</td>
+<td>Concurrent logins return <code>429</code></td>
+<td><code>GRASP_TRUSTED_PROXIES</code> and the proxy client IP header</td>
 </tr>
 <tr>
-<td>Container keeps exiting, runtime download fails</td>
-<td>Gateway and sandbox logs; DNS, routes and TLS from the sandbox to <code>GRASP_MCP_ADVERTISE</code></td>
+<td>Container exits repeatedly or runtime download fails</td>
+<td>Gateway and sandbox logs; DNS, routing, and TLS from sandbox to <code>GRASP_MCP_ADVERTISE</code></td>
 </tr>
 <tr>
-<td>UI works, terminal, IDE or noVNC drops</td>
-<td>Reverse proxy WebSocket, timeouts and Host</td>
+<td>UI loads, but terminal, IDE, or noVNC drops</td>
+<td>Reverse proxy WebSocket upgrade, timeouts, and <code>Host</code> forwarding</td>
 </tr>
 <tr>
 <td>Blank preview</td>
-<td>App listens on <code>0.0.0.0</code>, port registered, page uses relative paths</td>
+<td>App binds to <code>0.0.0.0</code>, port is registered, front-end uses relative asset paths</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="data">Data, upgrades and recovery</h2>
+<h2 id="data">Data, upgrades, and recovery</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -226,41 +226,41 @@ curl --connect-timeout 5 --max-time 15 -I https://git.internal.example.com
 <td><code>.localdata/gateway/</code></td>
 </tr>
 <tr>
-<td>Secrets and deploy settings</td>
-<td><code>production.env</code> and the override, outside the repo</td>
+<td>Secrets and deploy config</td>
+<td><code>production.env</code> and the override outside the repository</td>
 </tr>
 <tr>
 <td>Uncommitted files in a sandbox</td>
-<td>The sandbox container’s writable layer, <strong>not</strong> in <code>.localdata</code></td>
+<td>Sandbox container writable layer (<strong>not</strong> inside <code>.localdata</code>)</td>
 </tr>
 </tbody>
 </table></div>
-<p>To back up, stop new tasks and pause writes, then back up the three data directories and the deploy config together. Grasp’s stop and reclaim may destroy containers, so the UI’s stop is not a backup; save sandbox files through Git or download. To upgrade, keep a backup and the old image digests, then run the same <code>pull</code> and <code>up -d</code>. New environment variables need a container rebuild; <code>restart</code> doesn’t load them. See <a href="/en/help/storage/">Storage and backups</a> for details.</p>
-<p>The full guide is the repository’s <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/docker/README.md">Docker deployment guide</a>.</p>
+<p>To back up, pause new tasks and writes, then back up all three data directories together with the deployment config. Because Grasp stop and reclaim operations can remove containers, never treat UI Stop as a backup—commit changes to Git or download files separately. Before upgrading, take a full backup and record current image digests, then run the same <code>pull</code> and <code>up -d</code> commands. Added environment variables require recreating containers; <code>restart</code> does not reload them. See <a href="/en/help/storage/">Storage and backups</a> for details.</p>
+<p>See the repository's full <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/docker/README.md">Docker deployment guide</a>.</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-docker.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-docker.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/help/security/"><span>Previous</span><strong>Accounts and security</strong></a><a href="/en/help/deploy-kubernetes/"><span>Next</span><strong>Kubernetes deployment</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#before">Before you start</a></li><li class="outline-level-2"><a href="#config">1. Prepare the deploy config</a></li><li class="outline-level-2"><a href="#network">2. Network and ingress</a></li><li class="outline-level-2"><a href="#start">3. Validate, pull and start</a></li><li class="outline-level-2"><a href="#verify">4. Acceptance</a></li><li class="outline-level-2"><a href="#data">Data, upgrades and recovery</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#before">Before you start</a></li><li class="outline-level-2"><a href="#config">1. Prepare the deployment config</a></li><li class="outline-level-2"><a href="#network">2. Network and ingress</a></li><li class="outline-level-2"><a href="#start">3. Validate, pull, and start</a></li><li class="outline-level-2"><a href="#verify">4. Verify the deployment</a></li><li class="outline-level-2"><a href="#data">Data, upgrades, and recovery</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

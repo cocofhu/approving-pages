@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Start Grasp</title>
   <meta name="description" content="Install Grasp with Docker Compose and create the first administrator.">
   <link rel="canonical" href="https://www.approving-ai.com/en/guide/quick-start/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/" aria-current="page">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/" aria-current="page">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,24 +76,24 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
-      <header class="doc-title"><h1>Start <span class="title-wordmark">Grasp</span></h1><p>Install Grasp with Docker Compose and create the first administrator.</p></header>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
+      <header class="doc-title"><h1>Start Grasp</h1><p>Install Grasp with Docker Compose and create the first administrator.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#prerequisites">Prepare a host</a></li><li class="outline-level-2"><a href="#start">Start the published stack</a></li><li class="outline-level-2"><a href="#commands">Everyday commands</a></li><li class="outline-level-2"><a href="#backup">Back up app data and attachments</a></li></ul></details>
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/quickstart-en.mp4" poster="/assets/help/video/quickstart-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: prepare a Linux host, clone the repository, run ./start.sh -d to start the gateway and Grasp, then create the first admin on port 8080 with the code from ./start.sh setup-code." title="Animation: prepare a Linux host, clone the repository, run ./start.sh -d to start the gateway and Grasp, then create the first admin on port 8080 with the code from ./start.sh setup-code."></video></p>
 <h2 id="prerequisites">Prepare a host</h2>
-<p>Use a Linux host with Git, Docker, and Docker Compose. The startup script pulls published images and runs Grasp and its Docker gateway on the host. For a shared or production host, Kubernetes, or E2B, start with <a href="/en/help/configuration/">Deployment and configuration</a>.</p>
+<p>You need a Linux host with Git, Docker, and Docker Compose installed. The startup script pulls the published images and starts both the Grasp server and its Docker sandbox gateway on the host. For shared hosts, production environments, Kubernetes, or E2B, start with <a href="/en/help/configuration/">Deployment configuration</a>.</p>
 <h2 id="start">Start the published stack</h2>
-<p>The published stack uses host networking. By default, Grasp and the Docker gateway listen on every host interface, on ports 8080 and 8899 respectively. For a local installation, use firewall or security group rules to restrict both ports to local access.</p>
+<p>The release Compose setup uses host networking. By default, Grasp and the Docker gateway listen on all host interfaces on ports <code>8080</code> and <code>8899</code>. For local evaluation, restrict both ports to localhost with host firewall or security group rules.</p>
 <pre><code class="language-bash">git clone https://github.com/cocofhu/grasp.git
 cd grasp
 ./start.sh -d
 </code></pre>
-<p>Open <a href="http://localhost:8080">http://localhost:8080</a> on the host. Run <code>./start.sh setup-code</code> and use the one-time code to create the first administrator. Use <code>./start.sh dev setup-code</code> for the source stack. Start with empty databases and data volumes and give each installation its own sandbox resources.</p>
-<p>Check both services from the host.</p>
+<p>Open <a href="http://localhost:8080">http://localhost:8080</a> on the host, run <code>./start.sh setup-code</code> to issue a one-time setup code, and create the first administrator account in the browser (use <code>./start.sh dev setup-code</code> for the source development mode). Start fresh installations with an empty database, empty data directories, and dedicated sandbox resources.</p>
+<p>Verify both health endpoints from the host:</p>
 <pre><code class="language-bash">curl -fsS http://localhost:8080/api/health
 curl -fsS http://localhost:8899/healthz
 </code></pre>
-<p>The gateway pulls the sandbox image when you first create a sandbox. To warm the image beforehand, run <code>./start.sh pull</code>. Then follow <a href="/en/guide/first-run/">Your first run</a> to set up a model and an agent.</p>
+<p>The gateway pulls the sandbox image on demand when you create your first sandbox. Run <code>./start.sh pull</code> ahead of time if you want to pre-pull the image. Once healthy, follow <a href="/en/guide/first-run/">First run</a> to configure models and agents.</p>
 <h2 id="commands">Everyday commands</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -105,28 +105,28 @@ curl -fsS http://localhost:8899/healthz
 <tbody>
 <tr>
 <td><code>./start.sh logs</code></td>
-<td>Follow service logs.</td>
+<td>Stream live service logs.</td>
 </tr>
 <tr>
 <td><code>./start.sh restart</code></td>
-<td>Recreate release-stack services and keep <code>.localdata</code>.</td>
+<td>Recreate release services while keeping <code>.localdata</code>.</td>
 </tr>
 <tr>
 <td><code>./start.sh down</code></td>
-<td>Stop release-stack services and keep <code>.localdata</code>.</td>
+<td>Stop and remove release containers while keeping <code>.localdata</code>.</td>
 </tr>
 <tr>
 <td><code>./start.sh pull</code></td>
-<td>Refresh the release images and warm the default sandbox image.</td>
+<td>Update release images and pre-pull the default sandbox image.</td>
 </tr>
 <tr>
 <td><code>./start.sh dev -d</code></td>
-<td>Run the source development stack with frontend hot reload.</td>
+<td>Run the local source development stack with frontend hot reload.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="backup">Back up app data and attachments</h2>
-<p>Keep the database, app data, gateway state, and original deployment key in one recovery set. This preserves attachment references, sandbox records, and saved credentials together.</p>
+<p>Include the database, application data, gateway state, and encryption key in a single backup set so restored attachment references, sandbox records, and credentials remain consistent:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -137,26 +137,26 @@ curl -fsS http://localhost:8899/healthz
 <tbody>
 <tr>
 <td><code>.localdata/db</code></td>
-<td>The SQLite database and its related files.</td>
+<td>SQLite database and journal files.</td>
 </tr>
 <tr>
 <td><code>.localdata/app-data</code></td>
-<td>Agent configuration and default attachment storage. Include the custom path if you set <code>GRASP_BLOBS_ROOT</code>.</td>
+<td>Agent configuration and default attachment blobs. Back up your custom path if <code>GRASP_BLOBS_ROOT</code> is set.</td>
 </tr>
 <tr>
 <td><code>.localdata/gateway</code></td>
-<td>Gateway records.</td>
+<td>Sandbox gateway state directory.</td>
 </tr>
 <tr>
-<td>Deployment configuration and original <code>GRASP_SECRETS_KEY</code></td>
-<td>Restore deployment settings and decrypt existing credentials.</td>
+<td>Deployment config and original <code>GRASP_SECRETS_KEY</code></td>
+<td>Restore server configuration and decrypt stored credentials.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Sandbox working files follow their own <a href="/en/help/sandbox-lifecycle/">save and restore policy</a>. Pause writes or take a consistent snapshot when backing up application data. If restored attachments show <code>blob:</code> errors or return 404, check that the database and attachment directory came from the same backup. To switch to MySQL or PostgreSQL, or keep workspace archives in S3, see <a href="/en/help/storage/">Storage and backups</a>.</p>
+<p>Sandbox working files follow their own <a href="/en/help/sandbox-lifecycle/">save and restore policy</a>. Pause writes or take a consistent snapshot when backing up application data. If restored attachments display <code>blob:</code> errors or return 404, verify that the database and blobs directory came from the same backup set. To use MySQL, PostgreSQL, or S3-compatible storage for workspace archives, see <a href="/en/help/storage/">Storage and backups</a>.</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/quick-start.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/quick-start.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <span></span><a href="/en/guide/first-run/"><span>Next</span><strong>First run</strong></a>
   </nav>
     </main>
@@ -167,17 +167,17 @@ curl -fsS http://localhost:8899/healthz
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

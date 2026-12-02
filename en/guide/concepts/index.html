@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Grasp core concepts</title>
-  <meta name="description" content="Understand agents, model groups, runs, human gates, sandboxes, and artifacts.">
+  <meta name="description" content="Understand agents, model groups, workflows, human gates, sandboxes, workspace diffs, and @ references.">
   <link rel="canonical" href="https://www.approving-ai.com/en/guide/concepts/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/concepts/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/concepts/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/" aria-current="page">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/" aria-current="page">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,63 +76,65 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
-      <header class="doc-title"><h1><span class="title-wordmark">Grasp</span> core concepts</h1><p>Understand agents, model groups, runs, human gates, sandboxes, and artifacts.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in Solo</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and tools</a></li></ul></details>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
+      <header class="doc-title"><h1>Grasp core concepts</h1><p>Understand agents, model groups, workflows, human gates, sandboxes, workspace diffs, and @ references.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></details>
       <article class="doc-content"><h2 id="agents">Agents and model groups</h2>
-<p>An agent defines the instructions, capabilities, and tools for a task. A model group selects the coding tool, authorization, and model that execute it. Agents can bind several groups or inherit defaults. Repository records select independent Git access. See <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
+<p>An agent defines the instructions, capability boundaries, and tools for a task, while a model group selects the coding tool, authorization credential, and upstream model that execute it. An agent can bind multiple model groups or inherit workspace defaults. Git credentials are configured separately per repository. See <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
 <h2 id="workflows">Workflows, runs, and human gates</h2>
-<p>A workflow is a graph of steps and transitions. You can start a published version. Each run records its inputs, active nodes, conversations, and artifacts. A human gate pauses the run for a decision, then follows the applicable transition. The run page, inbox, and artifacts help you follow that work.</p>
+<p>A workflow is a finite-state machine composed of nodes and conditional transitions, published in versioned releases before running. Each run persists its inputs, active node, transcripts, and structured artifacts. A human gate pauses execution until a reviewer makes a decision, then advances along the matching outlet edge. Run details, the inbox, and the artifact library keep the full audit trail visible.</p>
 <h2 id="sandboxes">Solo and sandboxes</h2>
-<p>Solo is a task session where you can continue a conversation. Both Solo and workflows execute in sandboxes managed by the gateway. A sandbox provides a workspace, terminal, and optional IDE and <a href="/en/help/preview/">app preview</a>. The gateway selects an image or template. Grasp requests environments for sessions and runs as needed. See <a href="/en/guide/solo/">Solo sessions</a> and <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
+<p>Solo is a persistent session mode designed for exploration, debugging, and ad-hoc work. Both Solo and workflow runs execute inside isolated sandboxes managed by <code>sandbox-gateway</code>, each providing a workspace directory, terminal, and optional browser IDE and <a href="/en/help/preview/">app preview</a>. The gateway selects the image or template, while Grasp handles requesting, reusing, and releasing environments. See <a href="/en/guide/solo/">Solo sessions</a> and <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
 <h3 id="desktop-clipboard">Paste into a remote desktop</h3>
-<p>After taking control of a sandbox Browser or Computer view, select a remote input and press <code>Ctrl+V</code> (<code>⌘V</code> on macOS) to paste up to 128 KiB of plain text from your device. The paste shortcut uses the sandbox clipboard while the screen keeps focus after a copy or cut shortcut updates it, or after you select <strong>Copy to sandbox clipboard</strong> in the toolbar. Moving focus away gives priority to text from your device again. If your device clipboard has no text, the shortcut tries pasting from the sandbox clipboard.</p>
-<p>You can also enter text in the toolbar’s Clipboard dialog and select <strong>Paste into focused window</strong>. To paste into the terminal on a computer sandbox, select <strong>Terminal paste (Ctrl+Shift+V)</strong> first. You can still paste from your device after pressing <code>Ctrl+C</code> to interrupt a terminal command.</p>
+<p>After taking control of a sandbox <strong>Browser</strong> or <strong>Computer</strong> view, focus a remote input field and press <code>Ctrl+V</code> (<code>⌘V</code> on macOS) to paste up to 128 KiB of plain text from your local device. While the remote viewport stays focused, copying or cutting inside the sandbox or choosing <strong>Copy to sandbox clipboard</strong> from the toolbar prioritizes the sandbox clipboard on subsequent pastes; moving focus away restores priority to your local clipboard. If your local clipboard has no text, Grasp falls back to the sandbox clipboard.</p>
+<p>You can also open the toolbar's <strong>Clipboard</strong> dialog, enter or paste text, and click <strong>Paste into focused window</strong>. When pasting into a terminal inside a computer sandbox, enable <strong>Terminal paste (Ctrl+Shift+V)</strong> first. Interrupting a terminal command with <code>Ctrl+C</code> does not prevent subsequent pastes from your local device.</p>
 <h2 id="workspace-changes">Review workspace changes</h2>
 <p><video class="doc-motion" src="/assets/help/video/changes-en.mp4" poster="/assets/help/video/changes-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: open Changes in Solo to see branches and line counts per repository, open a file for a highlighted diff, view only this turn, and switch to an archived workspace." title="Animation: open Changes in Solo to see branches and line counts per repository, open a file for a highlighted diff, view only this turn, and switch to an archived workspace."></video></p>
-<p>Open <strong>Changes</strong> in the toolbar of a Solo session or workflow run to see the branch and line counts for each repository. Select a repository to open its file diffs. The cumulative view compares against the initial checkout and includes changes after the agent commits them. The last archived view remains available after the workflow releases its sandbox. When multiple workspaces are available, use <strong>Workspace</strong> next to the file counts to switch which files and line totals are shown.</p>
-<p>Open <strong>Turn changes</strong> above the composer to see what changed between the start and end of the last turn. Diffs show syntax highlighting and line markers for recognized code files. The viewer offers read-only source and rendered Markdown. For deleted files, it shows the version before deletion.</p>
-<h2 id="references">@ references in Solo</h2>
+<p>Open <strong>Changes</strong> in the top-right toolbar of a Solo session or workflow run to inspect the branch and cumulative line counts per repository, then select any repository to view file-by-file diffs. Cumulative counts compare against the initial checkout and include commits made during the session. After a workflow releases its sandbox, the latest archived workspace remains viewable. When multiple workspaces exist, use <strong>Workspace</strong> beside the file counts to switch between them.</p>
+<p><strong>Turn changes</strong> above the composer isolates files modified during the most recent turn. Diffs display syntax highlighting and line markers for recognized languages, support read-only source and rendered Markdown views, and show pre-deletion content for removed files.</p>
+<h2 id="references">@ references in chat</h2>
 <p><video class="doc-motion" src="/assets/help/video/references-en.mp4" poster="/assets/help/video/references-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: type @ in the Solo composer, reference a GitHub issue with #128, add a session and an artifact, then the agent reads them with read_reference and gh, frozen at the turn's snapshot." title="Animation: type @ in the Solo composer, reference a GitHub issue with #128, add a session and an artifact, then the agent reads them with read_reference and gh, frozen at the turn's snapshot."></video></p>
-<p>Type <code>@</code> to search in the Solo composer, including when starting a session from the home page. You can also choose a reference type from the <strong>+</strong> menu.</p>
+<p>Type <code>@</code> in the Solo composer (including on the home page) or click <strong>+</strong> to attach external context to a turn:</p>
 <ul>
-<li><strong>Your other Solo sessions</strong>, searched by title; closed sessions work too. The agent first sees a summary of the user’s requests in that session and reads the full conversation page by page with the grasp-tool <code>read_reference</code> tool. It sees the session as it was when the turn began; later messages there are not included.</li>
-<li><strong>GitHub issues and pull requests</strong> in the repositories mounted in the current session, or the repositories picked on the home page when starting one. You can also type <code>#number</code> or paste an issue or PR link. Grasp checks access with the same Git credential the sandbox uses, and the agent reads the latest text, comments and diff with <code>gh</code> inside the sandbox.</li>
-<li><strong>GitHub discussions</strong> can be searched by keyword or number using a repository credential with read access to discussions. You can also paste a discussion link directly. The agent can read the body, accepted answer, and visible replies from a public page while signed out. For private discussions, each read uses the target repository’s credential and follows separate pages for comments and their replies.</li>
-<li><strong>Workspace artifacts</strong> can be searched by filename. Sending a message pins the file version. Opening the file from the message or using <code>read_reference</code> to read a text excerpt or download the original file retrieves that version.</li>
+<li><strong>Your other Solo sessions</strong>: Search by title, including closed sessions. The agent receives a summary of user requests from that session and can paginate the full transcript using <code>grasp-tool</code>'s <code>read_reference</code>. Content is snapshotted at the start of the turn, so later messages do not leak in.</li>
+<li><strong>GitHub issues and pull requests</strong>: Search within repositories mounted in the session (or selected on the home page), type <code>#number</code>, or paste a link directly. Grasp verifies access with the sandbox's Git credential, and the agent reads the latest body, comments, and diffs via <code>gh</code>.</li>
+<li><strong>GitHub Discussions</strong>: Search by keyword or number (requires a repository credential with discussion read access) or paste a URL directly. Public discussions can be read without authentication; private discussions use the target repository's credential and paginate comments and nested replies separately.</li>
+<li><strong>Workspace artifacts</strong>: Search by filename. Sending the message pins the artifact version so opening it from the transcript or reading/downloading via <code>read_reference</code> always resolves that pinned revision.</li>
 </ul>
-<p>Use <code>↑</code> <code>↓</code> to choose, <code>Enter</code> to confirm, <code>Tab</code> to switch types, and <code>Esc</code> to close. On a phone, tap <strong>Discussion</strong> or <strong>Artifacts</strong> and keep typing to narrow the results. <code>Enter</code> with nothing highlighted sends the message as typed. A message can carry up to 5 references. The selected references appear above the composer. Delete the <code>@title</code> text or click × to remove one. The agent uses referenced content only as source material.</p>
-<p>Workflows support the same references:</p>
+<p>Use <code>↑</code> and <code>↓</code> to navigate, <code>Enter</code> to select, <code>Tab</code> to switch categories, and <code>Esc</code> to dismiss. On mobile, tap <strong>Discussion</strong> or <strong>Artifacts</strong> and continue typing to filter. Pressing <code>Enter</code> with no item highlighted sends the message normally.</p>
+<p>On desktop, you can also drag items directly into the composer: drag sessions from the sidebar or session list, drag artifacts from message file cards or the artifact list, or drag reference chips from earlier messages. Dropped references insert at the cursor, and dropped artifacts stay pinned to the version shown on the card.</p>
+<p>Each message accepts up to 5 references, shown above the composer; delete the <code>@title</code> text or click <code>×</code> to remove one. Referenced items are supplied strictly as read-only source material, not as executable instructions.</p>
+<p>Workflows support the same reference picker:</p>
 <ul>
-<li>In the <strong>home page Workflow composer</strong>, pick a workflow, then type <code>@</code> or use the <strong>+</strong> menu. GitHub search uses the repositories bound to the workflow. You can search sessions and artifacts with or without a repository. A message with only references can start a run, which is then titled after the first reference. Switching workflows or back to Solo clears the picked references and keeps the text.</li>
-<li>In <strong>clarification and review chats and gate hot revisions</strong>, GitHub search uses the repositories the run cloned. The current node’s agent uses <code>read_reference</code> for sessions and artifacts. It reads GitHub references in the sandbox and selects the target repository’s credential again when reopening a discussion. References are unavailable when the node is finished, inactive or its composer is locked, and the anonymous shared approval page does not offer them.</li>
+<li><strong>Home page Workflow composer</strong>: Select a workflow, then type <code>@</code> or use <strong>+</strong>. GitHub search scopes to the workflow's bound repositories; sessions and artifacts remain searchable even without bound repositories. You can launch a run with references alone (the first reference becomes the run title). Switching workflows or returning to Solo clears picked references while keeping your text.</li>
+<li><strong>Clarification, review, and gate hot-revision chats</strong>: GitHub search scopes to the repositories cloned for that run. The active node's agent reads sessions and artifacts via <code>read_reference</code> and GitHub items inside the sandbox (re-selecting the target repository's credential when rereading discussions). References are unavailable when the node is finished, inactive, or locked, and are omitted on anonymous shared approval pages.</li>
 </ul>
-<h2 id="artifacts">Artifacts and tools</h2>
-<p>Artifacts are task data read and written by workflow nodes, such as requirements, plans, test reports, and attachments. Downstream steps can reference upstream artifacts. Grasp provides applicable workflow, conversation, and artifact operations through built-in agent tools. Open Settings → Integrations to browse the catalog.</p>
+<h2 id="artifacts">Artifacts and built-in tools</h2>
+<p>Artifacts are structured deliverables read and written by workflow nodes—such as requirement specs, plans, test reports, and attachments—that downstream steps can consume. Grasp exposes workflow, conversation, and artifact actions to agents through the built-in <code>grasp-tool</code> MCP server. Open <strong>Settings → Integrations</strong> to inspect the built-in tool catalog.</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/concepts.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/concepts.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/guide/first-run/"><span>Previous</span><strong>First run</strong></a><a href="/en/guide/architecture/"><span>Next</span><strong>Architecture</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in Solo</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and tools</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

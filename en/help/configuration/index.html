@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Deploy and configure Grasp</title>
-  <meta name="description" content="Choose Docker, Kubernetes, or E2B and understand where settings live, which value wins, and when changes apply.">
+  <meta name="description" content="Choose Docker, Kubernetes, or E2B, and understand where settings live, which value takes precedence, and when changes take effect.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/configuration/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/configuration/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/configuration/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,8 +76,8 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
-      <header class="doc-title"><h1>Deploy and configure <span class="title-wordmark">Grasp</span></h1><p>Choose Docker, Kubernetes, or E2B and understand where settings live, which value wins, and when changes apply.</p></header>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Deploy and configure Grasp</h1><p>Choose Docker, Kubernetes, or E2B, and understand where settings live, which value takes precedence, and when changes take effect.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#where-to-configure">Choose where to configure</a></li><li class="outline-level-2"><a href="#backends">Choose a sandbox backend</a></li><li class="outline-level-2"><a href="#precedence">Determine the effective value</a></li><li class="outline-level-2"><a href="#time-limits">Tell the time limits apart</a></li><li class="outline-level-2"><a href="#secrets">Credentials, access, and backups</a></li><li class="outline-level-2"><a href="#other-options">Other platform options</a></li><li class="outline-level-2"><a href="#verify">Verify the deployment</a></li></ul></details>
       <article class="doc-content"><h2 id="where-to-configure">Choose where to configure</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -85,117 +85,117 @@
 <tr>
 <th>What you want to change</th>
 <th>Where</th>
-<th>When it applies</th>
+<th>When it takes effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>API accounts and tool authorization</td>
+<td>API accounts and tool authorizations</td>
 <td>Settings → Credentials</td>
-<td>Agents resolve bound credentials at runtime. Follow prompts to reopen affected sessions after updates.</td>
+<td>Agents resolve bound credentials at runtime; follow UI prompts to reopen affected sessions after updates.</td>
 </tr>
 <tr>
-<td>Models, coding tools, and reasoning</td>
-<td>Settings → Credentials → Model groups, then bind the group to an agent</td>
-<td>Session selections apply on the next turn. Automated runs use the default group.</td>
+<td>Models, coding tools, and reasoning options</td>
+<td>Settings → Credentials → Model groups, then bind on the agent</td>
+<td>Mid-session switches apply on the next turn; automated runs use the default group.</td>
 </tr>
 <tr>
-<td>Git repository, clone access, and commit identity</td>
+<td>Git repositories, clone credentials, and commit identity</td>
 <td>Settings → Repositories</td>
-<td>Credentials are resolved when a sandbox starts or restores.</td>
+<td>Resolved whenever a sandbox starts or restores.</td>
 </tr>
 <tr>
-<td>Capacity, idle reclaim, memory, and agent inactivity</td>
+<td>Capacity, idle reclaim, memory override, and agent inactivity</td>
 <td>Settings → General</td>
-<td>Applies after saving. See <a href="/en/help/settings/">General settings</a> for timing by field.</td>
+<td>Applied after saving; see <a href="/en/help/settings/">General settings</a> for per-field timing.</td>
 </tr>
 <tr>
-<td>Ports, database, users, and gateway connections</td>
-<td>Grasp YAML or process environment</td>
-<td>Restart the relevant service after deployment changes.</td>
+<td>Ports, database, auth, and gateway connections</td>
+<td>Grasp YAML or server environment variables</td>
+<td>Restart the affected service after changes.</td>
 </tr>
 <tr>
-<td>Images, templates, CPU, memory, storage, and networking</td>
-<td>Gateway YAML for the backend</td>
+<td>Images, templates, CPU, memory, disk, and networking</td>
+<td>Backend-specific gateway YAML</td>
 <td>Restart the gateway and verify with a new sandbox.</td>
 </tr>
 <tr>
-<td>Node instructions, total duration, and human gates</td>
+<td>Node instructions, hard duration caps, and human gates</td>
 <td>Workflow canvas</td>
-<td>Save and publish for future runs.</td>
+<td>Save and publish for subsequent runs.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Grasp uses <code>CONFIG_PATH</code> to select its YAML, defaulting to <code>config.yaml</code>. The gateway uses <code>-config</code> or <code>SBGW_CONFIG</code>. A deployment uses one Grasp configuration and one gateway configuration for the selected backend.</p>
+<p>Grasp reads its YAML file from <code>CONFIG_PATH</code> (default <code>config.yaml</code>), while the sandbox gateway reads <code>-config</code> or <code>SBGW_CONFIG</code>. Every deployment pairs one Grasp server configuration with one backend-specific gateway configuration.</p>
 <h2 id="backends">Choose a sandbox backend</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Backend</th>
-<th>Use when</th>
-<th>Gateway configuration</th>
+<th>Best suited for</th>
+<th>Gateway configuration focus</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Docker</td>
-<td>You want a local demo or single-host service</td>
-<td>Docker image, resource caps, and networking. Sandboxes share host CPU and memory by default.</td>
+<td>Local evaluation or single-host self-hosting</td>
+<td>Container image, resource caps, and networking; sandboxes share host CPU and memory unless capped.</td>
 </tr>
 <tr>
 <td>Kubernetes</td>
-<td>You run sandboxes in an existing cluster</td>
-<td>Cluster access, namespace, scheduling, storage class, and resources. Defaults per sandbox are 2 CPU, 4096 MiB, and 25 GiB.</td>
+<td>Running sandboxes on an existing cluster</td>
+<td>Cluster credentials, namespace, scheduling, storage class, and quotas; defaults to <code>2</code> CPU, <code>4096</code> MiB RAM, and <code>25</code> GiB disk per sandbox.</td>
 </tr>
 <tr>
 <td>E2B</td>
-<td>You use templates and snapshots</td>
-<td>API address and built template IDs. The actual template determines its resources.</td>
+<td>MicroVM templates and instant snapshots</td>
+<td>API endpoint and built template IDs; actual compute resources come from the template.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Follow the deployment tutorial for your backend: <a href="/en/help/deploy-docker/">Docker</a> · <a href="/en/help/deploy-kubernetes/">Kubernetes</a> · <a href="/en/help/deploy-e2b/">E2B</a> · <a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></p>
-<p>The gateway owns image and template selection. Release Compose maps <code>SANDBOX_IMAGE</code> to the Docker gateway image setting. Grasp-level <code>sandbox.image</code> and <code>GRASP_SANDBOX_IMAGE</code> are retired. Docker and Kubernetes environments stay available until an explicit stop, close, or cancellation. E2B idle reclaim defaults to 360 minutes. See <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
+<p>Follow the deployment guide for your chosen backend: <a href="/en/help/deploy-docker/">Docker</a> · <a href="/en/help/deploy-kubernetes/">Kubernetes</a> · <a href="/en/help/deploy-e2b/">E2B</a> · <a href="/en/help/deploy-cloud/">Public cloud sandboxes</a>.</p>
+<p>The sandbox gateway owns image and template selection. Release Compose maps <code>SANDBOX_IMAGE</code> into the Docker gateway image setting, while legacy server-side <code>sandbox.image</code> and <code>GRASP_SANDBOX_IMAGE</code> keys are retired. Docker and Kubernetes sandboxes keep running until stopped, closed, or cancelled; E2B sandboxes reclaim after <code>360</code> minutes of inactivity by default. See <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
 <h2 id="precedence">Determine the effective value</h2>
 <ul>
-<li>Ordinary server options use <strong>process environment → YAML → built-in default</strong>.</li>
-<li>Fields available in General settings use <strong>process environment → saved value → YAML → default</strong>. Environment overrides lock the corresponding fields.</li>
-<li>Compose reads <code>.env</code> as input. Set the container’s <code>environment</code> or mount a configuration file to pass values to a service.</li>
-<li>Grasp’s memory override defaults to <code>0</code>, which follows the gateway or template. Reset a saved memory override to <code>0</code> for future sandboxes to follow the gateway.</li>
+<li>Standard server options resolve in order: <strong>process environment → YAML → built-in default</strong>.</li>
+<li>Fields editable in General settings resolve in order: <strong>process environment → saved UI value → YAML → built-in default</strong>. Setting the matching environment variable locks the UI field.</li>
+<li>Compose reads <code>.env</code> for variable substitution; verify that new keys are actually passed through container <code>environment</code> entries or mounted config files.</li>
+<li>Grasp's memory override defaults to <code>0</code> (defer to the gateway or template). If an older installation saved a nonzero value in the UI, reset it to <code>0</code> so new sandboxes follow the gateway configuration again.</li>
 </ul>
 <h2 id="time-limits">Tell the time limits apart</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Setting</th>
-<th>When it starts and what it controls</th>
+<th>Start condition and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>sandbox.idle_ttl_minutes</code>, default 360 minutes</td>
-<td>An E2B model turn has ended and the queue is empty. The environment can be saved and reclaimed when this interval elapses.</td>
+<td><code>sandbox.idle_ttl_minutes</code> (default <code>360</code> minutes)</td>
+<td>Starts after an E2B model turn completes with an empty queue; triggers snapshot save and reclaim when elapsed.</td>
 </tr>
 <tr>
-<td><code>sandbox.chat_idle_timeout_seconds</code>, default 1200 seconds</td>
-<td>A running turn is producing no output or activity. It detects an unresponsive turn.</td>
+<td><code>sandbox.chat_idle_timeout_seconds</code> (default <code>1200</code> seconds)</td>
+<td>Detects a stalled turn when neither output nor sandbox activity occurs during execution.</td>
 </tr>
 <tr>
-<td>Canvas node duration, falling back to <code>sandbox.agent_node_hard_cap_hours</code>, default 24 hours</td>
-<td>Caps total execution time for an agent node.</td>
+<td>Canvas node duration (falls back to <code>sandbox.agent_node_hard_cap_hours</code>, default <code>24</code> hours)</td>
+<td>Caps cumulative execution time for a single agent node.</td>
 </tr>
 <tr>
-<td><code>sandbox.sandbox_create_timeout_seconds</code>, default 1200 seconds</td>
-<td>Waits for the gateway to report sandbox readiness, including cold-start work. Coordinate with the gateway finalize timeout.</td>
+<td><code>sandbox.sandbox_create_timeout_seconds</code> (default <code>1200</code> seconds)</td>
+<td>Waits for the gateway to report sandbox readiness, including cold start; align with the gateway's <code>server.finalizeTimeoutSeconds</code>.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="secrets">Credentials, access, and backups</h2>
-<p>Configure explicit accounts and <code>GRASP_SECRETS_KEY</code> for production, and confirm that browsers reach <code>public_advertise</code> and sandboxes reach <code>mcp_advertise</code>. Topic guides:</p>
+<p>Production deployments require explicit admin accounts, a persisted <code>GRASP_SECRETS_KEY</code>, and verified reachability for both <code>public_advertise</code> (from browsers) and <code>mcp_advertise</code> (from inside sandboxes). See the dedicated guides:</p>
 <ul>
-<li><a href="/en/help/storage/">Storage and backups</a>: SQLite, MySQL, PostgreSQL, the credential encryption key, attachment storage, workspace archives and S3, backup and restore.</li>
-<li><a href="/en/help/security/">Accounts and security</a>: deployment mode, login accounts and admins, addresses, page embedding, preview and share links.</li>
-<li><a href="/en/help/local-ide/">Local IDE</a>: SSH gateway settings and path.</li>
+<li><a href="/en/help/storage/">Storage and backups</a>: SQLite, MySQL, and PostgreSQL setup, credential encryption key, attachment storage, workspace archives and S3, and backup/restore procedures.</li>
+<li><a href="/en/help/security/">Accounts and security</a>: deployment modes, login accounts and admin roles, advertised URLs, iframe embedding, and preview/share link boundaries.</li>
+<li><a href="/en/help/local-ide/">Local IDE</a>: built-in SSH gateway setup and client access.</li>
 </ul>
 <h2 id="other-options">Other platform options</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -210,56 +210,56 @@
 <tr>
 <td><code>engine.node_auto_retry_max</code> / <code>GRASP_NODE_AUTO_RETRY</code></td>
 <td><code>3</code></td>
-<td>Automatic retries when a node hits a retryable fault</td>
+<td>Automatic retries when a workflow node encounters a retryable failure</td>
 </tr>
 <tr>
 <td><code>sandbox.sandbox_max_attempts</code> / <code>sandbox.sandbox_retry_backoff_seconds</code> (<code>GRASP_SANDBOX_MAX_ATTEMPTS</code> / <code>GRASP_SANDBOX_RETRY_BACKOFF_SEC</code>)</td>
 <td><code>3</code> / <code>2</code> s</td>
-<td>Attempts and base backoff for retryable sandbox faults</td>
+<td>Attempt count and base backoff for retryable sandbox faults</td>
 </tr>
 <tr>
 <td><code>sandbox.env</code> / <code>GRASP_SANDBOX_ENV</code></td>
 <td>empty</td>
-<td>Generic environment for every sandbox; the environment form is <code>K=V,K2=V2</code>. Keep secrets in credentials, not here</td>
+<td>Shared environment variables injected into every sandbox (<code>K=V,K2=V2</code> in env form); keep secrets in Credentials instead</td>
 </tr>
 <tr>
 <td><code>sandbox.opencode_catalog_url</code> / <code>GRASP_OPENCODE_CATALOG_URL</code></td>
 <td><code>https://models.dev/api.json</code></td>
-<td>OpenCode model catalog; point at a mirror when egress is restricted</td>
+<td>OpenCode model catalog URL; point to an internal mirror when egress is restricted</td>
 </tr>
 <tr>
 <td><code>github.oauth_client_id</code> / <code>GRASP_GITHUB_OAUTH_CLIENT_ID</code></td>
 <td>empty</td>
-<td>Client ID of a GitHub OAuth App with Device Flow enabled; turns on Sign in with GitHub, see <a href="/en/help/repositories/#github-login">Repositories</a></td>
+<td>Client ID of a GitHub OAuth App with Device Flow enabled; unlocks Sign in with GitHub, see <a href="/en/help/repositories/#github-login">Repositories and Git access</a></td>
 </tr>
 <tr>
-<td><code>codex_login.refresh_lead</code> / <code>check_interval</code></td>
+<td><code>codex_login.refresh_lead</code> / <code>codex_login.check_interval</code></td>
 <td><code>96h</code> / <code>10m</code></td>
-<td>How long before expiry Codex ChatGPT logins renew, and how often to check. The platform alone holds refresh tokens; sandboxes get a copy without them</td>
+<td>Renewal lead time and poll interval for Codex ChatGPT logins; only the platform holds refresh tokens while sandboxes receive stripped copies</td>
 </tr>
 <tr>
 <td><code>codex_login.auth_base_url</code></td>
 <td><code>https://auth.openai.com</code></td>
-<td>Auth server for Codex renewal and device-code sign-in; requests honor <code>HTTPS_PROXY</code></td>
+<td>Authentication endpoint for Codex token renewal and device-code sign-in; honors <code>HTTPS_PROXY</code></td>
 </tr>
 <tr>
 <td><code>browser.max_tabs</code> and related</td>
 <td><code>16</code></td>
-<td>Concurrent sandbox desktop preview tabs and idle reclaim; see the <a href="https://github.com/cocofhu/grasp/blob/main/server/config.example.yaml">full Grasp example</a></td>
+<td>Concurrency cap and idle cleanup for sandbox desktop preview tabs; see the <a href="https://github.com/cocofhu/grasp/blob/main/server/config.example.yaml">full Grasp example config</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>All fields are in the <a href="/en/help/configuration-reference/">configuration index</a>.</p>
+<p>See the <a href="/en/help/configuration-reference/">Configuration index</a> for the complete list of server options.</p>
 <h2 id="verify">Verify the deployment</h2>
 <ol>
-<li>Check Grasp <code>/api/health</code> and gateway <code>/healthz</code>. Check the startup logs for the backend and configuration source.</li>
-<li>Open Settings → General and confirm the effective value, source, and lock state.</li>
-<li>Start a test environment with your agent and confirm its gateway, template, resources, and preview. Follow <a href="/en/guide/first-run/">First run</a> for model and repository checks.</li>
-<li>Use the <a href="/en/help/configuration-reference/">Configuration index</a> for YAML paths, environment variables, and defaults. Gateway and runtime fields are listed in the <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">deployment reference</a>.</li>
+<li>Check Grasp <code>/api/health</code> and gateway <code>/healthz</code>, then inspect startup logs to confirm the active backend and configuration sources.</li>
+<li>Open Settings → General to confirm effective values, value sources, and environment lock states.</li>
+<li>Launch a test sandbox with your target agent and confirm its gateway, template, resources, and preview URL; follow <a href="/en/guide/first-run/">First run</a> to validate models and repository cloning.</li>
+<li>For gateway and sandbox runtime keys, see <a href="/en/help/gateway-reference/">Gateway options</a> and the full <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">deployment reference</a>.</li>
 </ol>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/configuration.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/configuration.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/help/local-ide/"><span>Previous</span><strong>Local IDE</strong></a><a href="/en/help/storage/"><span>Next</span><strong>Storage and backups</strong></a>
   </nav>
     </main>
@@ -270,17 +270,17 @@
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

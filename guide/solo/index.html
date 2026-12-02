@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>在 Solo 中工作 · Grasp</title>
-  <meta name="description" content="打开会话、切换模型、查看预览，并在停止后恢复沙箱。">
+  <meta name="description" content="创建持久化沙箱会话、切换编码工具与模型、查看预览，并在停止后按需恢复环境。">
   <link rel="canonical" href="https://www.approving-ai.com/guide/solo/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/solo/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/solo/">
@@ -31,7 +31,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" href="/help/configuration/">配置</a>
         <a href="/help/" aria-current="true">帮助中心</a>
@@ -77,25 +77,25 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
-      <header class="doc-title"><h1>在 Solo 中工作</h1><p>打开会话、切换模型、查看预览，并在停止后恢复沙箱。</p></header>
-      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></details>
+      <header class="doc-title"><h1>在 Solo 中工作</h1><p>创建持久化沙箱会话、切换编码工具与模型、查看预览，并在停止后按需恢复环境。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></details>
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/solo-zh.mp4" poster="/assets/help/video/solo-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Solo 会话中发送消息、Agent 在沙箱里工作、用卡片提问、检查预览与改动、下一轮切换模型。" title="动画：Solo 会话中发送消息、Agent 在沙箱里工作、用卡片提问、检查预览与改动、下一轮切换模型。"></video></p>
 <h2 id="create">创建会话</h2>
-<p>在首页选择 Solo，挑选 Agent、模型及任务需要的仓库，然后发送第一条消息。没有仓库也能开始对话。如果这是第一次使用，先<a href="/guide/first-run/#model">配置模型组</a>。</p>
-<p>会话使用持续的沙箱工作目录。要了解 Agent 实际执行的操作，查看回复旁的运行信息和工具记录。可从会话打开终端、浏览器 IDE 或预览，方便检查当前改动。应用出现在预览中前，需要在沙箱里启动对应服务并登记预览，连接方式由部署策略决定。</p>
+<p>在首页选择 Solo，指定 Agent、模型以及任务所需的仓库后即可发送首条消息；未关联仓库也可正常对话。首次使用时请先<a href="/guide/first-run/#model">配置模型组</a>。</p>
+<p>会话默认使用持久化的沙箱工作目录。如需确认 Agent 实际调用的工具与模型，可展开回复旁的运行信息与工具记录；也可随时从会话打开终端、浏览器 IDE 或应用预览来核对代码改动。应用出现在预览前，需在沙箱内启动对应服务并完成预览登记，具体访问路径取决于部署时的<a href="/help/gateway/#preview">预览暴露策略</a>。</p>
 <h2 id="switch-model">切换模型和工具</h2>
-<p>模型选择器列出 Agent 已绑定的模型组，以及组内可选的主模型和辅助模型。默认选中默认组的主模型。选中的组决定本轮使用的工具、凭据和推理配置。</p>
-<p>进行中的一轮按原选择完成。新选择从下一轮生效。跨工具切换时，Grasp 保留工作目录和未提交改动，并把平台记录的对话上下文交给新工具。需要更早信息时，Agent 可以通过 Grasp 工具读取历史。某些环境或凭据变更会提示重新打开会话。</p>
+<p>模型选择器会列出 Agent 已绑定的全部模型组及其主模型、辅助模型，默认选中默认组的主模型。所选模型组决定本轮执行的编码工具、授权凭据与推理配置。</p>
+<p>进行中的回合会沿用原选择直到结束，新选择自下一轮生效。切换至其他编码工具时，Grasp 会保留当前工作目录与未提交改动，并将平台记录的对话上下文移交新工具；如需更早历史，Agent 可通过内置工具分页回查。若变更涉及专用沙箱镜像或仓库凭据更新，界面会提示重新打开会话。</p>
 <h2 id="tools">打开终端、预览和 IDE</h2>
 <ul>
-<li><strong>终端</strong>用于运行命令并查看沙箱里的文件和进程。</li>
-<li><strong>预览</strong>用于打开 Agent 已登记的应用。启用代理或子域名等方式取决于<a href="/help/gateway/#preview">网关与预览配置</a>。</li>
-<li><strong>本地 IDE</strong>在管理员启用 SSH 网关且你登记公钥后可用。按<a href="/help/local-ide/">本地 IDE 指南</a>连接。</li>
-<li><strong>附件</strong>可拖入或粘贴到输入区域。单文件上限 50 MiB。工作流聊天和 Agent 测试也能使用同套附件操作。</li>
+<li><strong>终端</strong>：在沙箱内直接执行命令，检查文件系统与运行中的进程。</li>
+<li><strong>预览</strong>：访问 Agent 已登记的应用服务，代理与子域名能力取决于<a href="/help/gateway/#preview">网关与预览</a>。</li>
+<li><strong>本地 IDE</strong>：管理员开启 SSH 网关且你已登记公钥后，可按<a href="/help/local-ide/">本地 IDE</a>直连沙箱工作区。</li>
+<li><strong>附件</strong>：支持拖拽或粘贴到输入框，单文件上限 50 MiB；工作流对话与 Agent 测试共用同一套附件机制。</li>
 </ul>
-<p>输入 <code>@</code> 可以引用其他会话、GitHub issue / PR / Discussion 和工作区产物，见 <a href="/guide/concepts/#references">@ 引用</a>；右上角的「更改」查看工作区改动，见<a href="/guide/concepts/#workspace-changes">查看工作区改动</a>。</p>
+<p>输入 <code>@</code> 可引用其他会话、GitHub Issue / PR / Discussion 或工作区产物，见<a href="/guide/concepts/#references">@ 引用</a>；点击右上角「更改」可查看工作区差异，见<a href="/guide/concepts/#workspace-changes">查看工作区改动</a>。</p>
 <h2 id="commands">对话命令</h2>
-<p>在输入框单独发送以下命令：</p>
+<p>在输入框中单独发送以下命令即可触发上下文或技能控制：</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -106,29 +106,29 @@
 <tbody>
 <tr>
 <td><code>/new</code></td>
-<td>开始新的上下文。之后的回合不再带入之前的对话，原记录仍保留在页面上。工作目录和文件不受影响</td>
+<td>开启新的模型上下文，后续回合不再携带历史对话；原有聊天记录仍保留在页面中，工作目录与文件不受影响</td>
 </tr>
 <tr>
 <td><code>/compact</code></td>
-<td>压缩上下文。下一回合重开编码工具的会话，只带入平台整理的对话摘录，适合对话很长、模型开始遗忘时使用</td>
+<td>压缩上下文，下一轮重开编码工具会话并仅注入平台整理的近期对话摘录，适用于长对话上下文膨胀时</td>
 </tr>
 <tr>
 <td><code>/skill &lt;名称&gt; [本轮任务]</code></td>
-<td>本轮使用 Agent 工作目录里 <code>skills/&lt;名称&gt;/SKILL.md</code> 定义的 skill，名称后面可以接这一轮的任务</td>
+<td>本轮加载 Agent 工作目录下 <code>skills/&lt;名称&gt;/SKILL.md</code> 定义的技能，名称后可附带本轮任务说明</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>/new</code> 和 <code>/compact</code> 要单独发送，不能带附件、引用或标注；它们在下一回合开始时生效，那一轮成功之前状态保持「待生效」。在分享给访客的预览对话里不能重设上下文。skill 名称不存在时会提示，可用的 skill 在 <a href="/help/agent-studio/#files">Agent Studio</a> 里管理。</p>
+<p><code>/new</code> 和 <code>/compact</code> 需单独发送，不能同时携带附件、引用或标注；命令会在下一轮开始时生效，该轮完成前状态显示为「待生效」。外部分享给访客的预览对话不支持重置上下文。若指定的技能不存在，系统会返回提示；可用技能在<a href="/help/agent-studio/#files">Agent Studio</a>中维护。</p>
 <h2 id="lifecycle">停止、恢复与关闭</h2>
-<p>在会话顶栏的沙箱信息里查看环境和状态。暂时离开时用「停止」保存环境并释放资源，之后用「恢复」继续。文件归档与 E2B 快照保留的状态不同，详见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
-<p>关闭会话会清理环境和恢复点。需要保留的代码先提交到仓库，或从沙箱导出。容量满时先查看已停止与仍占用名额的沙箱，再决定恢复哪个会话。</p>
+<p>在会话顶栏的沙箱信息面板可查看当前环境类型与运行状态。暂时离开时可点击「停止」保存工作区并释放沙箱配额，后续随时点击「恢复」继续工作。文件归档与 E2B 快照保留的状态范围不同，详见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
+<p>关闭会话会一并删除其沙箱环境与所有恢复点，需要保留的代码请先提交至远程仓库或自行导出。沙箱配额已满时，可先检查哪些会话仍占用运行配额，再决定停止或恢复目标会话。</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/guide/solo.md">在 GitHub 编辑</a></p>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/guide/solo.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
     <a href="/guide/modules/"><span>上一篇</span><strong>模块架构</strong></a><a href="/guide/workflows/"><span>下一篇</span><strong>工作流</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -138,20 +138,20 @@
       <nav aria-label="帮助中心">
         <a href="/help/">帮助中心</a>
         <a href="/guide/quick-start/">快速开始</a>
-        <a href="/help/configuration/">配置参考</a>
+        <a href="/help/configuration-reference/">配置项索引</a>
         
         <a href="https://github.com/cocofhu/grasp">源码</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
       <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
         role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
-        placeholder="搜索功能、配置名或错误信息">
+        placeholder="搜索功能、配置项或错误信息">
       <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
     </div>
     <p class="search-dialog__status" data-search-status role="status" hidden></p>

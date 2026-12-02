@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Configuration index · Grasp</title>
-  <meta name="description" content="Find Grasp environment variables, YAML keys, their defaults, and what they control.">
+  <meta name="description" content="Find Grasp environment variables, YAML keys, defaults, and what each setting controls.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/configuration-reference/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/configuration-reference/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/configuration-reference/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,14 +76,14 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
-      <header class="doc-title"><h1>Configuration index</h1><p>Find Grasp environment variables, YAML keys, their defaults, and what they control.</p></header>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Configuration index</h1><p>Find Grasp environment variables, YAML keys, defaults, and what each setting controls.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#gateway">Gateway, templates, and sandbox runtime</a></li><li class="outline-level-2"><a href="#platform">Grasp server options</a></li></ul></details>
-      <article class="doc-content"><p><a href="/en/help/configuration/">Deployment and configuration</a> explains where to set each type of option and how to verify it. <a href="/en/help/settings/">General settings</a> covers fields available in the application, including the YAML-only deployment keys for capacity and idle reclaim.</p>
+      <article class="doc-content"><p><a href="/en/help/configuration/">Deployment configuration</a> explains where each setting belongs, how values take effect, and how to verify them. <a href="/en/help/settings/">General settings</a> documents fields editable in the UI, including capacity and idle reclaim, which are configured through YAML and General settings rather than environment variables.</p>
 <h2 id="gateway">Gateway, templates, and sandbox runtime</h2>
-<p>Browse the <a href="/en/help/gateway-reference/">gateway option index</a> by backend. Use the <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">full deployment reference</a> for Docker, Kubernetes, E2B, gateway, and sandbox runtime settings. The <a href="/en/help/gateway/">gateway guide</a> explains the transport and preview choices.</p>
+<p>Browse <a href="/en/help/gateway-reference/">Gateway options</a> by backend, or inspect the <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">full deployment reference</a> for Docker, Kubernetes, E2B, gateway, and sandbox runtime parameters. See <a href="/en/help/gateway/">Gateway and previews</a> to choose transport and preview policies.</p>
 <h2 id="platform">Grasp server options</h2>
-<p>This table comes from the server-generated reference. Compose, saved settings, and gateway defaults can affect live values. See <a href="/en/help/configuration/#precedence">Configuration precedence</a>.</p>
+<p>This table is imported from the server-generated configuration reference. Compose overrides, saved UI settings, and gateway defaults can affect live runtime values; see <a href="/en/help/configuration/#precedence">Configuration precedence</a> to determine which value wins.</p>
 <div class="table-scroll" tabindex="0"><table class="reference-table" role="table">
 <thead>
 <tr>
@@ -310,7 +310,7 @@
 <td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>10</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Minutes after the last model turn before an E2B guest’s page cache is first dropped and its memory compacted, returning it to the host; negative disables</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Minutes after the last model turn before an E2B guest's page cache is first dropped and its memory compacted, returning it to the host; negative disables</span></td>
 </tr>
 <tr id="option-platform-grasp-sandbox-memory-trim-interval-min">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_MEMORY_TRIM_INTERVAL_MIN</code></span></td>
@@ -478,7 +478,7 @@
 <td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Client ID of a GitHub OAuth App with Enable Device Flow checked; enables “Sign in with GitHub” for <a href="http://github.com">github.com</a> workspace credentials (no client secret needed)</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Client ID of a GitHub OAuth App with Enable Device Flow checked; enables &quot;Sign in with GitHub&quot; for <a href="http://github.com">github.com</a> workspace credentials (no client secret needed)</span></td>
 </tr>
 <tr id="option-platform-grasp-codex-login-refresh-lead">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_CODEX_LOGIN_REFRESH_LEAD</code></span></td>
@@ -571,8 +571,8 @@
 </tbody>
 </table></div>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/configuration-reference.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/configuration-reference.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/help/deploy-cloud/"><span>Previous</span><strong>Public cloud sandboxes</strong></a><a href="/en/help/gateway/"><span>Next</span><strong>Gateway and previews</strong></a>
   </nav>
     </main>
@@ -583,17 +583,17 @@
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

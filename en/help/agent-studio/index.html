@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Edit agents in Agent Studio · Grasp</title>
   <meta name="description" content="Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, test it in chat, and import or export agents and teams.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/agent-studio/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,29 +76,29 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Edit agents in Agent Studio</h1><p>Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, test it in chat, and import or export agents and teams.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: what it can do in a workflow</a></li><li class="outline-level-2"><a href="#test">Test chat</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
-      <article class="doc-content"><p>Open Agents in the sidebar to enter Agent Studio. The <strong>defaults</strong> sit at the top of the list; other agents can inherit their model groups, MCP, and shared skills. Agents used by a workflow cannot be deleted or renamed. For model group bindings, see <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: workflow permissions</a></li><li class="outline-level-2"><a href="#test">Test chat</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
+      <article class="doc-content"><p>Open Settings → Agent studio to manage agents. The <strong>defaults</strong> entry sits at the top of the list; other agents can inherit its model groups, MCP servers, and shared skills. Agents referenced by a workflow cannot be deleted or renamed. For model group bindings, see <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
 <h2 id="create">Create an agent or a team</h2>
 <ul>
-<li><strong>New agent</strong> creates a blank agent bound to the current workspace, for Solo or a single workflow node.</li>
-<li><strong>Create agent team</strong> takes a team name, name prefix, MCP, and environment, then creates four engineer agents from the reference roster (clarify, implement, test review, deliver), with grasp-tool included by default.</li>
+<li><strong>New agent</strong> creates a blank agent bound to the current workspace for Solo or a single workflow node.</li>
+<li><strong>Create agent team</strong> takes a team name, name prefix, MCP configuration, and environment variables, then creates four engineer agents from the built-in team template (clarify, implement, test review, deliver) with grasp-tool enabled by default.</li>
 </ul>
 <h2 id="files">Working directory: rules and skills</h2>
-<p>The working directory is the agent’s configuration folder. At run time it is written to the selected coding tool’s configuration root in the sandbox (for example <code>/root/.claude</code> or <code>/root/.codex</code>). It usually holds:</p>
+<p>The working directory holds the agent's configuration files. At runtime it is written to the selected coding tool's configuration root inside the sandbox (for example <code>/root/.claude</code> or <code>/root/.codex</code>). Typical contents include:</p>
 <ul>
-<li>rule files such as <code>AGENTS.md</code> describing the role, constraints, and delivery standard;</li>
-<li><code>skills/&lt;name&gt;/SKILL.md</code>, one folder per skill, which you can invoke in chat with <code>/skill &lt;name&gt;</code>; see <a href="/en/guide/solo/#commands">Solo chat commands</a>;</li>
-<li>templates, scripts, or reference material the role needs. Create and edit files, or right-click a folder to upload.</li>
+<li>rule files such as <code>AGENTS.md</code> describing the role, constraints, and delivery standards;</li>
+<li><code>skills/&lt;name&gt;/SKILL.md</code>, one folder per skill, invoked in chat with <code>/skill &lt;name&gt;</code>; see <a href="/en/guide/solo/#commands">Solo chat commands</a>;</li>
+<li>templates, scripts, or reference material required by the role, created or edited inline or uploaded via folder context menu.</li>
 </ul>
-<p>Every Studio save or MCP write leaves a revision. History on the right shows a file’s revisions and diffs. Restoring returns the whole working directory to that revision and deletes files created since; the old history stays, with a new restore entry on top.</p>
+<p>Every Studio save or MCP write records a revision. History on the right displays file revisions and diffs. Restoring reverts the entire working directory to that revision and removes files created afterwards while preserving previous history with a new restore entry.</p>
 <h2 id="mcp">MCP</h2>
-<p>You maintain the whole <code>mcp.json</code>. At run time it is written to the configuration root and injected into the session; OpenCode and Codex get it converted to their <code>opencode.json</code> and <code>config.toml</code>. New agents include the platform’s grasp-tool, which workflow roles almost always need to read and write artifacts, ask questions, and register previews. The shared agent also includes <code>chrome-devtools</code> by default for driving the sandbox browser. Quick add brings back common entries, and an entry with the same name overrides an inherited one.</p>
+<p>You maintain <code>mcp.json</code> directly. At runtime it is written to the configuration root and injected into the session; OpenCode and Codex convert it into <code>opencode.json</code> and <code>config.toml</code> respectively. New agents include the platform's grasp-tool by default, which workflow roles use to read and write artifacts, ask questions, and register previews. The defaults also include <code>chrome-devtools</code> for controlling the sandbox browser. Use Quick add to restore common entries, or add a same-named entry to override an inherited one.</p>
 <h2 id="env">Environment variables</h2>
-<p>Plain environment variables are injected into this agent’s sandbox, and values can reference run-level and global variables as <code>${vars.&lt;name&gt;}</code>. Secrets such as API keys, Git tokens, and SSH keys <strong>cannot</strong> go here; configure them under Settings → Credentials or Settings → Repositories. <code>GITHUB_TOKEN</code> and <code>GITLAB_TOKEN</code> are rejected.</p>
-<h2 id="capabilities">Capabilities: what it can do in a workflow</h2>
-<p>Workflow nodes can only use agents with declared capabilities; otherwise the run fails with an undeclared-capabilities error. Capabilities apply to every node that uses the agent:</p>
+<p>Plain environment variables are injected into the agent's sandbox, and values can reference run-level and global variables via <code>${vars.&lt;name&gt;}</code>. Secrets such as API keys, Git tokens, and SSH keys <strong>cannot</strong> be stored here; configure them under Settings → Credentials or Settings → Repositories. <code>GITHUB_TOKEN</code> and <code>GITLAB_TOKEN</code> are rejected.</p>
+<h2 id="capabilities">Capabilities: workflow permissions</h2>
+<p>Workflow nodes can only run agents with declared capabilities; otherwise the run fails with an undeclared-capabilities error. Capabilities apply to every node referencing the agent:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -109,64 +109,64 @@
 <tbody>
 <tr>
 <td>Interaction</td>
-<td><strong>Auto</strong>: runs once without asking anyone. <strong>Clarify</strong>: multi-turn conversation that ends when a person confirms</td>
+<td><strong>Auto</strong>: runs to completion without human prompts. <strong>Clarify</strong>: multi-turn dialogue that ends upon human confirmation</td>
 </tr>
 <tr>
 <td>Review</td>
-<td>After running, enters human review with the session kept online so it can continue from annotations; not available with Clarify</td>
+<td>After execution, enters human review with the session kept online for annotation-driven revisions; cannot be combined with Clarify</td>
 </tr>
 <tr>
 <td>Reads</td>
-<td>Which upstream artifacts the agent can see through <code>list_artifacts</code> / <code>read_artifact</code></td>
+<td>Upstream artifacts accessible to the agent through <code>list_artifacts</code> / <code>read_artifact</code></td>
 </tr>
 <tr>
 <td>Writes</td>
-<td>Grants the matching <code>set_*</code> tools; the node fails if a required artifact is not written. Verdict artifacts give the node pass and fail exits</td>
+<td>Grants the matching <code>set_*</code> tools; omitting a required artifact fails the node. Verdict artifacts give the node pass and fail outlets</td>
 </tr>
 <tr>
 <td>Platform tools</td>
-<td>Additional grasp-tool tools to grant</td>
+<td>Additional grasp-tool capabilities to grant</td>
 </tr>
 <tr>
 <td>Max nudge rounds</td>
-<td>How many more rounds to push when the plan is unfinished, default 3</td>
+<td>Maximum follow-up prompts when a plan remains unfinished; defaults to 3</td>
 </tr>
 </tbody>
 </table></div>
-<p>Changes apply the next time a node starts, including resumes; nodes already in review are unaffected.</p>
+<p>Changes take effect the next time a node starts (including resumes); nodes already in review are unaffected.</p>
 <h2 id="test">Test chat</h2>
-<p>Test chat talks to the agent in a real sandbox with the current configuration, so you can check rules, skills, MCP, and model groups before wiring the agent into a workflow.</p>
+<p>Test chat connects to the agent in a real sandbox using the current configuration so you can verify rules, skills, MCP servers, and model groups before wiring the agent into a workflow.</p>
 <h2 id="import-export">Import and export</h2>
 <ul>
-<li><strong>A single agent</strong> exports as a ZIP with <code>agent.json</code> and the working directory at its root. Only the saved version is exported; unsaved changes prompt first.</li>
-<li><strong>The workspace agent bundle</strong> exports every agent at once. It contains environment variables, so you confirm before downloading; share it only with trusted recipients.</li>
-<li><strong>On import</strong>, a name clash offers overwrite, import under a new name (following the <code>name_v2</code> rule), or cancel. Any failure rolls back the whole import.</li>
-<li>The repository ships four preset roles. Run <code>./agents/pack.sh</code> in the repository root to build their ZIPs, import them, then choose the coding tool and model group in Studio.</li>
+<li><strong>A single agent</strong> exports as a ZIP with <code>agent.json</code> and the working directory at its root. Only the saved revision is exported; unsaved changes trigger a prompt first.</li>
+<li><strong>The workspace agent bundle</strong> exports every agent at once. Because it includes environment variables, a confirmation dialog appears before download; share it only with trusted recipients.</li>
+<li><strong>On import</strong>, name collisions offer overwrite, rename (following the <code>name_v2</code> convention), or cancel. Any failure rolls back the entire import.</li>
+<li>The repository ships four preset roles. Run <code>./agents/pack.sh</code> in the repository root to generate their ZIPs, import them, and assign a coding tool and model group in Studio.</li>
 </ul>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/agent-studio.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/agent-studio.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/help/agents-models/"><span>Previous</span><strong>Model groups and agents</strong></a><a href="/en/help/repositories/"><span>Next</span><strong>Repositories and Git access</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: what it can do in a workflow</a></li><li class="outline-level-2"><a href="#test">Test chat</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: workflow permissions</a></li><li class="outline-level-2"><a href="#test">Test chat</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

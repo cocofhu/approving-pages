@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Connect public cloud sandboxes · Grasp</title>
-  <meta name="description" content="Connect a cloud vendor's sandboxes through an E2B-compatible service or your own adapter gateway, with the minimum gateway contract, runtime bootstrap, data channel and named connections.">
+  <meta name="description" content="Integrate cloud vendor sandboxes via an E2B-compatible service or a custom adapter gateway, covering the minimum gateway contract, runtime bootstrap, v2 data channel, and named gateways.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/deploy-cloud/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-cloud/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-cloud/">
@@ -23,7 +23,7 @@
   <script src="/js/docs.js" defer></script>
   
 </head>
-<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the code to copy it manually.">
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -31,10 +31,10 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">Examples</a>
+        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
-        <a href="/en/help/" aria-current="true">Help center</a>
+        <a href="/en/help/" aria-current="true">Help Center</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="search-trigger " data-search-open>
@@ -48,7 +48,7 @@
     </div>
   </header>
   <div class="docs-layout">
-    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Browse documentation"><section class="docs-nav__group">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -61,8 +61,8 @@
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav>
-    <details class="docs-nav__mobile"><summary>Browse documentation</summary>
-      <nav aria-label="Browse documentation"><section class="docs-nav__group">
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
     <h2>Get started</h2>
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
@@ -76,30 +76,30 @@
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
-      <nav class="doc-crumbs" aria-label="Browse documentation"><a href="/en/help/">Help center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
-      <header class="doc-title"><h1>Connect public cloud sandboxes</h1><p>Connect a cloud vendor's sandboxes through an E2B-compatible service or your own adapter gateway, with the minimum gateway contract, runtime bootstrap, data channel and named connections.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#contract">Minimum gateway contract</a></li><li class="outline-level-2"><a href="#runtime">What the sandbox needs</a></li><li class="outline-level-2"><a href="#data-plane">Data channel</a></li><li class="outline-level-2"><a href="#named-connections">Register several gateways in Grasp</a></li><li class="outline-level-2"><a href="#verify">Acceptance</a></li></ul></details>
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Connect public cloud sandboxes</h1><p>Integrate cloud vendor sandboxes via an E2B-compatible service or a custom adapter gateway, covering the minimum gateway contract, runtime bootstrap, v2 data channel, and named gateways.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#contract">Minimum gateway contract</a></li><li class="outline-level-2"><a href="#runtime">Sandbox runtime requirements</a></li><li class="outline-level-2"><a href="#data-plane">Data channel</a></li><li class="outline-level-2"><a href="#named-connections">Register multiple gateways in Grasp</a></li><li class="outline-level-2"><a href="#verify">Verify the deployment</a></li></ul></details>
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-cloud-en.mp4" poster="/assets/help/video/deploy-cloud-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: an adapter gateway exposes health, create, get, list, logs, delete and an optional v2 connect endpoint to Grasp. grasp doctor --run-demo creates a sandbox through runtime injection and cleans up. The gateway translates requests to the vendor API, and each item is checked at the end." title="Animation: an adapter gateway exposes health, create, get, list, logs, delete and an optional v2 connect endpoint to Grasp. grasp doctor --run-demo creates a sandbox through runtime injection and cleans up. The gateway translates requests to the vendor API, and each item is checked at the end."></video></p>
-<p>Grasp never calls a cloud vendor’s API directly; it creates and connects sandboxes through a <strong>gateway</strong>. Each gateway deployment runs one driver, and one Grasp can register several gateways. Pick the approach that fits your service:</p>
+<p>Grasp never calls cloud vendor APIs directly; every sandbox is provisioned and reached through a <strong>sandbox gateway</strong>. Each gateway deployment runs one driver, and a single Grasp server can register multiple named gateways. Choose the path matching your provider:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>Your service</th>
-<th>Approach</th>
+<th>Target service</th>
+<th>Integration path</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>E2B Cloud or an E2B-compatible service</td>
-<td>Use the repository’s E2B driver, see <a href="/en/help/deploy-e2b/">E2B deployment</a></td>
+<td>Use the built-in E2B driver; see <a href="/en/help/deploy-e2b/">E2B deployment</a></td>
 </tr>
 <tr>
 <td>Tencent Cloud Agent Sandbox (AGS)</td>
-<td>Use the E2B driver with <code>e2b.dialect: tencent-ags</code> and publish the image as a sandbox tool, see <a href="/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a></td>
+<td>Use the E2B driver with <code>e2b.dialect: tencent-ags</code> and publish images as sandbox tools; see <a href="/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a></td>
 </tr>
 <tr>
-<td>Another vendor’s sandbox API</td>
-<td>Write an adapter gateway that implements the minimum contract below and translates to the vendor API</td>
+<td>Another vendor's sandbox API</td>
+<td>Implement a lightweight adapter gateway satisfying the minimum contract below to translate requests to the vendor API</td>
 </tr>
 </tbody>
 </table></div>
@@ -114,11 +114,11 @@
 <tbody>
 <tr>
 <td>Health</td>
-<td><code>GET /healthz</code> returns 2xx</td>
+<td><code>GET /healthz</code> returns <code>2xx</code></td>
 </tr>
 <tr>
 <td>Create</td>
-<td><code>POST /api/v1/sandboxes</code> accepts image, env, labels, ports, resources and <code>config.bundleUrl</code>; returns <code>202</code> with status <code>creating</code>, optionally <code>pulling</code> while the image downloads</td>
+<td><code>POST /api/v1/sandboxes</code> accepts image, env, labels, ports, resources, and <code>config.bundleUrl</code>; returns <code>202</code> with status <code>creating</code> (or <code>pulling</code> while pulling images)</td>
 </tr>
 <tr>
 <td>Get</td>
@@ -126,19 +126,19 @@
 </tr>
 <tr>
 <td>List</td>
-<td><code>GET /api/v1/sandboxes?label=key:value</code>, labels combined with AND</td>
+<td><code>GET /api/v1/sandboxes?label=key:value</code>, combining multiple labels with AND</td>
 </tr>
 <tr>
 <td>Delete</td>
-<td><code>DELETE /api/v1/sandboxes/{id}</code> returns 2xx</td>
+<td><code>DELETE /api/v1/sandboxes/{id}</code> returns <code>2xx</code></td>
 </tr>
 <tr>
 <td>Logs</td>
-<td><code>GET /api/v1/sandboxes/{id}/logs?tail=</code> returns <code>{content}</code>; <code>501</code> when unsupported</td>
+<td><code>GET /api/v1/sandboxes/{id}/logs?tail=</code> returns <code>{content}</code>, or <code>501</code> if unsupported</td>
 </tr>
 <tr>
 <td>Ready</td>
-<td>Status <code>running</code> with a <code>session</code> endpoint</td>
+<td>Status <code>running</code> with a populated <code>session</code> endpoint</td>
 </tr>
 <tr>
 <td>Auth</td>
@@ -146,23 +146,23 @@
 </tr>
 </tbody>
 </table></div>
-<p>See the repository’s <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md#minimum-compatible-api">gateway contract</a> for details.</p>
-<h2 id="runtime">What the sandbox needs</h2>
+<p>See the repository's <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md#minimum-compatible-api">gateway contract</a> for full schemas.</p>
+<h2 id="runtime">Sandbox runtime requirements</h2>
 <ul>
-<li>The image holds only the environment and <code>/grasp-bootstrap.sh</code> as its entrypoint. Grasp passes <code>GRASP_RUNTIME_URL</code> and download credentials in the create request’s environment; the bootstrap downloads the runtime bundle and starts it, and exits 1 without it.</li>
-<li>Running sandboxes get runtime updates over SSH. Exit code 4 means the bundle needs a newer image, so <strong>upgrade the Grasp server before switching to a new image</strong>.</li>
-<li>The sandbox must reach <code>server.mcp_advertise</code> from inside, for runtime, config, artifact downloads and MCP callbacks. The data channel doesn’t replace that route.</li>
+<li>The container image ships only the base environment and <code>/grasp-bootstrap.sh</code> as its entrypoint. Grasp injects <code>GRASP_RUNTIME_URL</code> and download credentials into the create request's environment; the bootstrap downloads and starts the runtime bundle, exiting with code <code>1</code> if unavailable.</li>
+<li>Running sandboxes receive runtime updates over SSH. Exit code <code>4</code> indicates that the runtime bundle requires a newer base image, so <strong>always upgrade the Grasp server before switching to a newer sandbox image</strong>.</li>
+<li>Sandboxes must reach <code>server.mcp_advertise</code> from inside for runtime bundles, configuration packages, artifacts, and MCP callbacks; the gateway data channel does not replace this route.</li>
 </ul>
 <h2 id="data-plane">Data channel</h2>
-<p>SSH, session and IDE can connect directly, each with its own auth. When Grasp is outside the vendor network, the gateway can implement the optional <strong>authenticated v2 channel</strong>:</p>
+<p>SSH, session, and IDE services carry their own authentication and can connect directly when networks are routable. When Grasp runs outside the vendor's private network, the adapter gateway can implement the optional <strong>authenticated v2 channel</strong>:</p>
 <ul>
-<li><code>GET /api/v2/info</code> advertises protocol, ports, profiles and capabilities;</li>
-<li><code>GET /api/v2/sandboxes/{nativeID}/connect/{guestPort}</code> upgrades to <code>grasp-tcp-v1</code>, carrying every service;</li>
-<li>reverse proxies in between must forward WebSocket upgrades and allow long connections;</li>
-<li>CDP and noVNC stay private, and browsers keep using Grasp’s session authorization.</li>
+<li><code>GET /api/v2/info</code> advertises protocol support, ports, profiles, and capabilities;</li>
+<li><code>GET /api/v2/sandboxes/{nativeID}/connect/{guestPort}</code> upgrades to <code>grasp-tcp-v1</code> to multiplex all sandbox services;</li>
+<li>intermediate reverse proxies must forward WebSocket upgrades and permit long-lived connections;</li>
+<li>CDP and noVNC remain private, with browsers always authenticating through Grasp sessions.</li>
 </ul>
 <p>See the <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md#authenticated-tcp-transport-v2">data channel protocol</a>.</p>
-<h2 id="named-connections">Register several gateways in Grasp</h2>
+<h2 id="named-connections">Register multiple gateways in Grasp</h2>
 <pre><code class="language-yaml">sandbox:
   gateway_url: https://gateway-docker.example.test
   gateway_transport: gateway
@@ -177,39 +177,39 @@
   default_gateway: cloud-v1
 </code></pre>
 <ul>
-<li>New sandboxes use <code>default_gateway</code> (or <code>GRASP_SANDBOX_DEFAULT_GATEWAY</code>); existing sandboxes keep the connection they were created with, and workspaces are not migrated.</li>
-<li>A connection’s <code>id</code> is encoded in sandbox IDs as a permanent routing key. Don’t rename or repoint it while its sandboxes exist.</li>
-<li>Named connections default to <code>gateway</code> transport; keys stay on the server and never reach browser URLs or sandbox environments.</li>
-<li>Restart Grasp after changing connections or the default.</li>
+<li>New sandboxes route to <code>default_gateway</code> (or <code>GRASP_SANDBOX_DEFAULT_GATEWAY</code>); existing sandboxes stay pinned to their original gateway without automatic workspace migration.</li>
+<li>Each gateway <code>id</code> is embedded in sandbox IDs as a permanent routing key—never rename or repoint it while sandboxes still reference it.</li>
+<li>Named connections default to <code>gateway</code> transport; API keys remain strictly server-side and never leak into browser URLs or sandbox environments.</li>
+<li>Restart Grasp after updating named gateways or the default route.</li>
 </ul>
-<h2 id="verify">Acceptance</h2>
+<h2 id="verify">Verify the deployment</h2>
 <pre><code class="language-bash">grasp doctor --run-demo
 </code></pre>
-<p>It checks gateway health, creates a sandbox through Grasp’s normal runtime-injection path, checks artifact isolation, and cleans up. Then confirm the terminal, Agent round trip, IDE, preview and post-delete cleanup with a real session, plus the v2 channel for private networks.</p>
+<p>This command checks gateway health, creates a sandbox through Grasp's standard runtime-injection path, verifies artifact isolation, and cleans up. Follow up with a live session to verify the terminal, agent round trip, browser IDE, app preview, and post-delete cleanup—plus the v2 data channel on private networks.</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-cloud.md">Edit on GitHub</a></p>
-      <nav class="doc-next" aria-label="Browse documentation">
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-cloud.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
     <a href="/en/help/deploy-ags/"><span>Previous</span><strong>Tencent Cloud AGS</strong></a><a href="/en/help/configuration-reference/"><span>Next</span><strong>Configuration index</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#contract">Minimum gateway contract</a></li><li class="outline-level-2"><a href="#runtime">What the sandbox needs</a></li><li class="outline-level-2"><a href="#data-plane">Data channel</a></li><li class="outline-level-2"><a href="#named-connections">Register several gateways in Grasp</a></li><li class="outline-level-2"><a href="#verify">Acceptance</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#contract">Minimum gateway contract</a></li><li class="outline-level-2"><a href="#runtime">Sandbox runtime requirements</a></li><li class="outline-level-2"><a href="#data-plane">Data channel</a></li><li class="outline-level-2"><a href="#named-connections">Register multiple gateways in Grasp</a></li><li class="outline-level-2"><a href="#verify">Verify the deployment</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div><a class="brand" href="/en/">
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a><p>Open source · MIT license</p></div>
-      <nav aria-label="Help center">
-        <a href="/en/help/">Help center</a>
+      <nav aria-label="Help Center">
+        <a href="/en/help/">Help Center</a>
         <a href="/en/guide/quick-start/">Quick start</a>
-        <a href="/en/help/configuration/">Configuration reference</a>
+        <a href="/en/help/configuration-reference/">Configuration index</a>
         
         <a href="https://github.com/cocofhu/grasp">Source code</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/en/help/search-index.json" data-empty="No matches. Try a shorter phrase or a configuration key." data-error="Search is temporarily unavailable. You can still browse the documentation.">
+    data-index="/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">Search docs</label>

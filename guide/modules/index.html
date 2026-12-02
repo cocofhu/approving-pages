@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafb">
+  <meta name="theme-color" content="#ffffff">
   <title>Grasp 模块架构</title>
   <meta name="description" content="按代码模块拆解 Web 前端、服务端各层、sandbox-gateway 和沙箱内 backend 的职责与依赖方向。">
   <link rel="canonical" href="https://www.approving-ai.com/guide/modules/">
@@ -31,7 +31,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">Agent 实例</a>
+        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" href="/help/configuration/">配置</a>
         <a href="/help/" aria-current="true">帮助中心</a>
@@ -77,8 +77,8 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#start">开始使用</a></nav>
-      <header class="doc-title"><h1><span class="title-wordmark">Grasp</span> 模块架构</h1><p>按代码模块拆解 Web 前端、服务端各层、sandbox-gateway 和沙箱内 backend 的职责与依赖方向。</p></header>
-      <details class="mobile-outline"><summary>本页内容</summary><ul><li class="outline-level-2"><a href="#rules">依赖规则</a></li><li class="outline-level-2"><a href="#web">Web 前端</a></li><li class="outline-level-2"><a href="#server">服务端</a></li><li class="outline-level-3"><a href="#server-entry">入口与接入层</a></li><li class="outline-level-3"><a href="#server-orchestration">编排与会话层</a></li><li class="outline-level-3"><a href="#server-sandbox">沙箱与工作区层</a></li><li class="outline-level-3"><a href="#server-foundation">数据与基础层</a></li><li class="outline-level-3"><a href="#server-commands">命令</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">沙箱内 backend 与运行时</a></li></ul></details>
+      <header class="doc-title"><h1>Grasp 模块架构</h1><p>按代码模块拆解 Web 前端、服务端各层、sandbox-gateway 和沙箱内 backend 的职责与依赖方向。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#rules">依赖规则</a></li><li class="outline-level-2"><a href="#web">Web 前端</a></li><li class="outline-level-2"><a href="#server">服务端</a></li><li class="outline-level-3"><a href="#server-entry">入口与接入层</a></li><li class="outline-level-3"><a href="#server-orchestration">编排与会话层</a></li><li class="outline-level-3"><a href="#server-sandbox">沙箱与工作区层</a></li><li class="outline-level-3"><a href="#server-foundation">数据与基础层</a></li><li class="outline-level-3"><a href="#server-commands">命令</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">沙箱内 backend 与运行时</a></li></ul></details>
       <article class="doc-content"><p>本页按代码模块介绍 Grasp。整体分工和连接方向见<a href="/guide/architecture/">系统架构</a>。下图从左到右依次是 Web 前端、服务端的四层、sandbox-gateway 和沙箱内的 backend。实线是调用和依赖方向，虚线是沙箱回连控制面。</p>
 <p><img src="/assets/help/modules-zh.svg" alt="Grasp 模块架构：web/src 经 HTTP 调用服务端入口层；服务端 server/internal 自上而下分为入口与接入、编排与会话、沙箱与工作区、数据与基础四层；沙箱与工作区层调用 sandbox-gateway 的 api、service、driver 和 store，并经 WSP/1 和 SSH 连接沙箱内的 router、handler、service、agents、provider、acp 链路，最终驱动 Agent CLI；沙箱回连编排层的 MCP。" width="1280" height="920"></p>
 <h2 id="rules">依赖规则</h2>
@@ -145,7 +145,7 @@
 </tr>
 <tr>
 <td><code>handlers</code></td>
-<td>REST 与 WebSocket 处理函数，把服务层和工作流引擎绑定到 HTTP。返回结构与前端类型对齐</td>
+<td>REST 与 WebSocket 处理函数，将服务层与工作流引擎暴露为 HTTP/WebSocket 接口，返回结构与前端类型对齐</td>
 </tr>
 <tr>
 <td><code>auth</code>、<code>auth/apikey</code></td>
@@ -196,7 +196,7 @@
 </tr>
 <tr>
 <td><code>chatsession</code></td>
-<td>各处 Agent 对话共用的控制器：一个待执行回合队列、单一执行者、取消，以及让客户端重连后重建对话的控制帧。观看者离开不会让回合失败</td>
+<td>各处 Agent 对话共用的控制器：待执行回合队列、单一执行者、取消机制以及客户端重连重建所需的控制帧。浏览器断开不会导致回合失败</td>
 </tr>
 <tr>
 <td><code>handoff</code></td>
@@ -208,7 +208,7 @@
 </tr>
 <tr>
 <td><code>runtime</code></td>
-<td>执行 Agent 节点：按智能体配置的 <code>acpBackend</code> 选择后端，所有后端共用同一套 ACP 执行逻辑</td>
+<td>执行 Agent 节点：按 Agent 配置的 <code>acpBackend</code> 选择后端，所有后端共用同一套 ACP 执行链路</td>
 </tr>
 <tr>
 <td><code>modelrouting</code></td>
@@ -305,7 +305,7 @@
 <tbody>
 <tr>
 <td><code>services</code></td>
-<td>处理函数与数据库、引擎之间的查询和持久化辅助，按领域拆分文件，最多的是沙箱和 Solo</td>
+<td>处理函数与数据库、引擎之间的查询和持久化封装，按业务领域（如沙箱、Solo、工作流等）拆分文件</td>
 </tr>
 <tr>
 <td><code>models</code></td>
@@ -406,7 +406,7 @@
 </table></div>
 <p>配置项见<a href="/help/gateway-reference/">网关参数</a>，接口定义见 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md">Sandbox Gateway API</a>。</p>
 <h2 id="sandbox">沙箱内 backend 与运行时</h2>
-<p>代码在 <code>sandbox-gateway/sandbox/</code>，其中的 Go 程序随运行时包下发。其中 <code>cmd/backend</code> 是 ACP 桥接服务，监听 <code>8765</code>；<code>cmd/preview-inject</code> 是直连预览的 HTML 注入进程；<code>cmd/desktop</code> 用于桌面镜像。</p>
+<p>代码位于 <code>sandbox-gateway/sandbox/</code>，相关 Go 程序随运行时包下发。<code>cmd/backend</code> 是监听 <code>8765</code> 端口的 ACP 桥接服务；<code>cmd/preview-inject</code> 是直连预览的 HTML 注入进程；<code>cmd/desktop</code> 用于桌面镜像。</p>
 <p><code>backend</code> 从上到下的调用链：</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -471,12 +471,12 @@
 </table></div>
 <p>启动脚本在 <code>scripts/</code>：<code>grasp-bootstrap.sh</code> 打进镜像，负责下载和安装运行时包；<code>startup.sh</code>、<code>services.sh</code>、<code>vnc-preview.sh</code> 等进运行时包，负责注入配置、克隆仓库和启停服务。镜像和运行时包的分工见<a href="/guide/architecture/#runtime-bundle">系统架构</a>。</p>
 </article>
-      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/guide/modules.md">在 GitHub 编辑</a></p>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/guide/modules.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
     <a href="/guide/architecture/"><span>上一篇</span><strong>系统架构</strong></a><a href="/guide/solo/"><span>下一篇</span><strong>Solo 会话</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页内容"><p>本页内容</p><ul><li class="outline-level-2"><a href="#rules">依赖规则</a></li><li class="outline-level-2"><a href="#web">Web 前端</a></li><li class="outline-level-2"><a href="#server">服务端</a></li><li class="outline-level-3"><a href="#server-entry">入口与接入层</a></li><li class="outline-level-3"><a href="#server-orchestration">编排与会话层</a></li><li class="outline-level-3"><a href="#server-sandbox">沙箱与工作区层</a></li><li class="outline-level-3"><a href="#server-foundation">数据与基础层</a></li><li class="outline-level-3"><a href="#server-commands">命令</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">沙箱内 backend 与运行时</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#rules">依赖规则</a></li><li class="outline-level-2"><a href="#web">Web 前端</a></li><li class="outline-level-2"><a href="#server">服务端</a></li><li class="outline-level-3"><a href="#server-entry">入口与接入层</a></li><li class="outline-level-3"><a href="#server-orchestration">编排与会话层</a></li><li class="outline-level-3"><a href="#server-sandbox">沙箱与工作区层</a></li><li class="outline-level-3"><a href="#server-foundation">数据与基础层</a></li><li class="outline-level-3"><a href="#server-commands">命令</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">沙箱内 backend 与运行时</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -486,20 +486,20 @@
       <nav aria-label="帮助中心">
         <a href="/help/">帮助中心</a>
         <a href="/guide/quick-start/">快速开始</a>
-        <a href="/help/configuration/">配置参考</a>
+        <a href="/help/configuration-reference/">配置项索引</a>
         
         <a href="https://github.com/cocofhu/grasp">源码</a>
       </nav>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
-    data-index="/help/search-index.json" data-empty="没有找到匹配的内容。试试更短的关键词或配置名。" data-error="搜索暂时不可用。可以从文档目录继续浏览。">
+    data-index="/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
     <div class="search-dialog__field">
       <span class="search-icon" aria-hidden="true"></span>
       <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
       <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
         role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
-        placeholder="搜索功能、配置名或错误信息">
+        placeholder="搜索功能、配置项或错误信息">
       <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
     </div>
     <p class="search-dialog__status" data-search-status role="status" hidden></p>
