@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Grasp · Your code and data never leave your cloud</title>
+  <title>Grasp · Your code and data stay in your cloud</title>
   <meta name="description" content="Self-host Grasp to run coding agents on E2B (including Tencent Cloud Agent Sandbox), Kubernetes, Docker, or compatible cloud sandboxes.">
   <link rel="canonical" href="https://www.approving-ai.com/en/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/">
@@ -48,32 +48,31 @@
     </div>
   </header>
   <main id="main" class="home-main"><svg class="graphic-defs" width="0" height="0" aria-hidden="true"><defs><symbol viewBox="0 0 24 24" id="graphic-expand"><path d="M14 4h6v6M10 20H4v-6m15-9-6 6M5 19l6-6"/></symbol><symbol viewBox="0 0 24 24" id="graphic-focus"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="2.6"/></symbol></defs></svg>
-    <section class="hero" aria-labelledby="hero-title"><div class="home-wrap">
+    <section class="hero" aria-labelledby="hero-title"><div class="home-wrap hero__layout">
       <header class="hero-intro">
-        <a class="hero-badge" href="/en/help/deploy-ags/"><strong>Tencent Cloud</strong> Agent Sandbox (AGS) supported<span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
-        <h1 id="hero-title"><span>Your code and data</span> <span>never leave your cloud.</span></h1>
-        <p>Self-host coding agents on your own infrastructure. Agents write and test code in isolated sandboxes while you review or take over at any point.</p>
-        <div class="hero-actions"><a class="button hero-deploy" href="/en/guide/quick-start/">Deploy Grasp<span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
-          <a class="hero-architecture" href="#solo">See how it works<span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a></div>
+        <p class="hero-category">Self-hosted coding agents</p>
+        <h1 id="hero-title"><span>Your code and data</span> <span>stay in your cloud.</span></h1>
+        <p class="hero-summary">Run coding agents in isolated sandboxes on your infrastructure. Review their changes or take over the workspace from your local IDE.</p>
+        <div class="hero-actions"><a class="button home-deploy" href="/en/guide/quick-start/">Deploy Grasp</a>
+          <a class="button hero-explore" href="#solo">See how it works</a></div>
+        <a class="hero-integration" href="/en/help/deploy-ags/">
+          <span class="hero-integration__mark">AGS</span>
+          <span><strong>Tencent Cloud Agent Sandbox</strong> <span class="hero-integration__guide">Read the setup guide</span></span>
+        </a>
       </header>
-      <figure class="boundary" role="img" aria-label="Grasp deployment boundary: you connect through a browser or local IDE; the control plane, sandboxes, repositories, model services, credentials, and audit log all stay inside your cloud.">
-    <svg class="boundary__wires" viewBox="0 0 1200 460" aria-hidden="true" focusable="false">
-      <path class="boundary__wire" d="M210 230H452" pathLength="100"/><path class="boundary__pulse" d="M210 230H452" pathLength="100" style="--delay:0.00s"/><path class="boundary__wire" d="M668 230C752 230 752 90 834 90" pathLength="100"/><path class="boundary__pulse" d="M668 230C752 230 752 90 834 90" pathLength="100" style="--delay:-0.55s"/><path class="boundary__wire" d="M668 230C752 230 752 183 834 183" pathLength="100"/><path class="boundary__pulse" d="M668 230C752 230 752 183 834 183" pathLength="100" style="--delay:-1.10s"/><path class="boundary__wire" d="M668 230C752 230 752 277 834 277" pathLength="100"/><path class="boundary__pulse" d="M668 230C752 230 752 277 834 277" pathLength="100" style="--delay:-1.65s"/><path class="boundary__wire" d="M668 230C752 230 752 370 834 370" pathLength="100"/><path class="boundary__pulse" d="M668 230C752 230 752 370 834 370" pathLength="100" style="--delay:-2.20s"/>
-      <circle class="boundary__gate" cx="270" cy="230" r="6"/>
-    </svg>
-    <div class="boundary__you" aria-hidden="true"><strong>You</strong><span>Browser · local IDE</span></div>
-    <span class="boundary__crossing" aria-hidden="true">UI and SSH</span>
-    <div class="boundary__inside" aria-hidden="true"><span class="boundary__label">Your cloud</span>
-      <div class="boundary__core"><span class="origin-brand"><img src="/assets/logo-mark.svg" width="24" height="24" alt="">Grasp</span><strong>Control plane</strong></div>
-      <div class="boundary__node" style="--row:0"><strong>Sandboxes</strong><span>E2B · Tencent AGS · K8s · Docker</span></div><div class="boundary__node" style="--row:1"><strong>Repositories</strong><span>Clone, edit, test</span></div><div class="boundary__node" style="--row:2"><strong>Model services</strong><span>Your configured API base URL</span></div><div class="boundary__node" style="--row:3"><strong>Credentials & audit</strong><span>Encrypted at rest, actions logged</span></div>
+      <figure class="topology">
+    <figcaption class="topology__heading"><strong>Deployment architecture</strong><a href="/en/guide/architecture/">Architecture guide</a></figcaption>
+    <div class="topology__plot" role="img" aria-label="Connect through a browser or local IDE to the Grasp control plane in your cloud. The same deployment boundary can host sandboxes, repositories, model services, credentials, and audit logs.">
+      <div class="topology__client"><span class="topology__screen" aria-hidden="true"></span>Browser · local IDE</div>
+      <div class="topology__ingress"><span>Web / SSH</span></div>
+      <div class="topology__cloud">
+        <span class="topology__label">Your cloud</span>
+        <div class="topology__core"><img src="/assets/logo-mark.svg" width="32" height="32" alt=""><div><strong>Grasp</strong><span>Control plane</span></div></div>
+        <ul class="topology__services"><li><strong>Sandboxes</strong><span>E2B · AGS · K8s · Docker</span></li><li><strong>Repositories</strong><span>Clone, edit, test</span></li><li><strong>Model services</strong><span>Your API endpoint</span></li><li><strong>Credentials & audit</strong><span>Encrypted storage and logs</span></li></ul>
+      </div>
     </div>
   </figure>
     </div></section>
-    <section class="bounds" id="boundary" aria-labelledby="bounds-title"><div class="home-wrap">
-    <header class="section-head"><p class="eyebrow">Deployment boundary</p><h2 id="bounds-title"><span>Code, models, and credentials</span> <span>stay inside your cloud.</span></h2></header>
-    <ol class="bounds-list"><li><span class="bounds-index">01</span><h3>Code and workspaces</h3><p>Repositories clone directly into your sandboxes, where all edits, builds, and tests execute.</p><a href="/en/help/repositories/">Repositories and access <span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a></li><li><span class="bounds-index">02</span><h3>Sandbox runtimes</h3><p>Sandboxes run on your E2B, Tencent Cloud Agent Sandbox, Kubernetes, or Docker infrastructure.</p><a href="/en/help/gateway/">Sandbox gateway <span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a></li><li><span class="bounds-index">03</span><h3>Model requests</h3><p>Configure any compatible API base URL; model traffic goes straight to your chosen service or internal gateway.</p><a href="/en/help/agents-models/#credentials">Credentials and model groups <span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a></li><li><span class="bounds-index">04</span><h3>Credentials and audit</h3><p>Credentials are encrypted with your master key, and every approval link creation, use, and revocation is recorded.</p><a href="/en/help/tracking/#audit">Audit log <span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a></li></ol>
-    <dl class="facts"><div><dt>8</dt><dd>built-in coding CLIs, plus 10 adapters</dd></div><div><dt>4</dt><dd>sandbox runtime backends</dd></div><div><dt>MIT</dt><dd>open source and self-hosted</dd></div></dl>
-  </div></section>
     <section class="evidence-band" id="solo" aria-labelledby="practice-title" data-access><div class="home-wrap access">
     <header class="section-head"><p class="eyebrow">How it works</p><h2 id="practice-title"><span>From task assignment</span> <span>to reviewable delivery.</span></h2><p>Track every agent on one board. It edits code and runs tests inside an isolated sandbox, while you annotate the live preview or take over the same workspace in your local IDE.</p></header>
     <figure class="app-window"><div class="app-window__bar" aria-hidden="true"><i></i><i></i><i></i><span>grasp.example.com</span></div>
@@ -84,7 +83,7 @@
         <nav class="story-nav" aria-label="Cloud development workspace"><a href="#case-solo">Solo</a><a href="#case-preview">App preview</a><a href="#case-ssh">Local IDE</a></nav>
       </div>
       <div class="story-chapters"><article id="case-solo" data-interface="solo" class="story-step" aria-labelledby="title-solo">
-        <header><p class="story-role"><span class="story-index">01</span>Solo</p><h2 id="title-solo">Code and test inside a persistent sandbox.</h2></header>
+        <header><p class="story-role">Solo</p><h2 id="title-solo">Code and test inside a persistent sandbox.</h2></header>
         <div class="case-visual" data-visual="solo"><div class="composer-scene"><div class="solo-chat">
     <div class="solo-head"><img src="/assets/logo-mark.svg" width="26" height="26" alt="Grasp"><strong>Solo</strong><span>Cloud sandbox</span></div>
     <div class="composer-request"><p><span class="sr-only">Add a dark mode setting.</span><span aria-hidden="true" data-typed>Add a dark mode setting.</span><i class="composer-caret" aria-hidden="true"></i></p><div><span><img src="/assets/coding-tools/claude.svg" width="18" height="18" alt=""> Claude Code</span>
@@ -103,7 +102,7 @@
 <span class="term-muted" style="--at:0.905">[feat/dark-mode 3f9c2a1] +42 −3</span></pre></div></div></div>
         <div class="case-detail"><p>Send a task and let the agent inspect the repo, apply changes, and run tests with live diffs and execution logs.</p><a class="text-link" href="/assets/home-solo.webp" data-enlarge data-image-alt="Performance findings and proposed fixes in the Grasp Solo interface." aria-label="View Solo interface">View Solo interface</a></div>
       </article><article id="case-preview" data-interface="preview" class="story-step" aria-labelledby="title-preview">
-        <header><p class="story-role"><span class="story-index">02</span>App preview</p><h2 id="title-preview">Annotate changes on the live preview.</h2></header>
+        <header><p class="story-role">App preview</p><h2 id="title-preview">Annotate changes on the live preview.</h2></header>
         <div class="case-visual" data-visual="preview"><div class="inspection" data-inspection>
     <div class="inspection__view">
       <a href="/assets/home-preview.webp" class="product-shot" data-enlarge aria-label="The Appearance settings and annotation tools in Grasp preview.">
@@ -120,7 +119,7 @@
   </div></div>
         <div class="case-detail"><p>Select UI elements with an automatic screenshot and send targeted feedback directly back to the agent.</p><a class="text-link" href="/en/help/gateway/#preview">Preview guide</a></div>
       </article><article id="case-ssh" data-interface="ssh" class="story-step" aria-labelledby="title-ssh">
-        <header><p class="story-role"><span class="story-index">03</span>Local IDE</p><h2 id="title-ssh">Take over in your own IDE at any time.</h2></header>
+        <header><p class="story-role">Local IDE</p><h2 id="title-ssh">Take over in your own IDE at any time.</h2></header>
         <div class="case-visual" data-visual="ssh"><div class="ide-scene" aria-hidden="true">
     <div class="ide-bar"><i></i><i></i><i></i><span>SettingsView.vue</span><em>SSH: grasp-workspace</em></div>
     <div class="ide-body">
@@ -152,6 +151,11 @@
       <div class="tool-marquee"><ul class="tool-logos"><li><img src="/assets/coding-tools/codex.svg" width="25" height="25" alt="">Codex</li><li><img src="/assets/coding-tools/claude.svg" width="25" height="25" alt="">Claude Code</li><li><img src="/assets/coding-tools/cursor.svg" width="25" height="25" alt="">Cursor</li><li><img src="/assets/coding-tools/opencode.svg" width="25" height="25" alt="">OpenCode</li><li><img src="/assets/coding-tools/codebuddy.svg" width="25" height="25" alt="">CodeBuddy</li><li><img src="/assets/coding-tools/trae.svg" width="25" height="25" alt="">Trae</li><li><img src="/assets/coding-tools/deepseek.svg" width="25" height="25" alt="">DeepSeek Harness</li><li><img class="color-mark" src="/assets/coding-tools/kimi.svg" width="25" height="25" alt="">Kimi Code</li></ul><ul class="tool-logos" aria-hidden="true"><li><img src="/assets/coding-tools/codex.svg" width="25" height="25" alt="">Codex</li><li><img src="/assets/coding-tools/claude.svg" width="25" height="25" alt="">Claude Code</li><li><img src="/assets/coding-tools/cursor.svg" width="25" height="25" alt="">Cursor</li><li><img src="/assets/coding-tools/opencode.svg" width="25" height="25" alt="">OpenCode</li><li><img src="/assets/coding-tools/codebuddy.svg" width="25" height="25" alt="">CodeBuddy</li><li><img src="/assets/coding-tools/trae.svg" width="25" height="25" alt="">Trae</li><li><img src="/assets/coding-tools/deepseek.svg" width="25" height="25" alt="">DeepSeek Harness</li><li><img class="color-mark" src="/assets/coding-tools/kimi.svg" width="25" height="25" alt="">Kimi Code</li></ul><ul class="tool-logos" aria-hidden="true"><li><img src="/assets/coding-tools/codex.svg" width="25" height="25" alt="">Codex</li><li><img src="/assets/coding-tools/claude.svg" width="25" height="25" alt="">Claude Code</li><li><img src="/assets/coding-tools/cursor.svg" width="25" height="25" alt="">Cursor</li><li><img src="/assets/coding-tools/opencode.svg" width="25" height="25" alt="">OpenCode</li><li><img src="/assets/coding-tools/codebuddy.svg" width="25" height="25" alt="">CodeBuddy</li><li><img src="/assets/coding-tools/trae.svg" width="25" height="25" alt="">Trae</li><li><img src="/assets/coding-tools/deepseek.svg" width="25" height="25" alt="">DeepSeek Harness</li><li><img class="color-mark" src="/assets/coding-tools/kimi.svg" width="25" height="25" alt="">Kimi Code</li></ul><ul class="tool-logos" aria-hidden="true"><li><img src="/assets/coding-tools/codex.svg" width="25" height="25" alt="">Codex</li><li><img src="/assets/coding-tools/claude.svg" width="25" height="25" alt="">Claude Code</li><li><img src="/assets/coding-tools/cursor.svg" width="25" height="25" alt="">Cursor</li><li><img src="/assets/coding-tools/opencode.svg" width="25" height="25" alt="">OpenCode</li><li><img src="/assets/coding-tools/codebuddy.svg" width="25" height="25" alt="">CodeBuddy</li><li><img src="/assets/coding-tools/trae.svg" width="25" height="25" alt="">Trae</li><li><img src="/assets/coding-tools/deepseek.svg" width="25" height="25" alt="">DeepSeek Harness</li><li><img class="color-mark" src="/assets/coding-tools/kimi.svg" width="25" height="25" alt="">Kimi Code</li></ul></div>
       <div class="tool-links"><a href="/en/help/agents-models/#model-groups">Configure model groups</a><details class="tool-adapters"><summary>10 more adapters</summary><div class="tool-adapters__panel"><p>These tools are supported through the in-sandbox bridge runtime and require the corresponding CLI and credentials inside the sandbox.</p><ul><li>Antigravity</li><li>DevEco</li><li>Gemini CLI</li><li>GitHub Copilot CLI</li><li>Grok</li><li>Hermes</li><li>Kiro</li><li>OpenClaw</li><li>Pi</li><li>Qoder</li></ul><a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/sandbox/docs/BACKEND.md">Integration guide <span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></div></details></div>
     </div></section>
+    <section class="bounds" id="boundary" aria-labelledby="bounds-title"><div class="home-wrap">
+    <header class="section-head"><p class="eyebrow">Deployment boundary</p><h2 id="bounds-title">Where do code, models, and credentials live?</h2></header>
+    <ul class="bounds-list"><li><h3>Code and workspaces</h3><p>Repositories clone directly into your sandboxes, where all edits, builds, and tests execute.</p><a class="text-link" href="/en/help/repositories/">Repositories and access</a></li><li><h3>Sandbox runtimes</h3><p>Sandboxes run on your E2B, Tencent Cloud Agent Sandbox, Kubernetes, or Docker infrastructure.</p><a class="text-link" href="/en/help/gateway/">Sandbox gateway</a></li><li><h3>Model requests</h3><p>Configure any compatible API base URL; model traffic goes straight to your chosen service or internal gateway.</p><a class="text-link" href="/en/help/agents-models/#credentials">Credentials and model groups</a></li><li><h3>Credentials and audit</h3><p>Credentials are encrypted with your master key, and every approval link creation, use, and revocation is recorded.</p><a class="text-link" href="/en/help/tracking/#audit">Audit log</a></li></ul>
+    <dl class="facts"><div><dt>8</dt><dd>built-in coding CLIs, plus 10 adapters</dd></div><div><dt>4</dt><dd>sandbox runtime backends</dd></div><div><dt>MIT</dt><dd>open source and self-hosted</dd></div></dl>
+  </div></section>
     <section class="runtime-section" id="sandbox" aria-labelledby="runtime-title"><div class="home-wrap">
     <figure class="network" data-network>
       <div class="network-heading"><h2 id="runtime-title">Connect your sandbox runtimes.</h2>
@@ -248,7 +252,7 @@
   </div></section>
     <section class="closing" id="reference" aria-labelledby="closing-title"><div class="home-wrap"><div class="closing__panel">
     <div class="closing__copy"><h2 id="closing-title"><span>Self-hosted.</span> <span>Running on your own infrastructure.</span></h2><p>Start with a Linux host running Docker and Compose. Quick start, configuration index, and troubleshooting live in the Help Center.</p>
-      <div class="closing__actions"><a class="button hero-deploy" href="/en/guide/quick-start/">Deploy Grasp<span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a><a class="text-link" href="/en/help/">Help Center <span aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></div>
+      <div class="closing__actions"><a class="button home-deploy" href="/en/guide/quick-start/">Deploy Grasp</a><a class="text-link" href="/en/help/">Help Center</a></div>
       <p class="closing__license">Open source · MIT license</p></div>
     <div class="terminal closing__terminal"><div class="terminal__bar">Terminal</div><pre><code><span class="code-key">git clone</span> https://github.com/cocofhu/grasp.git
 <span class="code-key">cd</span> grasp
