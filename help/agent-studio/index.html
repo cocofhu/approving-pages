@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>在 Agent Studio 编辑智能体 · Grasp</title>
-  <meta name="description" content="管理 Agent 的工作目录、规则与 skill、MCP、环境变量和能力声明，测试对话，导入导出 Agent 与团队。">
+  <meta name="description" content="管理 Agent 的工作目录、规则与 skill、MCP、环境变量和能力声明，导入导出 Agent 与团队。">
   <link rel="canonical" href="https://www.approving-ai.com/help/agent-studio/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/agent-studio/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/agent-studio/">
@@ -77,8 +77,8 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
-      <header class="doc-title"><h1>在 Agent Studio 编辑智能体</h1><p>管理 Agent 的工作目录、规则与 skill、MCP、环境变量和能力声明，测试对话，导入导出 Agent 与团队。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#create">新建 Agent 或团队</a></li><li class="outline-level-2"><a href="#files">工作目录：规则与 skill</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">环境变量</a></li><li class="outline-level-2"><a href="#capabilities">能力：在工作流中的权限边界</a></li><li class="outline-level-2"><a href="#test">对话测试</a></li><li class="outline-level-2"><a href="#import-export">导入与导出</a></li></ul></details>
+      <header class="doc-title"><h1>在 Agent Studio 编辑智能体</h1><p>管理 Agent 的工作目录、规则与 skill、MCP、环境变量和能力声明，导入导出 Agent 与团队。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#create">新建 Agent 或团队</a></li><li class="outline-level-2"><a href="#files">工作目录：规则与 skill</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">环境变量</a></li><li class="outline-level-2"><a href="#capabilities">能力：在工作流中的权限边界</a></li><li class="outline-level-2"><a href="#import-export">导入与导出</a></li></ul></details>
       <article class="doc-content"><p>在「设置 → 智能体」进入 Agent Studio。列表顶部是<strong>默认配置</strong>，其他 Agent 可以继承它的模型组、MCP 和共享 skill；被工作流引用的 Agent 不能删除或重命名。模型组的绑定方式见<a href="/help/agents-models/">模型组与智能体</a>。</p>
 <h2 id="create">新建 Agent 或团队</h2>
 <ul>
@@ -135,8 +135,6 @@
 </tbody>
 </table></div>
 <p>保存后在节点下次启动（含续跑）时生效，已在复审中的节点不受影响。</p>
-<h2 id="test">对话测试</h2>
-<p>「对话测试」在真实沙箱中以当前配置与 Agent 对话，便于在接入工作流前验证规则、skill、MCP 与模型组是否符合预期。</p>
 <h2 id="import-export">导入与导出</h2>
 <ul>
 <li><strong>单个 Agent</strong> 导出为 ZIP，根目录包含 <code>agent.json</code> 与工作目录。仅导出已保存版本，存在未保存修改时会先提示。</li>
@@ -150,7 +148,7 @@
     <a href="/help/agents-models/"><span>上一篇</span><strong>模型组与智能体</strong></a><a href="/help/grasp-tool/"><span>下一篇</span><strong>内置 MCP 工具</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#create">新建 Agent 或团队</a></li><li class="outline-level-2"><a href="#files">工作目录：规则与 skill</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">环境变量</a></li><li class="outline-level-2"><a href="#capabilities">能力：在工作流中的权限边界</a></li><li class="outline-level-2"><a href="#test">对话测试</a></li><li class="outline-level-2"><a href="#import-export">导入与导出</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#create">新建 Agent 或团队</a></li><li class="outline-level-2"><a href="#files">工作目录：规则与 skill</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">环境变量</a></li><li class="outline-level-2"><a href="#capabilities">能力：在工作流中的权限边界</a></li><li class="outline-level-2"><a href="#import-export">导入与导出</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

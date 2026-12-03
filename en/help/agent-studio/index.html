@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Edit agents in Agent Studio · Grasp</title>
-  <meta name="description" content="Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, test it in chat, and import or export agents and teams.">
+  <meta name="description" content="Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, and import or export agents and teams.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/agent-studio/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/agent-studio/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/agent-studio/">
@@ -77,8 +77,8 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
-      <header class="doc-title"><h1>Edit agents in Agent Studio</h1><p>Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, test it in chat, and import or export agents and teams.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: workflow permissions</a></li><li class="outline-level-2"><a href="#test">Test chat</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
+      <header class="doc-title"><h1>Edit agents in Agent Studio</h1><p>Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, and import or export agents and teams.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: workflow permissions</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
       <article class="doc-content"><p>Open Settings → Agent studio to manage agents. The <strong>defaults</strong> entry sits at the top of the list; other agents can inherit its model groups, MCP servers, and shared skills. Agents referenced by a workflow cannot be deleted or renamed. For model group bindings, see <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
 <h2 id="create">Create an agent or a team</h2>
 <ul>
@@ -135,8 +135,6 @@
 </tbody>
 </table></div>
 <p>Changes take effect the next time a node starts (including resumes); nodes already in review are unaffected.</p>
-<h2 id="test">Test chat</h2>
-<p>Test chat connects to the agent in a real sandbox using the current configuration so you can verify rules, skills, MCP servers, and model groups before wiring the agent into a workflow.</p>
 <h2 id="import-export">Import and export</h2>
 <ul>
 <li><strong>A single agent</strong> exports as a ZIP with <code>agent.json</code> and the working directory at its root. Only the saved revision is exported; unsaved changes trigger a prompt first.</li>
@@ -150,7 +148,7 @@
     <a href="/en/help/agents-models/"><span>Previous</span><strong>Model groups and agents</strong></a><a href="/en/help/grasp-tool/"><span>Next</span><strong>Built-in MCP tools</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: workflow permissions</a></li><li class="outline-level-2"><a href="#test">Test chat</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Capabilities: workflow permissions</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

@@ -117,7 +117,7 @@
 <tr>
 <td>镜像、模板、CPU、内存、磁盘与网络</td>
 <td>对应后端的沙箱网关 YAML</td>
-<td>重启网关后新建测试沙箱验证。</td>
+<td>重启网关后新建沙箱验证。</td>
 </tr>
 <tr>
 <td>节点指令、总时限与人工门禁</td>
@@ -254,7 +254,7 @@
 <ol>
 <li>分别访问 Grasp <code>/api/health</code> 与沙箱网关 <code>/healthz</code>，并核对启动日志中打印的后端类型与配置来源。</li>
 <li>打开「设置 → 常规」，确认各项参数的生效值、配置来源与环境变量锁定状态。</li>
-<li>使用目标 Agent 启动一个测试沙箱，核对所连网关、模板、资源规格与预览入口；可结合<a href="/guide/first-run/">首次运行</a>逐项核验模型与仓库克隆。</li>
+<li>使用目标 Agent 新建一个 Solo 会话，核对所连网关、模板、资源规格与预览入口；可结合<a href="/guide/first-run/">首次运行</a>逐项核验模型与仓库克隆。</li>
 <li>如需查阅网关与沙箱内部完整参数，见<a href="/help/gateway-reference/">网关参数</a>及仓库中的<a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">部署参数参考</a>。</li>
 </ol>
 </article>

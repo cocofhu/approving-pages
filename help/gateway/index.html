@@ -121,7 +121,7 @@
 <h2 id="network">核对网络可达性</h2>
 <p>排查连通性时需分别验证「Grasp → 沙箱」与「沙箱 → Grasp」两个方向：Docker 环境重点核查容器 DNS、宿主机端口转发与防火墙规则；Kubernetes 环境重点核查 Pod DNS、NetworkPolicy 与出口访问控制；E2B 环境采用独立的内网访问策略，按 <a href="/help/deploy-e2b/#internal-network">E2B 部署</a>配置允许访问的目标网段。</p>
 <h2 id="diagnose">排查创建与恢复异常</h2>
-<p>先查看运行详情或 Solo 沙箱信息面板中的状态提示，再对照沙箱网关日志定位原因。模板缺失、资源规格不匹配、仓库授权失败以及等待容量配额均可能导致沙箱无法就绪；修改配置后建议新建一个测试沙箱验证。空闲回收与恢复机制见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>，常见故障排查步骤见<a href="/help/troubleshooting/">常见问题</a>。</p>
+<p>先查看运行详情或 Solo 沙箱信息面板中的状态提示，再对照沙箱网关日志定位原因。模板缺失、资源规格不匹配、仓库授权失败以及等待容量配额均可能导致沙箱无法就绪；修改配置后建议新建一个 Solo 会话验证。空闲回收与恢复机制见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>，常见故障排查步骤见<a href="/help/troubleshooting/">常见问题</a>。</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/gateway.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
