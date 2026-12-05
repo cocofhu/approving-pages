@@ -140,7 +140,7 @@
 <li><strong>A single agent</strong> exports as a ZIP with <code>agent.json</code> and the working directory at its root. Only the saved revision is exported; unsaved changes trigger a prompt first.</li>
 <li><strong>The workspace agent bundle</strong> exports every agent at once. Because it includes environment variables, a confirmation dialog appears before download; share it only with trusted recipients.</li>
 <li><strong>On import</strong>, name collisions offer overwrite, rename (following the <code>name_v2</code> convention), or cancel. Any failure rolls back the entire import.</li>
-<li>The repository ships four preset roles. Run <code>./agents/pack.sh</code> in the repository root to generate their ZIPs, import them, and assign a coding tool and model group in Studio.</li>
+<li>The repository ships four preset roles. Run <code>./agents/pack.sh --lang en</code> in the repository root to generate their English ZIPs (omit <code>--lang en</code> for Chinese), import them, and assign a coding tool and model group in Studio.</li>
 </ul>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/agent-studio.md">Edit this page on GitHub</a></p>
