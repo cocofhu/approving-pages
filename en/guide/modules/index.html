@@ -80,16 +80,31 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
       <header class="doc-title"><h1>Grasp module architecture</h1><p>Responsibilities and dependency direction of the web front end, each server layer, sandbox-gateway and the in-sandbox backend, module by module.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#rules">Dependency rules</a></li><li class="outline-level-2"><a href="#web">Web front end</a></li><li class="outline-level-2"><a href="#server">Server</a></li><li class="outline-level-3"><a href="#server-entry">Entry and access</a></li><li class="outline-level-3"><a href="#server-orchestration">Orchestration and sessions</a></li><li class="outline-level-3"><a href="#server-sandbox">Sandbox and workspace</a></li><li class="outline-level-3"><a href="#server-foundation">Data and foundation</a></li><li class="outline-level-3"><a href="#server-commands">Commands</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">In-sandbox backend and runtime</a></li></ul></details>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#rules">Dependency rules</a></li><li class="outline-level-3"><a href="#http-contract">HTTP contracts</a></li><li class="outline-level-3"><a href="#seams">Capability seams</a></li><li class="outline-level-2"><a href="#web">Web front end</a></li><li class="outline-level-2"><a href="#server">Server</a></li><li class="outline-level-3"><a href="#server-entry">Entry and access</a></li><li class="outline-level-3"><a href="#server-orchestration">Orchestration and sessions</a></li><li class="outline-level-3"><a href="#server-sandbox">Sandbox and workspace</a></li><li class="outline-level-3"><a href="#server-foundation">Data and foundation</a></li><li class="outline-level-3"><a href="#server-commands">Commands</a></li><li class="outline-level-2"><a href="#where-new-behavior-goes">Where new behavior goes</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">In-sandbox backend and runtime</a></li></ul></details>
       <article class="doc-content"><p>This page walks through Grasp by code module. For the overall split and connection directions, see <a href="/en/guide/architecture/">Architecture</a>. The diagram runs left to right from the web front end through the four server layers to sandbox-gateway and the in-sandbox backend. Solid lines show calls and dependencies; the dashed line shows sandboxes calling back to the control plane.</p>
 <p><img src="/assets/help/modules-en.svg" alt="Grasp module architecture: web/src calls the server entry layer over HTTP. server/internal is layered top to bottom as entry and access, orchestration and sessions, sandbox and workspace, and data and foundation. The sandbox layer calls the sandbox-gateway api, service, driver and store, and reaches the in-sandbox router, handler, service, agents, provider and acp chain over WSP/1 and SSH, which drives the agent CLI. Sandboxes call back to the orchestration layer's MCP." width="1280" height="920"></p>
 <h2 id="rules">Dependency rules</h2>
 <ul>
-<li>Server layers depend downward. The entry layer only parses requests and authenticates; business rules live in the orchestration layer and <code>services</code>. Only the sandbox and workspace layer talks to gateways and sandboxes.</li>
+<li>The server is organized as platform, domain, app (orchestration), entry and composition root layers. Dependencies point downward, and dependencies within a layer are declared in the module's <code>deps</code> in <code>server/modules/&lt;module&gt;.json</code>. Domain modules own their tables and business rules, app modules run cross-module use cases, and the entry layer parses requests, authenticates and converts protocols. <code>testkit</code> is for tests only.</li>
 <li>Node types are defined once, in Go, by <code>nodereg</code>. <code>cmd/gen-nodereg</code> generates <code>web/src/data/nodeManifest.generated.json</code>, and the canvas reads that manifest instead of a second copy.</li>
 <li>The server owns dialogue state. The front end draws what <code>chatsession</code> pushes and rebuilds from the server after reconnecting; pages do not guess turn outcomes.</li>
 <li>The sandbox backend is layered too: <code>handler</code> holds no queue, <code>service</code> does not know CLI protocols, and a new agent transport only touches <code>provider</code>.</li>
 </ul>
+<p>Cross-module transactions belong in app-layer units of work registered in <code>server/architecture.json</code>. Module stores use <code>database.Handle</code> to access the caller's transaction. The guard identifies participating modules from table types passed to GORM methods, table struct literals, GORM <code>Table</code> names, and calls that pass the transaction or a <code>database.WithTx</code> context to another module. Reading fields from a caller-supplied record does not add a participant. The check has two blind spots. It does not expand helpers in the same module or parse table names in <code>Exec</code> or <code>Raw</code> SQL.</p>
+<p>Guards check these boundaries; the compiler does not. Three gaps remain, and new code should not copy them:</p>
+<ul>
+<li>Calls into another module should go through its <code>api</code> package, but some existing code still imports other modules' implementation packages.</li>
+<li><code>database.Handle.Connection()</code> returns the raw handle outside the caller's transaction and still has existing callers. Use <code>Handle.For(ctx)</code> to join a transaction.</li>
+<li><code>api</code> types are designed to be transport-neutral, but no test yet verifies that they round-trip through JSON.</li>
+</ul>
+<h3 id="http-contract">HTTP contracts</h3>
+<p>Modules can declare HTTP path prefixes in the optional <code>routes</code> field of <code>server/modules/&lt;module&gt;.json</code>. For example, the artifact module owns <code>/api/artifacts</code> and <code>/api/runs/:id/artifacts</code>. The route guard matches whole path segments and uses the longest matching prefix to assign each registered route to one module. Use that module name as the operation's tag in <code>server/openapi/paths/&lt;module&gt;.yaml</code> (named after the module) and write Gin parameters such as <code>:id</code> as <code>{id}</code>.</p>
+<p>Document new routes in OpenAPI when registering them. When documenting existing routes during a module migration, remove their entries from <code>server/internal/router/route_allowlist.json</code>. JSON snapshots cover WebSocket frames and SSE events.</p>
+<h3 id="seams">Capability seams</h3>
+<p>A module can use a seam for a capability with multiple implementations. The <strong>definition</strong> declares interfaces, DTOs, and error codes. Capability methods take <code>context.Context</code> first and use the same transport-neutral types as a module's <code>api</code> package. Each <strong>provider</strong> has its own implementation package and depends only on its definition and platform packages. A <strong>consumer</strong> depends only on the definition and calls the capability through its interface.</p>
+<p>The definition provides a <code>Registry</code> keyed by a named string type. Call <code>Registry.Register</code> explicitly from an ordinary function in the composition root or the owning module's <code>module.go</code>. Providers are linked at build time. The guard reports registration from <code>init()</code>. Select a provider using the existing configuration and defaults, or wire it explicitly when the capability has no selection setting. The guard resolves direct references to <code>Registry.Register</code> by Go type and reports references in <code>init()</code> or package initializers.</p>
+<p>In <code>server/architecture.json</code>, the <code>seams</code> object maps each seam name to <code>definition</code>, <code>providers</code>, and <code>config</code>. Package directories are relative to <code>server/</code>. Use <code>config</code> for the existing selection key. The definition's ownership identifies the owning module. Archguard check 8 verifies provider dependencies, limits imports of providers to the composition root and owning module, and checks registration locations.</p>
+<p>Read <code>SEAM.md</code> in the definition package for provider and consumer locations, configuration, contract cases, and the steps to add a provider. Each provider calls <code>&lt;seam&gt;test.RunContractTests(t, newProvider)</code>. A separate test verifies that every registered name is covered. For capabilities still being migrated, use the current locations in the table below. See the <a href="https://github.com/cocofhu/grasp/blob/main/docs/dev/seam-template.md">SEAM.md template</a> and <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/archguard/testdata/seam/internal/formatter/api/SEAM.md">minimal formatter example</a>.</p>
 <h2 id="web">Web front end</h2>
 <p>The code lives in <code>web/</code>, built with Vue 3, Vue Router, Pinia, vue-i18n, Vue Flow and ECharts.</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -213,6 +228,10 @@
 <td>Runs agent nodes: picks the backend from the agent's <code>acpBackend</code>; all backends share one ACP execution path</td>
 </tr>
 <tr>
+<td><code>sandboxops</code></td>
+<td>Connects Runtime's workflow sandbox operations to the Sandbox service and reads live or archived sandbox logs</td>
+</tr>
+<tr>
 <td><code>modelrouting</code></td>
 <td>Tool-independent model connections and bindings. It does not store secrets or run CLIs</td>
 </tr>
@@ -236,8 +255,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>sandbox</code></td>
-<td>Every interaction between the control plane and sandboxes; see the next table</td>
+<td><code>sandboxgw</code></td>
+<td>Gateway, WSP and SSH clients for the server; see the next table</td>
 </tr>
 <tr>
 <td><code>workspacechanges</code></td>
@@ -249,7 +268,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Main parts of the <code>sandbox</code> package:</p>
+<p>The gateway client lives in <code>internal/sandboxgw</code>.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -271,15 +290,15 @@
 <td>Local listeners for the <code>gateway</code> transport, so existing HTTP, WebSocket and SSH callers reach sandboxes over the gateway's v2 channel</td>
 </tr>
 <tr>
-<td><code>acp*.go</code></td>
-<td>WSP/1 session client: starts turns, steers messages into a running turn, reattaches to in-flight turns after a restart, and detects dropped connections and unresponsive agents</td>
+<td><code>acp/</code></td>
+<td>WSP/1 session client that starts turns, steers messages into a running turn, reattaches to in-flight turns after a restart, and detects dropped connections and unresponsive agents</td>
 </tr>
 <tr>
 <td><code>ssh.go</code>, <code>runtime_ensure.go</code></td>
 <td>SSH connections; checks the runtime bundle version of running sandboxes and pushes updates, restarting services as needed</td>
 </tr>
 <tr>
-<td><code>confighome*.go</code>, <code>inject_bundle.go</code></td>
+<td><code>confighome/</code>, <code>inject_bundle.go</code></td>
 <td>Builds the selected CLI's configuration home (MCP, rules, skills and more) and publishes it as a short-lived bundle injected at sandbox start</td>
 </tr>
 <tr>
@@ -369,8 +388,63 @@
 <td>Generates the front-end node manifest from <code>nodereg</code></td>
 </tr>
 <tr>
+<td><code>cmd/gen-codingtools</code></td>
+<td>Generates server, front-end and sandbox data from <code>codingtools/</code></td>
+</tr>
+<tr>
+<td><code>cmd/gen-plugins</code></td>
+<td>Generates the server and front-end registration code from the feature selection</td>
+</tr>
+<tr>
 <td><code>cmd/acpsmoke</code></td>
 <td>Manual smoke test for the sandbox ACP client</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-new-behavior-goes">Where new behavior goes</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Where to put it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add a coding tool</td>
+<td>Add one description in <code>codingtools/</code>, a hand-written <code>modelrouting.Backend</code> constant, a logo and translations. Add an adapter for a different transport and update the sandbox image as installation requires. Cover the tool in the Agent E2E matrix. <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/runtime/api/SEAM.md">Agent backend adapters SEAM.md</a></td>
+</tr>
+<tr>
+<td>Add a node type</td>
+<td>Put the specification and executor in <code>nodereg/provider</code> and register it in <code>nodereg/module.go</code>. Generate the front-end manifest with <code>cmd/gen-nodereg</code>. <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/nodereg/api/SEAM.md">Node types SEAM.md</a></td>
+</tr>
+<tr>
+<td>Add a built-in tool</td>
+<td>Wire the tool in its domain provider through <code>mcp/module.go</code>. <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/mcp/toolreg/api/SEAM.md">Built-in tools SEAM.md</a></td>
+</tr>
+<tr>
+<td>Add an @ reference source</td>
+<td>Register the source in <code>plugins/reference/server/module.go</code> and <code>plugins/reference/web/source/index.ts</code>. <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/reference/api/SEAM.md">Reference sources SEAM.md</a></td>
+</tr>
+<tr>
+<td>Add a feature-level plugin</td>
+<td>Give the feature a directory and <code>plugin.yaml</code> under <code>plugins/</code>, update <code>plugins.yaml</code>, and regenerate the registries. <a href="https://github.com/cocofhu/grasp/blob/main/docs/dev/feature-plugins.md">Feature plugin guide</a></td>
+</tr>
+<tr>
+<td>Add file storage</td>
+<td>Register a provider for artifacts and other payloads through the file storage seam. <code>blob.Store</code> stores attachments. <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/filestore/api/SEAM.md">File storage SEAM.md</a></td>
+</tr>
+<tr>
+<td>Add a sandbox provider</td>
+<td>See the <a href="#seams">seam conventions</a>. Implement the existing gateway contract in an adapter gateway or implement <code>driver.Driver</code> in the separate gateway Go module.</td>
+</tr>
+<tr>
+<td>Add a preview exposure strategy</td>
+<td>Register the provider in <code>previewexpose/module.go</code>. <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/previewexpose/api/SEAM.md">Preview exposure SEAM.md</a></td>
+</tr>
+<tr>
+<td>Add a code hosting provider</td>
+<td>Register the provider, credential key and delivery instructions in <code>codehosting/module.go</code>. <a href="https://github.com/cocofhu/grasp/blob/main/server/internal/codehosting/api/SEAM.md">Code hosting SEAM.md</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -478,7 +552,7 @@
     <a href="/en/guide/architecture/"><span>Previous</span><strong>Architecture</strong></a><a href="/en/guide/solo/"><span>Next</span><strong>Solo sessions</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#rules">Dependency rules</a></li><li class="outline-level-2"><a href="#web">Web front end</a></li><li class="outline-level-2"><a href="#server">Server</a></li><li class="outline-level-3"><a href="#server-entry">Entry and access</a></li><li class="outline-level-3"><a href="#server-orchestration">Orchestration and sessions</a></li><li class="outline-level-3"><a href="#server-sandbox">Sandbox and workspace</a></li><li class="outline-level-3"><a href="#server-foundation">Data and foundation</a></li><li class="outline-level-3"><a href="#server-commands">Commands</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">In-sandbox backend and runtime</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#rules">Dependency rules</a></li><li class="outline-level-3"><a href="#http-contract">HTTP contracts</a></li><li class="outline-level-3"><a href="#seams">Capability seams</a></li><li class="outline-level-2"><a href="#web">Web front end</a></li><li class="outline-level-2"><a href="#server">Server</a></li><li class="outline-level-3"><a href="#server-entry">Entry and access</a></li><li class="outline-level-3"><a href="#server-orchestration">Orchestration and sessions</a></li><li class="outline-level-3"><a href="#server-sandbox">Sandbox and workspace</a></li><li class="outline-level-3"><a href="#server-foundation">Data and foundation</a></li><li class="outline-level-3"><a href="#server-commands">Commands</a></li><li class="outline-level-2"><a href="#where-new-behavior-goes">Where new behavior goes</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">In-sandbox backend and runtime</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
