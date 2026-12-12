@@ -101,7 +101,7 @@
 <li><strong>个人 Solo 会话</strong>：按标题搜索，已关闭会话同样可选。发送后 Agent 会先收到被引用会话的用户需求摘要；如需完整记录，Agent 通过 <code>grasp-tool</code> 的 <code>read_reference</code> 工具分页读取。内容锁定在本轮开始时的快照，后续新增消息不会混入。</li>
 <li><strong>GitHub Issue / PR</strong>：在当前会话挂载的 GitHub 仓库中搜索（首页启动时按已选仓库搜索），也可直接输入 <code>#编号</code> 或粘贴链接。平台使用沙箱同款 Git 凭据校验访问权限，Agent 在沙箱内通过 <code>gh</code> 读取最新正文、评论与代码差异。</li>
 <li><strong>GitHub Discussion</strong>：支持按关键词或编号搜索（仓库凭据需具备读取讨论的权限），也可直接粘贴链接。公开讨论页面可免登录读取正文、采纳答案与可见回复；私有讨论则使用目标仓库凭据，按评论与楼中回复分页读取。</li>
-<li><strong>工作区产物</strong>：支持按文件名搜索。消息发送时会锁定当前文件版本，后续从消息打开文件，或 Agent 调用 <code>read_reference</code> 读取文本摘录及下载原文件时，均使用该锁定版本。</li>
+<li><strong>工作区产物</strong>支持按文件名搜索。发送消息后，点击消息中的产物标签即可在当前页预览或下载文件。预览、下载和 Agent 通过 <code>read_reference</code> 读取的内容都使用发送时锁定的版本。</li>
 </ul>
 <p>键盘操作支持 <code>↑</code> / <code>↓</code> 选择、<code>Enter</code> 确认、<code>Tab</code> 切换分类、<code>Esc</code> 关闭；移动端可直接点击「讨论」或「产物」后继续输入关键词筛选。未高亮候选项时按 <code>Enter</code> 正常发送消息。</p>
 <p>桌面端还支持直接拖拽引用：可从侧边栏或会话列表拖入会话、从消息文件卡片或产物列表拖入产物，也可拖动已发送消息上的引用标签。引用会插入到当前光标位置，拖入的产物版本固定为卡片所展示的版本。</p>
