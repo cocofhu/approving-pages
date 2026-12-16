@@ -84,6 +84,9 @@
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-docker-zh.mp4" poster="/assets/help/video/deploy-docker-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：在仓库外写好 production.env，用同一组 Compose 参数校验、拉取并启动，健康检查通过；Grasp 与 Docker 网关同机 host 网络，网关经 docker.sock 创建沙箱容器；最后逐项验收终端、文件、Agent 往返、IDE、预览和 noVNC。" title="动画：在仓库外写好 production.env，用同一组 Compose 参数校验、拉取并启动，健康检查通过；Grasp 与 Docker 网关同机 host 网络，网关经 docker.sock 创建沙箱容器；最后逐项验收终端、文件、Agent 往返、IDE、预览和 noVNC。"></video></p>
 <p>Docker 驱动适用于单台 Linux 主机：Grasp 与沙箱网关同机运行，沙箱作为容器运行在宿主机 Docker 引擎上。如只需本机体验，请直接参考<a href="/guide/quick-start/">快速开始</a>；下文为共享或生产环境的完整部署步骤。</p>
 <h2 id="before">部署前确认</h2>
+<blockquote>
+<p><strong>从 5.1 升级时</strong>，请先停掉所有 Grasp 实例，并验证同一时刻备份的数据库和附件能一起恢复。5.2 首次启动会取消未完成的旧引擎运行，并删除旧审批、节点对话和访客记录。详见<a href="https://github.com/cocofhu/grasp/blob/main/docs/dev/workflow-session-upgrade.md">升级与回滚手册</a>。</p>
+</blockquote>
 <ul>
 <li>一台 Linux amd64 主机，已安装 Git、Docker Engine 与 Compose v2，部署账号具备访问 Docker socket 的权限。</li>
 <li>已准备域名、TLS 反向代理及容量充足的持久磁盘。</li>
@@ -103,9 +106,9 @@ umask 077
 openssl rand -base64 32    # GRASP_SECRETS_KEY
 </code></pre>
 <p>编写 <code>$grasp_deploy_dir/production.env</code>，替换所有占位值后执行 <code>chmod 600</code>：</p>
-<pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:5.1.0
-SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:5.1.0
-SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:5.1.0
+<pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:5.2.0
+SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:5.2.0
+SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:5.2.0
 GRASP_PORT=8080
 GRASP_GATEWAY_PORT=8899
 SANDBOX_GATEWAY_API_KEY=REPLACE_WITH_GENERATED_GATEWAY_KEY
@@ -155,7 +158,7 @@ GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
   -f compose.release.yaml -f &quot;$grasp_deploy_dir/compose.production.yaml&quot;)
 &quot;${grasp_compose[@]}&quot; config --quiet
 &quot;${grasp_compose[@]}&quot; pull
-docker pull ghcr.io/cocofhu/universal-sandbox:5.1.0
+docker pull ghcr.io/cocofhu/universal-sandbox:5.2.0
 &quot;${grasp_compose[@]}&quot; up -d
 &quot;${grasp_compose[@]}&quot; ps
 curl --fail --silent http://127.0.0.1:8080/api/health

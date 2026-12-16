@@ -84,6 +84,9 @@
       <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-docker-en.mp4" poster="/assets/help/video/deploy-docker-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: production.env is written outside the repo, one set of Compose arguments validates, pulls and starts the stack, and the health checks pass. Grasp and the Docker gateway share host networking and the gateway creates sandbox containers through docker.sock. Finally the terminal, files, agent round trip, IDE, preview and noVNC are checked one by one." title="Animation: production.env is written outside the repo, one set of Compose arguments validates, pulls and starts the stack, and the health checks pass. Grasp and the Docker gateway share host networking and the gateway creates sandbox containers through docker.sock. Finally the terminal, files, agent round trip, IDE, preview and noVNC are checked one by one."></video></p>
 <p>The Docker driver is designed for a single Linux host: Grasp and the sandbox gateway run side by side while sandboxes run as containers on the host's Docker Engine. For a local trial, <a href="/en/guide/quick-start/">Quick start</a> is sufficient; follow the steps below for a shared or production deployment.</p>
 <h2 id="before">Before you start</h2>
+<blockquote>
+<p><strong>Before upgrading from 5.1</strong>, stop all Grasp instances. Back up the database and files together and test the restore before starting 5.2. The first start cancels unfinished legacy runs and deletes old approvals, node conversations and visitor records. See the <a href="https://github.com/cocofhu/grasp/blob/main/docs/dev/workflow-session-upgrade.md">upgrade and rollback guide</a>.</p>
+</blockquote>
 <ul>
 <li>A Linux amd64 host with Git, Docker Engine, and Compose v2 installed, plus an operator account with Docker socket access.</li>
 <li>A domain name, a TLS reverse proxy, and persistent disk storage with adequate capacity.</li>
@@ -103,9 +106,9 @@ umask 077
 openssl rand -base64 32    # GRASP_SECRETS_KEY
 </code></pre>
 <p>Create <code>$grasp_deploy_dir/production.env</code>, replace all placeholder values, and lock permissions with <code>chmod 600</code>:</p>
-<pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:5.1.0
-SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:5.1.0
-SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:5.1.0
+<pre><code class="language-dotenv">GRASP_IMAGE=ghcr.io/cocofhu/grasp:5.2.0
+SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:5.2.0
+SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:5.2.0
 GRASP_PORT=8080
 GRASP_GATEWAY_PORT=8899
 SANDBOX_GATEWAY_API_KEY=REPLACE_WITH_GENERATED_GATEWAY_KEY
@@ -155,7 +158,7 @@ GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
   -f compose.release.yaml -f &quot;$grasp_deploy_dir/compose.production.yaml&quot;)
 &quot;${grasp_compose[@]}&quot; config --quiet
 &quot;${grasp_compose[@]}&quot; pull
-docker pull ghcr.io/cocofhu/universal-sandbox:5.1.0
+docker pull ghcr.io/cocofhu/universal-sandbox:5.2.0
 &quot;${grasp_compose[@]}&quot; up -d
 &quot;${grasp_compose[@]}&quot; ps
 curl --fail --silent http://127.0.0.1:8080/api/health
