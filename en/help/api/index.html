@@ -81,8 +81,7 @@
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Trigger workflows by API</h1><p>Create API keys for a published workflow, then start runs, check status, download artifacts, and cancel runs from external systems.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#keys">Create an API key</a></li><li class="outline-level-2"><a href="#endpoints">Endpoints</a></li><li class="outline-level-2"><a href="#status">Run status</a></li><li class="outline-level-2"><a href="#limits">Current limitations</a></li></ul></details>
-      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/api-en.mp4" poster="/assets/help/video/api-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: create a key under API access, start a run with curl and get a run_id, poll the status through queued, running, waiting_human, and completed while a gate is approved in Grasp, then list and download artifacts." title="Animation: create a key under API access, start a run with curl and get a run_id, poll the status through queued, running, waiting_human, and completed while a gate is approved in Grasp, then list and download artifacts."></video></p>
-<p>External systems such as CI pipelines, ticketing tools, and internal portals can start workflows through the standalone <code>/v1</code> API. It authenticates separately from the browser <code>/api</code> endpoints and triggers <strong>published</strong> versions only.</p>
+      <article class="doc-content"><p>External systems such as CI pipelines, ticketing tools, and internal portals can start workflows through the standalone <code>/v1</code> API. It authenticates separately from the browser <code>/api</code> endpoints and triggers <strong>published</strong> versions only.</p>
 <h2 id="keys">Create an API key</h2>
 <ol>
 <li>Publish the workflow, then open API access in the workflow editor.</li>
@@ -156,7 +155,7 @@ curl -X POST &quot;$GRASP/v1/workflows/wf_9f2/runs&quot; \
 # {&quot;run_id&quot;:&quot;run_42&quot;,&quot;status&quot;:&quot;queued&quot;}
 
 curl -H &quot;Authorization: Bearer $GRASP_KEY&quot; &quot;$GRASP/v1/runs/run_42&quot;
-# {&quot;run_id&quot;:&quot;run_42&quot;,&quot;status&quot;:&quot;waiting_human&quot;,&quot;current_node&quot;:&quot;sign-off&quot;, …}
+# {&quot;run_id&quot;:&quot;run_42&quot;,&quot;status&quot;:&quot;waiting_human&quot;,&quot;current_node&quot;:&quot;clarify&quot;, …}
 
 curl -H &quot;Authorization: Bearer $GRASP_KEY&quot; &quot;$GRASP/v1/runs/run_42/artifacts&quot;
 # [{&quot;artifact_id&quot;:&quot;a_17&quot;,&quot;name&quot;:&quot;spec.md&quot;,&quot;kind&quot;:&quot;…&quot;,&quot;size_bytes&quot;:12700}]
@@ -182,7 +181,7 @@ curl -OJ -H &quot;Authorization: Bearer $GRASP_KEY&quot; &quot;$GRASP/v1/artifac
 </tr>
 <tr>
 <td><code>waiting_human</code></td>
-<td>Paused at a human gate or clarification node awaiting action in Grasp</td>
+<td>Waiting for your reply. Answer questions or confirm the next step in the run conversation.</td>
 </tr>
 <tr>
 <td><code>completed</code></td>
@@ -198,9 +197,9 @@ curl -OJ -H &quot;Authorization: Bearer $GRASP_KEY&quot; &quot;$GRASP/v1/artifac
 </tr>
 </tbody>
 </table></div>
-<p>Poll the run status until completion. When a run enters <code>waiting_human</code>, continue polling or notify an approver to resolve it in Grasp's inbox.</p>
+<p>Keep polling and notify the API key creator to open the conversation when the status is <code>waiting_human</code>. A new launch request creates another run. The cancellation endpoint returns <code>403</code> for read-only historical runs.</p>
 <h2 id="limits">Current limitations</h2>
-<p>Webhook callbacks, SSE or WebSocket event streams, external approval completion, OpenAPI export, and cross-workflow platform keys are not yet supported. Runs triggered via <code>/v1</code> are recorded in the audit log with the user API key as caller.</p>
+<p>Webhook callbacks, SSE or WebSocket event streams, conversation replies via the external API, OpenAPI export, and cross-workflow platform keys are not yet supported. Runs triggered via <code>/v1</code> are recorded in the audit log with the user API key as caller.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/api.md">Edit this page on GitHub</a></p>
       <nav class="doc-next" aria-label="Documentation">

@@ -82,7 +82,7 @@
       <header class="doc-title"><h1>常见问题与排查</h1><p>按失败阶段排查凭据、仓库克隆、沙箱容量、应用预览与配置未生效等问题。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#diagnose">先定位失败阶段</a></li><li class="outline-level-2"><a href="#timeouts">Agent 回合卡住或提前结束</a></li><li class="outline-level-2"><a href="#restore">排查空闲回收与恢复状态</a></li></ul></details>
       <article class="doc-content"><h2 id="diagnose">先定位失败阶段</h2>
-<p>先打开运行详情、待办列表或 Solo 沙箱信息面板，记录首次失败的阶段、报错原文、所用 Agent 与模型组、沙箱网关后端类型，以及当前沙箱属于新建还是恢复。收集日志时请保留完整上下文并脱敏密钥与凭据，随后按首个失败阶段对照下表排查：</p>
+<p>先打开运行详情或 Solo 沙箱信息面板，记录首次失败的阶段、报错原文、所用 Agent 与模型组、沙箱网关后端类型，以及当前沙箱属于新建还是恢复。收集日志时请保留完整上下文并脱敏密钥与凭据，随后按首个失败阶段对照下表排查：</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -130,7 +130,7 @@
 </tbody>
 </table></div>
 <h2 id="timeouts">Agent 回合卡住或提前结束</h2>
-<p>先在运行详情中区分触发的是等待沙箱就绪、Agent 无动作超时、画布节点总时限，还是停在人工门禁。执行构建或长命令期间，CPU 与磁盘 I/O 活动会纳入无动作检测。若回合已终止，请先保存所需日志与产物，再在可用环境中复现最小步骤。四类时限说明见<a href="/help/configuration/#time-limits">部署配置</a>。</p>
+<p>先在运行详情中确认会话是否在等你回复。如果需要澄清，请在运行对话中回答。若无需回复，请检查沙箱就绪状态、Agent 无动作超时和节点总时限。执行构建或长命令期间，CPU 与磁盘 I/O 活动会纳入无动作检测。若回合已终止，请先保存所需日志与产物，再在可用环境中复现最小步骤。四类时限说明见<a href="/help/configuration/#time-limits">部署配置</a>。</p>
 <h2 id="restore">排查空闲回收与恢复状态</h2>
 <p>E2B 后端会自动回收空闲沙箱并在下次使用时按快照恢复。请先在沙箱信息面板核对当前状态（已停止、保存中或恢复中）；如需保活开发服务器，请确认「保持运行」开关或本地 IDE SSH 连接状态。Docker 与 Kubernetes 不参与自动空闲回收，完整对比见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
 <p>提交问题反馈时，请附上 Grasp 与沙箱网关版本、后端类型、复现步骤及最早出现的报错信息：<a href="https://github.com/cocofhu/grasp/issues/new">提交问题</a>。</p>

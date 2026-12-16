@@ -122,7 +122,7 @@
 </table></div>
 <h2 id="control-plane">Inside the control plane</h2>
 <ul>
-<li>The <strong>workflow engine</strong> runs a workflow as a finite-state machine. Nodes are states and <code>success</code>, <code>failure</code> and <code>rollback</code> edges are transitions. The engine evaluates <code>when</code> guards, persists each node's execution and the run trace, and on rollback restores the checkpoint's variables with the error context. See <a href="/en/guide/workflows/">Workflows</a>.</li>
+<li>The <strong>workflow engine</strong> moves between input, agent and output nodes along success and rollback edges. It records each visit and transition in the database. The session runs the agents in one sandbox, so the engine can resume from saved turn results after a restart.</li>
 <li><strong>Session control</strong> keeps one queue of pending turns per conversation and runs them in order with a single worker. A browser disconnect never fails a turn; after reconnecting, the interface is rebuilt from the server's dialogue state. Every agent conversation uses this mechanism.</li>
 <li>The <strong>agent runtime</strong> picks the coding tool, credential and model from the agent's model group and starts that CLI in the sandbox. See <a href="/en/help/agents-models/">Model groups and agents</a>.</li>
 <li><strong>Artifact MCP</strong> is the built-in <code>grasp-tool</code> server. Each run or session gets its own endpoint and token, valid only while that run is live, so one run cannot read another run's artifacts.</li>

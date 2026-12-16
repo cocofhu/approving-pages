@@ -82,7 +82,7 @@
       <header class="doc-title"><h1>Troubleshoot common problems</h1><p>Diagnose credential, clone, capacity, preview, and configuration issues at the stage that failed.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#diagnose">Identify the failing stage</a></li><li class="outline-level-2"><a href="#timeouts">A turn stalls or ends early</a></li><li class="outline-level-2"><a href="#restore">Check idle reclaim and restore</a></li></ul></details>
       <article class="doc-content"><h2 id="diagnose">Identify the failing stage</h2>
-<p>Open the run detail, inbox, or Solo sandbox info panel and record the first failing stage, exact error text, active agent and model group, sandbox gateway backend, and whether the sandbox was freshly created or restored. Preserve surrounding log context while redacting secrets and credentials, then follow the matching row below:</p>
+<p>Open run details or the Solo sandbox info panel and record the first failing stage, exact error text, active agent and model group, sandbox gateway backend, and whether the sandbox was freshly created or restored. Preserve surrounding log context while redacting secrets and credentials, then follow the matching row below:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -130,7 +130,7 @@
 </tbody>
 </table></div>
 <h2 id="timeouts">A turn stalls or ends early</h2>
-<p>Check run details to distinguish sandbox provisioning waits, agent inactivity timeouts, node hard duration caps, and human gates. Active builds and shell commands generate CPU and disk I/O that count toward agent activity. If a turn has ended, save the relevant logs and artifacts before re-running a minimal step in a healthy sandbox. See <a href="/en/help/configuration/#time-limits">Deployment configuration</a> for all four limits.</p>
+<p>Open run details. If the session is waiting for your reply, answer in the conversation. Otherwise, check sandbox provisioning, agent inactivity and the node time limit. Active builds and shell commands generate CPU and disk I/O that count toward agent activity. If a turn has ended, save the relevant logs and artifacts before re-running a minimal step in a healthy sandbox. See <a href="/en/help/configuration/#time-limits">Deployment configuration</a> for all four limits.</p>
 <h2 id="restore">Check idle reclaim and restore</h2>
 <p>E2B sandboxes automatically reclaim when idle and restore from snapshots on next use. Inspect whether the sandbox info panel reports stopped, saving, or restoring; to keep a dev server alive, check the <strong>Keep running</strong> toggle or active local IDE SSH connections. Docker and Kubernetes sandboxes are never auto-reclaimed; see <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a> for the full comparison.</p>
 <p>When reporting an issue, include the Grasp and sandbox gateway versions, backend driver, reproduction steps, and the earliest error message: <a href="https://github.com/cocofhu/grasp/issues/new">Open an issue</a>.</p>

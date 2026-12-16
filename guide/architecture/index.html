@@ -122,7 +122,7 @@
 </table></div>
 <h2 id="control-plane">控制面内部</h2>
 <ul>
-<li><strong>工作流引擎</strong>把工作流当作有限状态机执行：节点是状态，<code>success</code>、<code>failure</code>、<code>rollback</code> 边是跳转。引擎计算 <code>when</code> 条件，持久化每个节点的执行记录和运行轨迹，失败回滚时恢复检查点保存的变量并带上错误上下文。见<a href="/guide/workflows/">工作流</a>。</li>
+<li><strong>工作流引擎</strong>按成功和回退连线在输入、Agent 与输出节点间流转，节点执行记录和流转进度保存在数据库。会话负责在同一沙箱中执行各个 Agent。服务重启后，引擎根据已保存的回合结果继续。</li>
 <li><strong>会话控制</strong>为每个对话维护一个待执行回合的队列，由单一执行者按顺序处理。浏览器断开不会让回合失败，重新连接后按服务端的对话状态重建界面。各处的 Agent 对话共用这套机制。</li>
 <li><strong>Agent 执行</strong>按 Agent 绑定的模型组选择编码工具、凭据与模型，随后在沙箱内启动对应 CLI。见<a href="/help/agents-models/">模型组与智能体</a>。</li>
 <li><strong>Artifact MCP</strong> 是内置的 <code>grasp-tool</code> 工具服务。每次运行或会话有独立的端点和令牌，令牌只在所属运行存续期间有效，一次运行读不到另一次运行的产物。</li>

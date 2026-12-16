@@ -117,7 +117,7 @@
 <tbody>
 <tr>
 <td><code>src/views/</code></td>
-<td>Pages behind each route: home, Solo, workflow list and editor, run detail and live view, gate inbox, artifacts, Agent Studio, sandbox console, token analytics, settings, plus public approval pages and embedded views</td>
+<td>Pages behind each route: home, Solo, workflow list and editor, run detail and live view, artifacts, Agent Studio, sandbox console, token analytics, settings, plus public approval pages and embedded views</td>
 </tr>
 <tr>
 <td><code>src/components/</code></td>
@@ -132,12 +132,8 @@
 <td>Static data such as the node manifest, sidebar and settings navigation, and MCP presets</td>
 </tr>
 <tr>
-<td><code>src/liveoverlay/</code>, <code>src/pagecontrol/</code></td>
-<td>Scripts injected into app previews: the live-variant overlay and the executor that runs agent page operations once the user allows it</td>
-</tr>
-<tr>
 <td><code>src/router/</code></td>
-<td>Route table. Public approval pages and embedded views are marked as not requiring a login</td>
+<td>Registers page routes. Embedded previews use short-lived tickets bound to the signed-in session</td>
 </tr>
 <tr>
 <td><code>src/locales/</code></td>
@@ -158,7 +154,7 @@
 <tbody>
 <tr>
 <td><code>router</code></td>
-<td>Registers every HTTP route: the <code>/api</code> session API, the external <code>/v1</code> API, <code>/mcp/runs/:runId</code>, sandbox proxies and public approval routes</td>
+<td>Registers <code>/api</code>, <code>/v1</code>, <code>/mcp/runs/:runId</code>, sandbox proxies and the preview drawer routes</td>
 </tr>
 <tr>
 <td><code>handlers</code></td>
@@ -169,12 +165,8 @@
 <td>Database accounts, installation codes and server-side sessions; workflow API key authentication for <code>/v1</code></td>
 </tr>
 <tr>
-<td><code>gateshare</code></td>
-<td>Public share links for gates: permission presets (reply, cancel, decide, live), one-time nonces, preview tickets and public event streams</td>
-</tr>
-<tr>
-<td><code>embed</code></td>
-<td>Credentials for the preview-page chat drawer: short-lived, single-use tickets redeemable only from the Grasp origin for a session bound to one run node</td>
+<td><code>share</code></td>
+<td>Issues one-time tickets for the signed-in preview drawer and manages embedded sessions</td>
 </tr>
 <tr>
 <td><code>sshgateway</code></td>
@@ -187,10 +179,6 @@
 <tr>
 <td><code>previewexpose</code></td>
 <td>Decides per gateway connection how app previews reach browsers: direct, wildcard-subdomain reverse proxy, or off</td>
-</tr>
-<tr>
-<td><code>pagebridge</code></td>
-<td>Relays agent page operations to the preview drawer the user opened and carries results back. Commands only go to the user who started that turn</td>
 </tr>
 </tbody>
 </table></div>
@@ -205,7 +193,7 @@
 <tbody>
 <tr>
 <td><code>engine</code></td>
-<td>Workflow finite-state machine: runs nodes, evaluates <code>when</code> guards, persists each node's execution and the run trace, and rolls back to a checkpoint with error context on failure</td>
+<td>Records workflow progress and handles success and rollback transitions. Submits turns and reads their results through the session interface</td>
 </tr>
 <tr>
 <td><code>nodereg</code></td>
@@ -225,11 +213,15 @@
 </tr>
 <tr>
 <td><code>runtime</code></td>
-<td>Runs agent nodes: picks the backend from the agent's <code>acpBackend</code>; all backends share one ACP execution path</td>
+<td>Builds launch configuration, prompts and handoffs, resolves model bindings and prepares Codex and repository credentials</td>
+</tr>
+<tr>
+<td><code>soloflow</code></td>
+<td>Runs Solo and workflow sessions, coordinates agent changes with the message queue and reuses the resident sandbox</td>
 </tr>
 <tr>
 <td><code>sandboxops</code></td>
-<td>Connects Runtime's workflow sandbox operations to the Sandbox service and reads live or archived sandbox logs</td>
+<td>Starts, reconnects and reclaims session sandboxes and reads live or archived logs</td>
 </tr>
 <tr>
 <td><code>modelrouting</code></td>
@@ -325,12 +317,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>services</code></td>
-<td>Query and persistence helpers between handlers, the database, and the engine, organized by domain (sandboxes, Solo, workflows, and related areas)</td>
+<td><code>workflow</code>, <code>run</code></td>
+<td>Store workflow definitions, published versions, run progress, node visits and turn receipts</td>
 </tr>
 <tr>
 <td><code>models</code></td>
-<td>GORM data models: agent profiles, workflow graphs, dialogues, artifact delivery, gate share links, model connections, SSH keys, token usage and more</td>
+<td>GORM data models: agent profiles, workflow graphs, dialogues, artifact delivery, embedded sessions, model connections, SSH keys, token usage and more</td>
 </tr>
 <tr>
 <td><code>database</code></td>
@@ -346,7 +338,7 @@
 </tr>
 <tr>
 <td><code>tokenledger</code></td>
-<td>Append-only token usage ledger read by analytics, the board and the top bar</td>
+<td>Append-only token usage ledger read by analytics and the top bar</td>
 </tr>
 <tr>
 <td><code>config</code></td>

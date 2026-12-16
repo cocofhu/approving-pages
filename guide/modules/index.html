@@ -180,7 +180,7 @@
 <tbody>
 <tr>
 <td><code>src/views/</code></td>
-<td>路由对应的页面：首页、Solo、工作流列表与编辑器、运行详情与实时视图、门禁收件箱、产物、Agent Studio、沙箱控制台、Token 统计、设置，以及公开审批页和嵌入视图</td>
+<td>路由对应的页面：首页、Solo、工作流列表与编辑器、运行详情与实时视图、产物、Agent Studio、沙箱控制台、Token 统计、设置，以及公开审批页和嵌入视图</td>
 </tr>
 <tr>
 <td><code>src/components/</code></td>
@@ -195,12 +195,8 @@
 <td>节点清单、侧栏和设置导航、MCP 预设等静态数据</td>
 </tr>
 <tr>
-<td><code>src/liveoverlay/</code>、<code>src/pagecontrol/</code></td>
-<td>注入到应用预览页的脚本：实时变体覆盖层，以及在用户授权后执行 Agent 页面操作的执行器</td>
-</tr>
-<tr>
 <td><code>src/router/</code></td>
-<td>路由表。公开审批页和嵌入视图标记为无需登录</td>
+<td>注册页面路由。预览抽屉使用与登录会话绑定的短期票据</td>
 </tr>
 <tr>
 <td><code>src/locales/</code></td>
@@ -221,7 +217,7 @@
 <tbody>
 <tr>
 <td><code>router</code></td>
-<td>注册所有 HTTP 路由：<code>/api</code> 会话接口、<code>/v1</code> 外部接口、<code>/mcp/runs/:runId</code>，以及沙箱代理和公开审批路由</td>
+<td>注册 <code>/api</code>、<code>/v1</code>、<code>/mcp/runs/:runId</code>、沙箱代理和预览抽屉路由</td>
 </tr>
 <tr>
 <td><code>handlers</code></td>
@@ -248,7 +244,7 @@
 <tbody>
 <tr>
 <td><code>engine</code></td>
-<td>工作流有限状态机：执行节点，计算 <code>when</code> 条件，保存每个节点的执行记录和运行轨迹，失败时回滚到检查点并带上错误上下文</td>
+<td>管理工作流节点、成功与回退流转及数据库中的进度。通过会话接口提交回合并查询结果</td>
 </tr>
 <tr>
 <td><code>nodereg</code></td>
@@ -268,31 +264,27 @@
 </tr>
 <tr>
 <td><code>runtime</code></td>
-<td>执行 Agent 节点：按 Agent 配置的 <code>acpBackend</code> 选择后端，所有后端共用同一套 ACP 执行链路</td>
+<td>生成 Agent 启动配置、提示词和交接内容，解析模型绑定、Codex 登录和仓库凭据</td>
 </tr>
 <tr>
 <td><code>sandboxops</code></td>
-<td>将 Runtime 的工作流沙箱操作接到 Sandbox 服务，并读取实时或归档沙箱日志</td>
+<td>启动、重连和回收会话沙箱，读取实时与归档日志</td>
 </tr>
 <tr>
 <td><code>mcp</code></td>
 <td>内置 <code>grasp-tool</code> MCP 服务。每次运行或会话有独立端点和令牌，读写都限定在该运行的命名空间内</td>
 </tr>
 <tr>
-<td><code>pagebridge</code></td>
-<td>在 Agent 回合与用户预览之间转发页面操作，维护进程内状态。命令只发给发起这一轮的用户</td>
-</tr>
-<tr>
 <td><code>soloflow</code></td>
-<td><code>services/sandbox_solo*.go</code> 中 Solo 专用的沙箱会话编排</td>
+<td>编排 Solo 与工作流的会话执行，串行交接 Agent 和消息队列，复用驻留沙箱</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
 <td><code>services/solo_reference*.go</code> 中跨会话、产物与凭据的 @ 引用查询</td>
 </tr>
 <tr>
-<td><code>inbox</code>、<code>reporting</code>、<code>history</code>、<code>onboarding</code></td>
-<td><code>services</code> 中的收件箱、看板与 Token 统计、对话历史及初始化用例</td>
+<td><code>reporting</code>、<code>history</code>、<code>onboarding</code></td>
+<td>用量统计、对话历史和初始化</td>
 </tr>
 </tbody>
 </table></div>
@@ -310,24 +302,24 @@
 <td>安装、账号、会话、工作流 API Key 和 SSH 公钥</td>
 </tr>
 <tr>
-<td><code>share</code>（<code>gateshare</code>、<code>embed</code>）</td>
-<td>公开门禁链接、一次性随机数、预览票据及嵌入视图的会话</td>
+<td><code>share</code></td>
+<td>为登录用户的预览抽屉签发一次性票据并管理嵌入会话</td>
 </tr>
 <tr>
 <td><code>modelconfig</code>（<code>modelrouting</code>、<code>services</code>）、<code>credential</code>（<code>services</code>）</td>
 <td>模型连接、绑定与路由；模型 API、Git、MCP 与工具共用的密钥库</td>
 </tr>
 <tr>
-<td><code>workflow</code>、<code>run</code>（<code>services</code>）</td>
-<td>工作流定义和版本，以及运行、节点记录、门禁和对话</td>
+<td><code>workflow</code>、<code>run</code></td>
+<td>管理工作流定义和发布版本，保存运行、节点执行记录与回合收据</td>
 </tr>
 <tr>
 <td><code>solo</code>、<code>sandbox</code>（<code>services</code>）</td>
 <td>Solo 会话和消息，以及沙箱状态、容量、绑定和日志</td>
 </tr>
 <tr>
-<td><code>artifact</code>、<code>preview</code>（<code>services</code>）</td>
-<td>产物记录、版本与交付，以及应用预览、问题和实时会话</td>
+<td><code>artifact</code>、<code>preview</code></td>
+<td>管理产物版本与交付、应用预览及问题记录</td>
 </tr>
 <tr>
 <td><code>workspacechanges</code></td>
@@ -335,7 +327,7 @@
 </tr>
 <tr>
 <td><code>tokenledger</code></td>
-<td>只追加的 Token 用量账本，供统计页、看板和顶栏读取</td>
+<td>只追加的 Token 用量账本，供统计页和顶栏读取</td>
 </tr>
 <tr>
 <td><code>agentcatalog</code>、<code>workspace</code>、<code>project</code>、<code>audit</code>、<code>notification</code>（<code>services</code>）</td>
@@ -343,7 +335,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>auth</code>、<code>gateshare</code> 和 <code>embed</code> 实现领域规则并管理数据表。<code>LiveSession</code> 表归 <code>preview</code>，现有写入还在 <code>engine/live.go</code>，由 #1472 迁出。</p>
+<p><code>share</code> 管理 <code>EmbedTicket</code> 和 <code>EmbedSession</code>，抽屉凭据绑定当前会话。</p>
 <h3 id="server-foundation">平台层</h3>
 <div class="table-scroll" tabindex="0"><table>
 <thead>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Grasp 核心概念</title>
-  <meta name="description" content="理解 Agent、模型组、工作流、人工门禁、沙箱、工作区改动与 @ 引用的关系。">
+  <meta name="description" content="理解 Agent、模型组、工作流、沙箱、工作区改动与 @ 引用的关系。">
   <link rel="canonical" href="https://www.approving-ai.com/guide/concepts/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/concepts/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/concepts/">
@@ -79,12 +79,12 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#start">开始使用</a></nav>
-      <header class="doc-title"><h1>Grasp 核心概念</h1><p>理解 Agent、模型组、工作流、人工门禁、沙箱、工作区改动与 @ 引用的关系。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#agents">Agent 与模型组</a></li><li class="outline-level-2"><a href="#workflows">工作流、运行与人工门禁</a></li><li class="outline-level-2"><a href="#sandboxes">Solo 与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></details>
+      <header class="doc-title"><h1>Grasp 核心概念</h1><p>理解 Agent、模型组、工作流、沙箱、工作区改动与 @ 引用的关系。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#agents">Agent 与模型组</a></li><li class="outline-level-2"><a href="#workflows">工作流与运行</a></li><li class="outline-level-2"><a href="#sandboxes">Solo 与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></details>
       <article class="doc-content"><h2 id="agents">Agent 与模型组</h2>
 <p>Agent 负责定义具体任务的系统指令、能力边界与可用工具；模型组则决定实际执行的编码工具、授权凭据与上游模型。一个 Agent 可以绑定多个模型组，也可以继承工作区默认配置；Git 授权则在仓库记录中独立维护。详见<a href="/help/agents-models/">模型组与智能体</a>。</p>
-<h2 id="workflows">工作流、运行与人工门禁</h2>
-<p>工作流是由节点与条件流转边组成的有限状态机，发布版本后即可启动执行。每次运行都会持久化输入参数、当前活跃节点、对话记录与结构化产物；流程进入人工门禁后会暂停等待审批，再按审批结果沿对应出口继续推进。通过运行详情、待办与产物库可以完整追踪每次交付过程。</p>
+<h2 id="workflows">工作流与运行</h2>
+<p>发布工作流后，即可按该版本启动运行。画布用成功和回退连线连接输入、Agent 与输出节点。每次运行使用一个会话和一个沙箱。你可以在对话中澄清需求、查看产物，在画布上跟踪进度和回退修复的过程。</p>
 <h2 id="sandboxes">Solo 与沙箱</h2>
 <p>Solo 是面向探索、排错与单次任务的持久化会话模式。Solo 与工作流均运行在 <code>sandbox-gateway</code> 调度的隔离沙箱中，每个沙箱提供独立工作目录、终端以及可选的浏览器 IDE 与<a href="/help/preview/">应用预览</a>。镜像或模板规格由沙箱网关决定，Grasp 负责在会话和运行需要时申请、复用或释放环境。详见 <a href="/guide/solo/">Solo 会话</a>与<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
 <h3 id="desktop-clipboard">远程桌面粘贴</h3>
@@ -109,7 +109,7 @@
 <p>工作流场景同样支持上述引用能力：</p>
 <ul>
 <li><strong>首页「工作流」输入框</strong>：选中工作流后输入 <code>@</code> 或点击「+」。GitHub 引用在工作流绑定的仓库范围内搜索，未绑定仓库时仍可引用会话和产物。仅包含引用而不输入正文即可发起运行，运行标题默认取首个引用；切换工作流或切回 Solo 会清空已选引用并保留正文。</li>
-<li><strong>运行内的澄清、复审与审批热修订对话</strong>：GitHub 引用在本次运行克隆的仓库范围内搜索。当前节点 Agent 通过 <code>read_reference</code> 读取会话与产物，并在沙箱内读取 GitHub 引用（重新读取讨论时按目标仓库选择凭据）。节点结束、未激活或输入框锁定时不可引用；匿名外部分享审批页不提供引用功能。</li>
+<li><strong>运行对话</strong>中的 GitHub 搜索范围为本次运行克隆的仓库。当前 Agent 通过 <code>read_reference</code> 读取引用的会话和产物，在沙箱内查看 GitHub 内容。可在输入框开放时添加引用。</li>
 </ul>
 <h2 id="artifacts">产物与内置工具</h2>
 <p>产物是工作流节点读写的结构化交付数据（如需求规格、开发计划、测试报告与附件），下游节点可以直接引用上游产物。Grasp 通过内置 <code>grasp-tool</code> 向 Agent 提供受控的工作流、对话与产物操作能力。<a href="/help/grasp-tool/">内置 MCP 工具目录</a></p>
@@ -119,7 +119,7 @@
     <a href="/guide/first-run/"><span>上一篇</span><strong>首次运行</strong></a><a href="/guide/architecture/"><span>下一篇</span><strong>系统架构</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#agents">Agent 与模型组</a></li><li class="outline-level-2"><a href="#workflows">工作流、运行与人工门禁</a></li><li class="outline-level-2"><a href="#sandboxes">Solo 与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#agents">Agent 与模型组</a></li><li class="outline-level-2"><a href="#workflows">工作流与运行</a></li><li class="outline-level-2"><a href="#sandboxes">Solo 与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

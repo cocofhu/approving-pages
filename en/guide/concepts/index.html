@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Grasp core concepts</title>
-  <meta name="description" content="Understand agents, model groups, workflows, human gates, sandboxes, workspace diffs, and @ references.">
+  <meta name="description" content="Understand agents, model groups, workflows, sandboxes, workspace diffs, and @ references.">
   <link rel="canonical" href="https://www.approving-ai.com/en/guide/concepts/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/concepts/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/concepts/">
@@ -79,12 +79,12 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
-      <header class="doc-title"><h1>Grasp core concepts</h1><p>Understand agents, model groups, workflows, human gates, sandboxes, workspace diffs, and @ references.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></details>
+      <header class="doc-title"><h1>Grasp core concepts</h1><p>Understand agents, model groups, workflows, sandboxes, workspace diffs, and @ references.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows and runs</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></details>
       <article class="doc-content"><h2 id="agents">Agents and model groups</h2>
 <p>An agent defines the instructions, capability boundaries, and tools for a task, while a model group selects the coding tool, authorization credential, and upstream model that execute it. An agent can bind multiple model groups or inherit workspace defaults. Git credentials are configured separately per repository. See <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
-<h2 id="workflows">Workflows, runs, and human gates</h2>
-<p>A workflow is a finite-state machine composed of nodes and conditional transitions, published in versioned releases before running. Each run persists its inputs, active node, transcripts, and structured artifacts. A human gate pauses execution until a reviewer makes a decision, then advances along the matching outlet edge. Run details, the inbox, and the artifact library keep the full audit trail visible.</p>
+<h2 id="workflows">Workflows and runs</h2>
+<p>Publish a workflow to start runs from that version. The canvas connects input, agent and output nodes with success and rollback edges. Each run has one conversation and one sandbox. Use the conversation to clarify the request and check artifacts. The canvas shows progress and any returns to an earlier agent for repairs.</p>
 <h2 id="sandboxes">Solo and sandboxes</h2>
 <p>Solo is a persistent session mode designed for exploration, debugging, and ad-hoc work. Both Solo and workflow runs execute inside isolated sandboxes managed by <code>sandbox-gateway</code>, each providing a workspace directory, terminal, and optional browser IDE and <a href="/en/help/preview/">app preview</a>. The gateway selects the image or template, while Grasp handles requesting, reusing, and releasing environments. See <a href="/en/guide/solo/">Solo sessions</a> and <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
 <h3 id="desktop-clipboard">Paste into a remote desktop</h3>
@@ -109,7 +109,7 @@
 <p>Workflows support the same reference picker:</p>
 <ul>
 <li><strong>Home page Workflow composer</strong>: Select a workflow, then type <code>@</code> or use <strong>+</strong>. GitHub search scopes to the workflow's bound repositories; sessions and artifacts remain searchable even without bound repositories. You can launch a run with references alone (the first reference becomes the run title). Switching workflows or returning to Solo clears picked references while keeping your text.</li>
-<li><strong>Clarification, review, and gate hot-revision chats</strong>: GitHub search scopes to the repositories cloned for that run. The active node's agent reads sessions and artifacts via <code>read_reference</code> and GitHub items inside the sandbox (re-selecting the target repository's credential when rereading discussions). References are unavailable when the node is finished, inactive, or locked, and are omitted on anonymous shared approval pages.</li>
+<li><strong>Run conversation</strong> — GitHub search covers repositories cloned for the run. The active agent can read referenced sessions and artifacts with <code>read_reference</code> and inspect GitHub items in the sandbox. Add references while the composer is available.</li>
 </ul>
 <h2 id="artifacts">Artifacts and built-in tools</h2>
 <p>Artifacts are structured deliverables read and written by workflow nodes—such as requirement specs, plans, test reports, and attachments—that downstream steps can consume. Grasp exposes workflow, conversation, and artifact actions to agents through the built-in <code>grasp-tool</code> MCP server. <a href="/en/help/grasp-tool/">Built-in MCP tool catalog</a></p>
@@ -119,7 +119,7 @@
     <a href="/en/guide/first-run/"><span>Previous</span><strong>First run</strong></a><a href="/en/guide/architecture/"><span>Next</span><strong>Architecture</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows and runs</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
