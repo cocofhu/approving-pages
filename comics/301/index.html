@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>架构四大件 · Grasp</title>
-  <meta name="description" content="Web、控制面、网关、沙箱四大件，各司其职不串岗！">
+  <title>架构四件套 · Grasp</title>
+  <meta name="description" content="Web、Grasp、Runner 和 Runtime 各管一件事。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/301/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/301/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/301/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -51,15 +51,15 @@
   </header>
   <main class="comic-reader" id="main">
     <nav class="comic-crumb" aria-label="概念漫画"><a href="/#comics">概念漫画</a><span aria-hidden="true">/</span><a href="/#comic-chapter-16">系统架构</a></nav>
-    <header class="comic-reader-head"><div><p class="comic-issue">第 301 话</p><h1>架构四大件</h1></div>
+    <header class="comic-reader-head"><div><p class="comic-issue">第 301 话</p><h1>架构四件套</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/301.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/301.webp" download="301.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/525"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="DeepSeek娘：部署架构听着就困，Grasp到底有几个零件呀？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.952380952380953%"></li><li style="aspect-ratio:768/525"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="Gemini娘：就四件！Web前台、Grasp大脑、网关物业和沙箱工位！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.952380952380953%"></li><li style="aspect-ratio:768/544"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="DeepSeek娘：我发消息找谁，开沙箱房间又找谁？ GPT娘：别乱揉团，各干各的才好扩展～"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-116.7279411764706%"></li><li style="aspect-ratio:768/544"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="Gemini娘：前台下单、大脑调度、物业开房、沙箱写代码，绝不串岗！"
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/525"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="DeepSeek娘：我在网页发消息，谁来处理？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.952380952380953%"></li><li style="aspect-ratio:768/525"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="Gemini娘：Web 把消息交给 Grasp 保存和调度。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.952380952380953%"></li><li style="aspect-ratio:768/544"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="DeepSeek娘：那谁来开沙箱？ GPT娘：Runner 负责创建和回收。"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-116.7279411764706%"></li><li style="aspect-ratio:768/544"><img src="/assets/comics/zh/301.webp" width="1600" height="1267" alt="Gemini娘：沙箱里的 Runtime 连接 Grasp，收发会话消息。"
       style="width:208.33333333333334%;left:-104.16666666666667%;top:-116.7279411764706%"></li></ol>
-    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/300/"><small>上一篇</small><strong>导入同名角色撞车咋办</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/302/"><small>下一篇</small><strong>谁决定下一步往哪走</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/300/"><small>上一篇</small><strong>导入同名角色撞车咋办</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/303/"><small>下一篇</small><strong>会话消息</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">

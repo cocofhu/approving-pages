@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>三大数据库选型 · Grasp</title>
-  <meta name="description" content="单机轻装选SQLite，集群多副本上MySQL或PG！">
+  <title>数据库选型 · Grasp</title>
+  <meta name="description" content="Docker 和 K8s 都用 PostgreSQL 16，两个服务各用一个库。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/392/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/392/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/392/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -51,15 +51,15 @@
   </header>
   <main class="comic-reader" id="main">
     <nav class="comic-crumb" aria-label="概念漫画"><a href="/#comics">概念漫画</a><span aria-hidden="true">/</span><a href="/?comicPage=2#comic-chapter-20">资源、归档与恢复</a></nav>
-    <header class="comic-reader-head"><div><p class="comic-issue">第 392 话</p><h1>三大数据库选型</h1></div>
+    <header class="comic-reader-head"><div><p class="comic-issue">第 392 话</p><h1>数据库选型</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/392.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/392.webp" download="392.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/583"><img src="/assets/comics/zh/392.webp" width="1600" height="1274" alt="DeepSeek娘：SQLite、MySQL、PostgreSQL都支持，咱到底该翻哪位的牌子？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-18.867924528301888%"></li><li style="aspect-ratio:768/583"><img src="/assets/comics/zh/392.webp" width="1600" height="1274" alt="Kimi娘：按体量一秒定！单机试用或小团队选SQLite，单文件零运维最爽！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-18.867924528301888%"></li><li style="aspect-ratio:768/493"><img src="/assets/comics/zh/392.webp" width="1600" height="1274" alt="DeepSeek娘：那公司已有数据库集群，或打算上K8s多副本高可用呢？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-140.56795131845843%"></li><li style="aspect-ratio:768/493"><img src="/assets/comics/zh/392.webp" width="1600" height="1274" alt="GPT娘：直接接MySQL或PostgreSQL！起步轻快用SQLite，高可用上专业库～"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-140.56795131845843%"></li></ol>
-    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/391/"><small>上一篇</small><strong>S3 不存附件</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/393/"><small>下一篇</small><strong>严禁混用一库</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/545"><img src="/assets/comics/zh/392.webp" width="1600" height="1236" alt="DeepSeek娘：第一次启动要自己装数据库吗？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.18348623853211%"></li><li style="aspect-ratio:768/545"><img src="/assets/comics/zh/392.webp" width="1600" height="1236" alt="Kimi娘：Docker 和 K8s 都会启动 PostgreSQL 16，给 Grasp 和 Runner 分别建库。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.18348623853211%"></li><li style="aspect-ratio:768/493"><img src="/assets/comics/zh/392.webp" width="1600" height="1236" alt="DeepSeek娘：那公司已有数据库集群，或打算上K8s多副本高可用呢？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-132.86004056795133%"></li><li style="aspect-ratio:768/493"><img src="/assets/comics/zh/392.webp" width="1600" height="1236" alt="GPT娘：可以单独部署 PostgreSQL 或 MySQL。记得给两个服务各配一个库。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-132.86004056795133%"></li></ol>
+    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/391/"><small>上一篇</small><strong>附件也在 S3</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/393/"><small>下一篇</small><strong>严禁混用一库</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">

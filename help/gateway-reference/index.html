@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>网关与沙箱参数索引 · Grasp</title>
-  <meta name="description" content="查询沙箱网关公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。">
+  <title>Runner 与沙箱参数索引 · Grasp</title>
+  <meta name="description" content="查询 Runner 公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。">
   <link rel="canonical" href="https://www.approving-ai.com/help/gateway-reference/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/gateway-reference/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/gateway-reference/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" href="/help/configuration/">配置</a>
         <a href="/help/" aria-current="true">帮助中心</a>
@@ -55,10 +55,10 @@
     <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/" aria-current="page">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/" aria-current="page">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -69,20 +69,20 @@
     <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/" aria-current="page">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/" aria-current="page">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
-      <header class="doc-title"><h1>网关与沙箱参数索引</h1><p>查询沙箱网关公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#common">网关公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></details>
-      <article class="doc-content"><p>修改沙箱网关配置后需重启网关服务，并通过新建沙箱验证。请选用与 <code>driver</code> 对应的后端配置段；除特别标注外，时间单位均为秒，内存为 MiB，磁盘为 GiB。Grasp 服务端参数见<a href="/help/configuration-reference/">配置项索引</a>，网关接入与预览策略见<a href="/help/gateway/">网关与预览</a>。</p>
-<h2 id="common">网关公共设置</h2>
+      <header class="doc-title"><h1>Runner 与沙箱参数索引</h1><p>查询 Runner 公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#common">Runner 公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></details>
+      <article class="doc-content"><p>修改 Runner 配置后需重启对应的 Runner，并通过新建沙箱验证。请选用与 <code>driver</code> 对应的后端配置段。除特别标注外，时间单位均为秒，内存为 MiB，磁盘为 GiB。Grasp 服务端参数见<a href="/help/configuration-reference/">配置项索引</a>，资源池和预览策略见<a href="/help/gateway/">Runner 与预览</a>。</p>
+<h2 id="common">Runner 公共设置</h2>
 <div class="table-scroll" tabindex="0"><table class="reference-table" role="table">
 <thead>
 <tr>
@@ -99,12 +99,6 @@
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>docker</code></span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span><code>docker</code> / <code>kubernetes</code> / <code>e2b</code>；环境变量与文件不能冲突</span></td>
 </tr>
-<tr id="option-common-server-listen">
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.listen</code></span></td>
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_LISTEN</code></span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>:8080</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>网关 API 监听</span></td>
-</tr>
 <tr id="option-common-server-finalizetimeoutseconds">
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.finalizeTimeoutSeconds</code></span></td>
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_FINALIZE_TIMEOUT_SEC</code></span></td>
@@ -114,20 +108,14 @@
 <tr id="option-common-database-driver">
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>database.driver</code></span></td>
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_DB_DRIVER</code></span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>sqlite</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span><code>sqlite</code>、<code>mysql</code> 或 <code>postgres</code></span></td>
-</tr>
-<tr id="option-common-database-path">
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>database.path</code></span></td>
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_DB_PATH</code></span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>gateway.db</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>SQLite 持久化文件</span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>postgres</code></span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>可显式选择 <code>mysql</code></span></td>
 </tr>
 <tr id="option-common-database-dsn">
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>database.dsn</code></span></td>
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_DB_DSN</code></span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span>空</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>PostgreSQL 必填。MySQL 优先使用 DSN，也可使用下方分项</span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>postgresql://grasp_gateway@127.0.0.1:15432/grasp_gateway?sslmode=disable</code></span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>MySQL 使用 DSN 或下方分项配置</span></td>
 </tr>
 <tr id="option-common-database-host-database-port">
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>database.host</code> / <code>database.port</code></span></td>
@@ -150,8 +138,26 @@
 <tr id="option-common-auth-apikeys">
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>auth.apiKeys</code></span></td>
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_API_KEYS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>[]</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>Bearer key，环境变量用逗号分隔；空禁用 v1 鉴权且不能使用 v2 transport</span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span>必填</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>每个 Runner 只配置一个独立密钥</span></td>
+</tr>
+<tr id="option-common-grasp-runner-id">
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span>—</span></td>
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_RUNNER_ID</code></span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span>必填</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>Server 上登记的资源池 ID</span></td>
+</tr>
+<tr id="option-common-grasp-runner-servers">
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span>—</span></td>
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_RUNNER_SERVERS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span>必填</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>逗号分隔的 Server HTTPS 地址，每个副本一个地址</span></td>
+</tr>
+<tr id="option-common-grasp-runner-ca-file">
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span>—</span></td>
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_RUNNER_CA_FILE</code></span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span>空</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>私有 CA 证书，PEM 格式</span></td>
 </tr>
 <tr id="option-common-orphangc-enabled">
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>orphanGC.enabled</code></span></td>
@@ -170,24 +176,6 @@
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_ORPHAN_GC_MIN_AGE_SEC</code></span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>600</code></span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>最小清理年龄；<code>0</code> 无年龄限制</span></td>
-</tr>
-<tr id="option-common-ports-session-ports-codeserver-ports-ssh">
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ports.session</code> / <code>ports.codeServer</code> / <code>ports.ssh</code></span></td>
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>8765</code> / <code>8744</code> / <code>22</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>会话、IDE、SSH 端口</span></td>
-</tr>
-<tr id="option-common-ports-cdp-ports-novnc">
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ports.cdp</code> / <code>ports.novnc</code></span></td>
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>9222</code> / <code>6080</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>内部端口，不发布到 Docker 主机 / K8s LB</span></td>
-</tr>
-<tr id="option-common-ports-app">
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ports.app</code></span></td>
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span>—</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span>见各后端示例</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>额外应用端口</span></td>
 </tr>
 <tr id="option-common-sbgw-log-level">
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span>—</span></td>
@@ -219,12 +207,6 @@
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_DOCKER_IMAGE</code></span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>universal-sandbox:local</code></span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>真实 OCI 镜像</span></td>
-</tr>
-<tr id="option-docker-bindip">
-<td><span class="reference-label" aria-hidden="true">docker 字段</span><span><code>bindIP</code></span></td>
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_DOCKER_BIND_IP</code></span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>127.0.0.1</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>发布端口的宿主地址</span></td>
 </tr>
 <tr id="option-docker-network">
 <td><span class="reference-label" aria-hidden="true">docker 字段</span><span><code>network</code></span></td>
@@ -298,12 +280,6 @@
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_K8S_IMAGE_PULL_POLICY</code></span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>IfNotPresent</code></span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span><code>Always</code> / <code>IfNotPresent</code> / <code>Never</code></span></td>
-</tr>
-<tr id="option-kubernetes-enableloadbalancer">
-<td><span class="reference-label" aria-hidden="true">kubernetes 字段</span><span><code>enableLoadBalancer</code></span></td>
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>SBGW_K8S_ENABLE_LB</code></span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>true</code></span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>是否创建公开端口的 LB Service</span></td>
 </tr>
 <tr id="option-kubernetes-resources-default-resources-max">
 <td><span class="reference-label" aria-hidden="true">kubernetes 字段</span><span><code>resources.default</code> / <code>resources.max</code></span></td>
@@ -445,20 +421,10 @@
 <td><span class="reference-label" aria-hidden="true">独立运行时默认值</span><span>空</span></td>
 <td><span class="reference-label" aria-hidden="true">Grasp 管理沙箱时的来源 / 用途</span><span>可选 SSH 公钥</span></td>
 </tr>
-<tr id="option-runtime-code-server-port">
-<td><span class="reference-label" aria-hidden="true">箱内变量</span><span><code>CODE_SERVER_PORT</code></span></td>
-<td><span class="reference-label" aria-hidden="true">独立运行时默认值</span><span><code>8744</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Grasp 管理沙箱时的来源 / 用途</span><span>IDE 监听端口</span></td>
-</tr>
 <tr id="option-runtime-agent-provider">
 <td><span class="reference-label" aria-hidden="true">箱内变量</span><span><code>AGENT_PROVIDER</code></span></td>
 <td><span class="reference-label" aria-hidden="true">独立运行时默认值</span><span><code>cursor</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Grasp 管理沙箱时的来源 / 用途</span><span>Grasp 按所选编码工具设置，与 gateway <code>driver</code> 无关</span></td>
-</tr>
-<tr id="option-runtime-acp-bridge-port">
-<td><span class="reference-label" aria-hidden="true">箱内变量</span><span><code>ACP_BRIDGE_PORT</code></span></td>
-<td><span class="reference-label" aria-hidden="true">独立运行时默认值</span><span><code>8765</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Grasp 管理沙箱时的来源 / 用途</span><span>Agent 会话服务端口</span></td>
 </tr>
 <tr id="option-runtime-acp-bridge-password">
 <td><span class="reference-label" aria-hidden="true">箱内变量</span><span><code>ACP_BRIDGE_PASSWORD</code></span></td>
@@ -475,20 +441,15 @@
 <td><span class="reference-label" aria-hidden="true">独立运行时默认值</span><span><code>vfs</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Grasp 管理沙箱时的来源 / 用途</span><span>内层 Docker 存储驱动</span></td>
 </tr>
-<tr id="option-runtime-preview-direct-preview-port">
-<td><span class="reference-label" aria-hidden="true">箱内变量</span><span><code>PREVIEW_DIRECT</code> / <code>PREVIEW_PORT</code></span></td>
-<td><span class="reference-label" aria-hidden="true">独立运行时默认值</span><span>空</span></td>
-<td><span class="reference-label" aria-hidden="true">Grasp 管理沙箱时的来源 / 用途</span><span>直连预览注入开关与应用端口，由平台预览配置决定</span></td>
-</tr>
 </tbody>
 </table></div>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/gateway-reference.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
-    <a href="/help/gateway/"><span>上一篇</span><strong>网关与预览</strong></a><a href="/help/sandbox-lifecycle/"><span>下一篇</span><strong>沙箱生命周期</strong></a>
+    <a href="/help/gateway/"><span>上一篇</span><strong>Runner 与预览</strong></a><a href="/help/sandbox-lifecycle/"><span>下一篇</span><strong>沙箱生命周期</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#common">网关公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#common">Runner 公共设置</a></li><li class="outline-level-2"><a href="#docker">Docker 设置</a></li><li class="outline-level-2"><a href="#kubernetes">Kubernetes 设置</a></li><li class="outline-level-2"><a href="#e2b">E2B 设置</a></li><li class="outline-level-2"><a href="#runtime">沙箱运行时变量</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

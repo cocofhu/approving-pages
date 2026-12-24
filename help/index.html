@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Grasp 帮助中心</title>
-  <meta name="description" content="部署自托管控制面与沙箱网关，配置编码工具与工作流，按阶段排查运行问题。">
+  <meta name="description" content="部署自托管控制面与沙箱网关，配置编码工具与工作区，按阶段排查运行问题。">
   <link rel="canonical" href="https://www.approving-ai.com/help/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" href="/help/configuration/">配置</a>
         <a href="/help/" aria-current="true">帮助中心</a>
@@ -54,7 +54,7 @@
         <div class="help-hero__inner">
           <div class="help-hero__copy">
             <h1>Grasp 帮助中心</h1>
-            <p>部署自托管控制面与沙箱网关，配置编码工具与工作流，按阶段排查运行问题。</p>
+            <p>部署自托管控制面与沙箱网关，配置编码工具与工作区，按阶段排查运行问题。</p>
             <button type="button" class="search-trigger search-trigger--hero" data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>搜索功能、配置项或错误信息</span>
@@ -110,28 +110,28 @@
             <p>通过 Docker Compose 安装 Grasp 并创建首位管理员。</p>
           </a></li><li><a class="help-card" href="/guide/first-run/">
             <h3>首次运行</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>配置凭据与模型组，绑定 Agent，并验证 Solo 会话或默认工作流。</p>
+            <p>配置凭据与模型组，绑定 Agent，发送第一条消息并交接任务。</p>
           </a></li><li><a class="help-card" href="/guide/concepts/">
             <h3>核心概念</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>理解 Agent、模型组、工作流、沙箱、工作区改动与 @ 引用的关系。</p>
+            <p>了解项目、工作区、会话归属以及共享文件和工具授权。</p>
           </a></li><li><a class="help-card" href="/guide/architecture/">
             <h3>系统架构</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>控制面、沙箱网关、沙箱和浏览器各自负责什么，数据怎样在它们之间流动。</p>
+            <p>浏览器、Grasp 服务端、Runner 和项目 Runtime 各自负责什么，如何通信。</p>
           </a></li><li><a class="help-card" href="/guide/modules/">
             <h3>模块架构</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>按代码模块拆解 Web 前端、服务端各层、sandbox-gateway 和沙箱内 backend 的职责与依赖方向。</p>
           </a></li></ul>
         </section><section class="help-group" aria-labelledby="use">
           <h2 id="use"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>使用 Grasp</h2>
-          <ul class="help-group__items"><li><a class="help-card" href="/guide/solo/">
-            <h3>Solo 会话</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          <ul class="help-group__items"><li><a class="help-card" href="/guide/conversations/">
+            <h3>会话</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>创建持久化沙箱会话、切换编码工具与模型、查看预览，并在停止后按需恢复环境。</p>
-          </a></li><li><a class="help-card" href="/guide/workflows/">
-            <h3>工作流</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>在画布上安排 Agent 的执行顺序，在运行会话中澄清需求、确认流转并检查交付结果。</p>
+          </a></li><li><a class="help-card" href="/guide/workspaces/">
+            <h3>项目与工作区</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>选择共享目录或独立工作树，准备多个仓库，处理失败并逐仓审查和合并。</p>
           </a></li><li><a class="help-card" href="/help/api/">
-            <h3>工作流 API</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>为已发布的工作流创建 API Key，从外部系统启动运行、查询状态、下载产物和取消运行。</p>
+            <h3>会话 API</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>查看客户端怎样创建项目和工作区、跟踪交接、核实消息送达状态与检查仓库差异。</p>
           </a></li><li><a class="help-card" href="/help/agents-models/">
             <h3>模型组与智能体</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>了解账号、编码工具、模型组和 Agent 的绑定关系，核对单轮对话实际使用的模型。</p>
@@ -140,19 +140,19 @@
             <p>管理 Agent 的工作目录、规则与 skill、MCP、环境变量和能力声明，导入导出 Agent 与团队。</p>
           </a></li><li><a class="help-card" href="/help/grasp-tool/">
             <h3>内置 MCP 工具</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>查看 grasp-tool 在工作流和 Solo 中提供的产物、对话、预览与节点工具。</p>
+            <p>分别授予助手新建工作区、交接任务、读写产物、提问和注册预览的权限。</p>
           </a></li><li><a class="help-card" href="/help/repositories/">
             <h3>仓库与 Git 授权</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>登记仓库，为私有克隆和推送配置授权，并核对运行采用的分支与提交身份。</p>
           </a></li><li><a class="help-card" href="/help/preview/">
             <h3>应用预览与标注</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>了解 Agent 如何登记预览，如何在预览中点选元素提交反馈、授权 Agent 操作页面、通过 Live 比较候选方案以及分享给访客。</p>
+            <p>在指定会话登记预览，打开应用并点选元素提交反馈。</p>
           </a></li><li><a class="help-card" href="/help/settings/">
             <h3>常规设置</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>查看常规设置中每个字段的默认值、影响范围、生效时机与验证方式。</p>
           </a></li><li><a class="help-card" href="/help/tracking/">
             <h3>追踪与审计</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>用运行看板跟进进行中的工作，查看通知和产物，按模型统计 Token 与费用，查询和导出审计日志。</p>
+            <p>查看会话通知和产物，按模型统计 Token 与费用，查询和导出审计日志。</p>
           </a></li><li><a class="help-card" href="/help/local-ide/">
             <h3>本地 IDE</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>启用 SSH 网关，登记公钥并从桌面 IDE 或终端连接。</p>
@@ -164,7 +164,7 @@
             <p>选择 Docker、Kubernetes 或 E2B 后端，掌握配置入口、覆盖顺序与生效时机。</p>
           </a></li><li><a class="help-card" href="/help/storage/">
             <h3>存储与备份</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>选择 SQLite、MySQL 或 PostgreSQL，配置附件目录和 S3 工作区备份，规划一致的备份与恢复流程。</p>
+            <p>配置数据库、S3 和部署密钥，备份并恢复完整安装。</p>
           </a></li><li><a class="help-card" href="/help/security/">
             <h3>账号与安全</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>配置登录账号与管理员、部署模式、浏览器与沙箱访问地址、页面嵌入和预览链接的安全边界。</p>
@@ -176,22 +176,22 @@
             <p>在 Kubernetes 集群中部署 Grasp 与沙箱网关，在独立命名空间运行沙箱，涵盖 RBAC、密钥、入口、网络策略与验证。</p>
           </a></li><li><a class="help-card" href="/help/deploy-e2b/">
             <h3>E2B 部署</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>从固定摘要镜像构建 E2B 模板，将 E2B 沙箱网关与 Grasp 同机部署，配置内网例外、暂停恢复并完成验证；同样适用于腾讯云 Agent Sandbox。</p>
+            <p>从固定摘要镜像构建 E2B 模板，配置 Runner 和 Runtime 回连 Grasp，验证内网访问、沙箱暂停和恢复。</p>
           </a></li><li><a class="help-card" href="/help/deploy-ags/">
             <h3>腾讯云 AGS</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>在腾讯云 Agent Sandbox（AGS）上部署并运行 Grasp 沙箱：准备镜像仓库与权限、发布沙箱工具、配置 E2B 网关并完成验证与排障。</p>
           </a></li><li><a class="help-card" href="/help/deploy-cloud/">
             <h3>公有云沙箱</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>通过 E2B 兼容服务或自定义适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、v2 数据通道与多网关登记。</p>
+            <p>使用 E2B 兼容服务或 Runner 驱动接入公有云沙箱，配置多资源池并验证 Runtime 回连。</p>
           </a></li><li><a class="help-card" href="/help/configuration-reference/">
             <h3>配置项索引</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>按配置名查找 Grasp 环境变量、YAML 键、默认值与用途。</p>
           </a></li><li><a class="help-card" href="/help/gateway/">
-            <h3>网关与预览</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>配置沙箱网关连接、后端驱动与预览暴露策略，并排查沙箱启动与网络连通性问题。</p>
+            <h3>Runner 与预览</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>配置 Runner 资源池、后端驱动与预览暴露策略，并排查沙箱启动与网络连通性问题。</p>
           </a></li><li><a class="help-card" href="/help/gateway-reference/">
-            <h3>网关参数</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>查询沙箱网关公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p>
+            <h3>Runner 参数</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>查询 Runner 公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p>
           </a></li><li><a class="help-card" href="/help/sandbox-lifecycle/">
             <h3>沙箱生命周期</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>比较 Docker、Kubernetes 与 E2B 三种后端的空闲回收、停止保存、恢复、容量与清理行为。</p>

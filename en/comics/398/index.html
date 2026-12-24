@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Fixing Broken Images After Restore · Grasp</title>
-  <meta name="description" content="Broken images after restore? Verify storage.blobs_root path, permissions, and timestamp!">
+  <meta name="description" content="Check the S3 prefix, object permissions and backup consistency.">
   <link rel="canonical" href="https://www.approving-ai.com/en/comics/398/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/398/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/398/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="conversation" href="/en/#conversation">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" data-section="deploy" href="/en/#deploy">Deploy</a>
         <a href="/en/help/">Help Center</a>
@@ -54,12 +54,12 @@
     <header class="comic-reader-head"><div><p class="comic-issue">Episode 398</p><h1>Fixing Broken Images After Restore</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/en/398.webp">View original <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/en/398.webp" download="398.webp">Download comic <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/519"><img src="/assets/comics/en/398.webp" width="1600" height="1300" alt="DeepSeek-chan: Login and text restored fine, but every image is blob: 404—is our backup corrupt?!"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.19460500963391%"></li><li style="aspect-ratio:768/519"><img src="/assets/comics/en/398.webp" width="1600" height="1300" alt="Grok-chan: Backup isn't corrupt! You restored the DB, then forgot or mis-mounted blobs_root!"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.19460500963391%"></li><li style="aspect-ratio:768/535"><img src="/assets/comics/en/398.webp" width="1600" height="1300" alt="DeepSeek-chan: Aha, mounted one folder level off! No wonder every blob lookup returned 404!"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-117.57009345794393%"></li><li style="aspect-ratio:768/535"><img src="/assets/comics/en/398.webp" width="1600" height="1300" alt="Kimi-chan: Fix path and permissions, restore matching-timestamp blobs_root—every image returns instantly!"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-117.57009345794393%"></li></ol>
-    <nav class="comic-neighbors" aria-label="Continue reading"><a rel="prev" href="/en/comics/397/"><small>Previous comic</small><strong>Explicit Master Key in Prod</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/en/comics/399/"><small>Next comic</small><strong>The 5-Step DR Restore Drill</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/513"><img src="/assets/comics/en/398.webp" width="1600" height="1222" alt="DeepSeek-chan: Login and text restored fine, but every image is blob: 404—is our backup corrupt?!"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/513"><img src="/assets/comics/en/398.webp" width="1600" height="1222" alt="Grok-chan: Check the restored S3 prefix for the attachment objects."
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/en/398.webp" width="1600" height="1222" alt="DeepSeek-chan: The installation marker is there, but the attachments are missing!"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-121.91780821917808%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/en/398.webp" width="1600" height="1222" alt="Kimi-chan: Verify access and restore the objects referenced by your database."
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-121.91780821917808%"></li></ol>
+    <nav class="comic-neighbors" aria-label="Continue reading"><a rel="prev" href="/en/comics/397/"><small>Previous comic</small><strong>Providing a Master Key</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/en/comics/399/"><small>Next comic</small><strong>The 5-Step DR Restore Drill</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">

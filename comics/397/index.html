@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>显式主密钥 · Grasp</title>
-  <meta name="description" content="生产或外部库必显式配GRASP_SECRETS_KEY！">
+  <meta name="description" content="所有部署都要提供固定的主密钥。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/397/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/397/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/397/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -54,11 +54,11 @@
     <header class="comic-reader-head"><div><p class="comic-issue">第 397 话</p><h1>显式主密钥</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/397.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/397.webp" download="397.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:769/535"><img src="/assets/comics/zh/397.webp" width="1600" height="1235" alt="DeepSeek娘：本地SQLite没配主密钥跑得欢，切production咋就翻脸罢工了？！"
-      style="width:208.06241872561768%;left:-4.161248374512354%;top:-20.560747663551403%"></li><li style="aspect-ratio:767/535"><img src="/assets/comics/zh/397.webp" width="1600" height="1235" alt="Kimi娘：非生产配SQLite会自动生成secrets.key，方便本地尝鲜！"
-      style="width:208.60495436766624%;left:-104.4328552803129%;top:-20.560747663551403%"></li><li style="aspect-ratio:769/502"><img src="/assets/comics/zh/397.webp" width="1600" height="1235" alt="DeepSeek娘：可一旦切production模式，或者换用MySQL和PostgreSQL呢？"
-      style="width:208.06241872561768%;left:-4.161248374512354%;top:-128.48605577689244%"></li><li style="aspect-ratio:767/502"><img src="/assets/comics/zh/397.webp" width="1600" height="1235" alt="Claude娘：必须显式配好主密钥，绝不让它随容器销毁丢失！"
-      style="width:208.60495436766624%;left:-104.4328552803129%;top:-128.48605577689244%"></li></ol>
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:769/535"><img src="/assets/comics/zh/397.webp" width="1600" height="1222" alt="DeepSeek娘：本地启动时，我怎么没填主密钥？"
+      style="width:208.06241872561768%;left:-4.161248374512354%;top:-20.560747663551403%"></li><li style="aspect-ratio:767/535"><img src="/assets/comics/zh/397.webp" width="1600" height="1222" alt="Kimi娘：start.sh 会生成主密钥，保存在 .env 里。"
+      style="width:208.60495436766624%;left:-104.4328552803129%;top:-20.560747663551403%"></li><li style="aspect-ratio:769/489"><img src="/assets/comics/zh/397.webp" width="1600" height="1222" alt="DeepSeek娘：如果手动部署或者增加控制器呢？"
+      style="width:208.06241872561768%;left:-4.161248374512354%;top:-131.90184049079755%"></li><li style="aspect-ratio:767/489"><img src="/assets/comics/zh/397.webp" width="1600" height="1222" alt="Claude娘：必须显式配好主密钥，绝不让它随容器销毁丢失！"
+      style="width:208.60495436766624%;left:-104.4328552803129%;top:-131.90184049079755%"></li></ol>
     <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/396/"><small>上一篇</small><strong>主密钥绝不换</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/398/"><small>下一篇</small><strong>恢复后图全裂</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>放通四条动脉 · Grasp</title>
-  <meta name="description" content="K8s网络策略只放四条最小动脉，安全可用兼得！">
+  <title>集群网络方向 · Grasp</title>
+  <meta name="description" content="部署前核对入口、集群 API 和沙箱出口。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/369/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/369/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/369/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -51,14 +51,14 @@
   </header>
   <main class="comic-reader" id="main">
     <nav class="comic-crumb" aria-label="概念漫画"><a href="/#comics">概念漫画</a><span aria-hidden="true">/</span><a href="/#comic-chapter-19">Kubernetes 与腾讯云 AGS</a></nav>
-    <header class="comic-reader-head"><div><p class="comic-issue">第 369 话</p><h1>放通四条动脉</h1></div>
+    <header class="comic-reader-head"><div><p class="comic-issue">第 369 话</p><h1>集群网络方向</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/369.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/369.webp" download="369.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/369.webp" width="1600" height="1223" alt="DeepSeek娘：集群上了全拒绝NetworkPolicy，该放通哪几条路？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/369.webp" width="1600" height="1223" alt="Gemini娘：只开四条！先放Ingress→Grasp和Grasp↔网关喵！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/369.webp" width="1600" height="1223" alt="DeepSeek娘：后两条肯定是管沙箱进出流量的吧？ Claude娘：一点不错，看后两条动脉！"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-121.6796875%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/369.webp" width="1600" height="1223" alt="Claude娘：网关到沙箱，沙箱到mcp_advertise及模型Git，四脉贯通！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-121.6796875%"></li></ol>
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/369.webp" width="1600" height="1222" alt="DeepSeek娘：集群默认拒绝所有流量，怎么配？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/369.webp" width="1600" height="1222" alt="Gemini娘：先让用户、Runner 和 Runtime 能访问 Grasp。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/zh/369.webp" width="1600" height="1222" alt="DeepSeek娘：Runner 还需要什么？ Claude娘：访问集群 API。"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-121.91780821917808%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/zh/369.webp" width="1600" height="1222" alt="Claude娘：检查沙箱的 DNS、MCP、模型与 Git 出口。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-121.91780821917808%"></li></ol>
     <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/368/"><small>上一篇</small><strong>入口代理指标</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/370/"><small>下一篇</small><strong>多副本高可用</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">

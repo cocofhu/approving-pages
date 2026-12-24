@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>一管多朵云 · Grasp</title>
-  <meta name="description" content="登记sandbox.gateways，一套界面管多云！">
+  <title>多个资源池 · Grasp</title>
+  <meta name="description" content="在 sandbox.runners 里登记资源池。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/317/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/317/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/317/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -51,15 +51,15 @@
   </header>
   <main class="comic-reader" id="main">
     <nav class="comic-crumb" aria-label="概念漫画"><a href="/#comics">概念漫画</a><span aria-hidden="true">/</span><a href="/?comicPage=2#comic-chapter-16">系统架构</a></nav>
-    <header class="comic-reader-head"><div><p class="comic-issue">第 317 话</p><h1>一管多朵云</h1></div>
+    <header class="comic-reader-head"><div><p class="comic-issue">第 317 话</p><h1>多个资源池</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/317.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/317.webp" download="317.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="DeepSeek娘：单个网关只能挂一种驱动，本地Docker和云端E2B咋兼得？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="GLM娘：多起几个网关实例，在sandbox.gateways里按名全登记就行！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="千问娘：一套界面同管多朵云，开发者根本不用切来切去！"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-121.91780821917808%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="GLM娘：网关各专一门，大脑海纳百川，一套平台通管八方算力！"
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="DeepSeek娘：想同时用 Docker 和 E2B，怎么配？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/513"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="GLM娘：为每种驱动各启动一个 Runner。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.44249512670565%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="千问娘：Grasp 怎么区分它们？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-121.91780821917808%"></li><li style="aspect-ratio:768/511"><img src="/assets/comics/zh/317.webp" width="1600" height="1222" alt="GLM娘：在 sandbox.runners 里给每个资源池独立的 ID 和密钥。"
       style="width:208.33333333333334%;left:-104.16666666666667%;top:-121.91780821917808%"></li></ol>
-    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/316/"><small>上一篇</small><strong>开了转发也要通回连</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/318/"><small>下一篇</small><strong>标签分派工位</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/316/"><small>上一篇</small><strong>单独检查 MCP</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/318/"><small>下一篇</small><strong>按配置分配资源</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">

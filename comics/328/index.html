@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>端口冲突排查 · Grasp</title>
-  <meta name="description" content="host占8080/8899，冲突用ss -tlnp查！">
+  <meta name="description" content="检查发布栈的网页和机器连接端口。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/328/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/328/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/328/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -54,12 +54,12 @@
     <header class="comic-reader-head"><div><p class="comic-issue">第 328 话</p><h1>端口冲突排查</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/328.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/328.webp" download="328.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/523"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="DeepSeek娘：新机子没装啥呀，咋一启动就报address already in use？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.032504780114724%"></li><li style="aspect-ratio:768/523"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="Kimi娘：发布栈默认走host网络，直接占宿主机8080和8899！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.032504780114724%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="DeepSeek娘：机器上进程一大堆，上哪儿找是谁占了坑？ Grok娘：别盲猜，上扫描枪！"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-123.6328125%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="Grok娘：敲一句ss -tlnp秒抓元凶，挪车或改端口十秒破案！"
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/523"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="DeepSeek娘：启动提示端口被占用了。"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.032504780114724%"></li><li style="aspect-ratio:768/523"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="Kimi娘：默认网页端口是 8080，机器连接端口是 18443。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.032504780114724%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="DeepSeek娘：怎么找占用者？ Grok娘：先在宿主机检查。"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-123.6328125%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/328.webp" width="1600" height="1233" alt="Grok娘：运行 ss -tlnp，核对监听端口和进程。"
       style="width:208.33333333333334%;left:-104.16666666666667%;top:-123.6328125%"></li></ol>
-    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/327/"><small>上一篇</small><strong>双健康检查才算真活</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/329/"><small>下一篇</small><strong>宿主机权限</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/327/"><small>上一篇</small><strong>部署就绪检查</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/329/"><small>下一篇</small><strong>宿主机权限</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">

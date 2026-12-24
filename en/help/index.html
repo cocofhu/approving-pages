@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Grasp Help Center</title>
-  <meta name="description" content="Deploy the self-hosted control plane and sandbox gateways, configure coding tools and workflows, and troubleshoot runtime issues.">
+  <meta name="description" content="Deploy the self-hosted control plane and sandbox gateways, configure coding tools and workspaces, and troubleshoot runtime issues.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="conversation" href="/en/#conversation">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
         <a href="/en/help/" aria-current="true">Help Center</a>
@@ -54,7 +54,7 @@
         <div class="help-hero__inner">
           <div class="help-hero__copy">
             <h1>Grasp Help Center</h1>
-            <p>Deploy the self-hosted control plane and sandbox gateways, configure coding tools and workflows, and troubleshoot runtime issues.</p>
+            <p>Deploy the self-hosted control plane and sandbox gateways, configure coding tools and workspaces, and troubleshoot runtime issues.</p>
             <button type="button" class="search-trigger search-trigger--hero" data-search-open>
     <span class="search-icon" aria-hidden="true"></span>
     <span>Find a feature, setting, or error</span>
@@ -110,28 +110,28 @@
             <p>Install Grasp with Docker Compose and create the first administrator.</p>
           </a></li><li><a class="help-card" href="/en/guide/first-run/">
             <h3>First run</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Add credentials, create a model group, bind agents, and verify Solo or the default workflow.</p>
+            <p>Add credentials, create a model group, bind agents, and verify Conversation or the default workspace.</p>
           </a></li><li><a class="help-card" href="/en/guide/concepts/">
             <h3>Core concepts</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Understand agents, model groups, workflows, sandboxes, workspace diffs, and @ references.</p>
+            <p>Learn how projects, workspaces, conversations and tool permissions fit together.</p>
           </a></li><li><a class="help-card" href="/en/guide/architecture/">
             <h3>Architecture</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>What the control plane, sandbox gateway, sandboxes and browser each do, and how data moves between them.</p>
+            <p>How the browser, Grasp server, Runner and project Runtime communicate.</p>
           </a></li><li><a class="help-card" href="/en/guide/modules/">
             <h3>Module architecture</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Responsibilities and dependency direction of the web front end, each server layer, sandbox-gateway and the in-sandbox backend, module by module.</p>
           </a></li></ul>
         </section><section class="help-group" aria-labelledby="use">
           <h2 id="use"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Use Grasp</h2>
-          <ul class="help-group__items"><li><a class="help-card" href="/en/guide/solo/">
-            <h3>Solo sessions</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          <ul class="help-group__items"><li><a class="help-card" href="/en/guide/conversations/">
+            <h3>Conversations</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Open a persistent sandbox session, switch models or tools, inspect previews, and resume stopped environments.</p>
-          </a></li><li><a class="help-card" href="/en/guide/workflows/">
-            <h3>Workflows</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Connect agents on the canvas, clarify the task in a run session, and check the results after each review.</p>
+          </a></li><li><a class="help-card" href="/en/guide/workspaces/">
+            <h3>Projects and workspaces</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Choose a shared directory or separate Git worktrees, prepare several repositories, recover from setup errors and review each merge.</p>
           </a></li><li><a class="help-card" href="/en/help/api/">
-            <h3>Workflow API</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Create API keys for a published workflow, then start runs, check status, download artifacts, and cancel runs from external systems.</p>
+            <h3>Chat API</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Prepare workspaces, track handoffs, verify message delivery and inspect Git changes in the Grasp client.</p>
           </a></li><li><a class="help-card" href="/en/help/agents-models/">
             <h3>Model groups and agents</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Understand how accounts, coding tools, model groups, and agents fit together, and verify which model a turn used.</p>
@@ -140,19 +140,19 @@
             <p>Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, and import or export agents and teams.</p>
           </a></li><li><a class="help-card" href="/en/help/grasp-tool/">
             <h3>Built-in MCP tools</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Find the artifact, conversation, preview, and workflow tools provided by grasp-tool in workflows and Solo.</p>
+            <p>Grant workspace creation, task handoff, artifacts, questions and preview registration separately.</p>
           </a></li><li><a class="help-card" href="/en/help/repositories/">
             <h3>Repositories and Git access</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Register repositories, configure private clone and push access, and verify branches and commit identity.</p>
           </a></li><li><a class="help-card" href="/en/help/preview/">
             <h3>App preview and annotation</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>How an agent registers a preview, and how you pick elements to send feedback, let the agent operate the page, compare Live candidates, and share with guests.</p>
+            <p>Register a preview for one chat, open an app and point to an element when sending feedback.</p>
           </a></li><li><a class="help-card" href="/en/help/settings/">
             <h3>General settings</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Look up the defaults, scope, effective timing, and verification method for each field in General settings.</p>
           </a></li><li><a class="help-card" href="/en/help/tracking/">
             <h3>Tracking and audit</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Follow active work on the run board, check notifications and artifacts, analyze tokens and cost by model, and query or export the audit log.</p>
+            <p>Find recent chats and files, check reported tokens and estimated costs, and review audit records.</p>
           </a></li><li><a class="help-card" href="/en/help/local-ide/">
             <h3>Local IDE</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Enable the SSH gateway, register a public key, and connect from a desktop IDE or terminal.</p>
@@ -164,7 +164,7 @@
             <p>Choose Docker, Kubernetes, or E2B, and understand where settings live, which value takes precedence, and when changes take effect.</p>
           </a></li><li><a class="help-card" href="/en/help/storage/">
             <h3>Storage and backups</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Choose SQLite, MySQL, or PostgreSQL, configure attachment storage and S3 workspace backups, and plan consistent backup and restore procedures.</p>
+            <p>Configure the database, S3 and deployment keys and restore a complete installation.</p>
           </a></li><li><a class="help-card" href="/en/help/security/">
             <h3>Accounts and security</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Configure login accounts and admins, deployment mode, browser and sandbox addresses, page embedding, and the security boundary of preview and share links.</p>
@@ -176,22 +176,22 @@
             <p>Deploy Grasp and the Kubernetes sandbox gateway in a cluster with sandboxes isolated in a dedicated namespace, covering RBAC, secrets, ingress, networking, and verification.</p>
           </a></li><li><a class="help-card" href="/en/help/deploy-e2b/">
             <h3>E2B deployment</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Build an E2B template from a pinned image, deploy the E2B sandbox gateway alongside Grasp, configure internal egress, pause and resume, and verify the stack. Also covers Tencent Cloud Agent Sandbox.</p>
+            <p>Build a pinned E2B template, connect Runner and Runtime to Grasp, configure internal network access and verify pause and resume.</p>
           </a></li><li><a class="help-card" href="/en/help/deploy-ags/">
             <h3>Tencent Cloud AGS</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Deploy and run Grasp sandboxes on Tencent Cloud Agent Sandbox (AGS)—prepare the registry and IAM permissions, publish a sandbox tool, configure the E2B gateway, and verify or troubleshoot the stack.</p>
           </a></li><li><a class="help-card" href="/en/help/deploy-cloud/">
             <h3>Public cloud sandboxes</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Integrate cloud vendor sandboxes via an E2B-compatible service or a custom adapter gateway, covering the minimum gateway contract, runtime bootstrap, v2 data channel, and named gateways.</p>
+            <p>Connect a cloud sandbox provider using an E2B-compatible service or a Runner driver, then verify Runtime connectivity.</p>
           </a></li><li><a class="help-card" href="/en/help/configuration-reference/">
             <h3>Configuration index</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Find Grasp environment variables, YAML keys, defaults, and what each setting controls.</p>
           </a></li><li><a class="help-card" href="/en/help/gateway/">
-            <h3>Gateway and previews</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Configure gateway transport, backend drivers, and preview exposure policies, and diagnose sandbox startup issues.</p>
+            <h3>Runner and previews</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Configure Runner pools, backend drivers, and preview exposure policies, and diagnose sandbox startup issues.</p>
           </a></li><li><a class="help-card" href="/en/help/gateway-reference/">
-            <h3>Gateway options</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Look up defaults and effects for sandbox gateway, Docker, Kubernetes, E2B, and sandbox runtime settings.</p>
+            <h3>Runner options</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Look up defaults and effects for Runner, Docker, Kubernetes, E2B, and sandbox runtime settings.</p>
           </a></li><li><a class="help-card" href="/en/help/sandbox-lifecycle/">
             <h3>Sandbox lifecycle</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Compare idle reclaim, stop, restore, capacity, and cleanup behavior across Docker, Kubernetes, and E2B backends.</p>

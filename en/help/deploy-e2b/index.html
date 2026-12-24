@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Deploy with E2B · Grasp</title>
-  <meta name="description" content="Build an E2B template from a pinned image, deploy the E2B sandbox gateway alongside Grasp, configure internal egress, pause and resume, and verify the stack. Also covers Tencent Cloud Agent Sandbox.">
+  <meta name="description" content="Build a pinned E2B template, connect Runner and Runtime to Grasp, configure internal network access and verify pause and resume.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/deploy-e2b/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-e2b/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-e2b/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="conversation" href="/en/#conversation">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
         <a href="/en/help/" aria-current="true">Help Center</a>
@@ -55,10 +55,10 @@
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/" aria-current="page">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/" aria-current="page">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -69,27 +69,26 @@
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/" aria-current="page">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/" aria-current="page">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
-      <header class="doc-title"><h1>Deploy with E2B</h1><p>Build an E2B template from a pinned image, deploy the E2B sandbox gateway alongside Grasp, configure internal egress, pause and resume, and verify the stack. Also covers Tencent Cloud Agent Sandbox.</p></header>
+      <header class="doc-title"><h1>Deploy with E2B</h1><p>Build a pinned E2B template, connect Runner and Runtime to Grasp, configure internal network access and verify pause and resume.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#boundary">Deployment boundary</a></li><li class="outline-level-2"><a href="#template">1. Build a template from a pinned image</a></li><li class="outline-level-2"><a href="#start">2. Configure and start</a></li><li class="outline-level-2"><a href="#internal-network">3. Internal network access</a></li><li class="outline-level-2"><a href="#lifecycle">4. Pause, resume, and reclaim</a></li><li class="outline-level-2"><a href="#verify">5. Verify the deployment</a></li><li class="outline-level-2"><a href="#ags">Tencent Cloud Agent Sandbox (AGS)</a></li></ul></details>
-      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-e2b-en.mp4" poster="/assets/help/video/deploy-e2b-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: the gateway YAML points at E2B and lists templates by name. A template is built from an @sha256-pinned image, a temporary probe guest checks dependencies and space, and compose.e2b.yaml starts the stack. Grasp and the gateway share host networking and guest ports become host loopback ports. Finally create, pause and resume, and every connection are checked." title="Animation: the gateway YAML points at E2B and lists templates by name. A template is built from an @sha256-pinned image, a temporary probe guest checks dependencies and space, and compose.e2b.yaml starts the stack. Grasp and the gateway share host networking and guest ports become host loopback ports. Finally create, pause and resume, and every connection are checked."></video></p>
-<p>The E2B driver connects to E2B Cloud, self-hosted E2B / Embed, and Tencent Cloud Agent Sandbox (AGS; see <a href="/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a>). Unlike Docker and Kubernetes, E2B sandboxes can <strong>pause and resume with memory intact</strong>, and automatic idle reclaim applies exclusively to E2B. Full end-to-end verification targets self-hosted E2B / Embed; run the same product checks below when connecting to E2B Cloud.</p>
+      <article class="doc-content"><p>The E2B driver supports E2B Cloud, self-hosted E2B / Embed, and <a href="/en/help/deploy-ags/">Tencent Cloud Agent Sandbox</a>. E2B can pause and resume sandboxes with their memory intact. Automatic idle reclaim applies only to E2B. Verify the complete workflow on your target provider.</p>
 <h2 id="boundary">Deployment boundary</h2>
 <ul>
 <li>A Linux amd64 host matching the template architecture.</li>
-<li>Grasp and the sandbox gateway <strong>must share host networking on the same machine</strong> (<code>network_mode: host</code>). The gateway forwards each guest's SSH, session, IDE, CDP, noVNC, and app ports onto host <code>127.0.0.1</code> ports, so they cannot be split across hosts.</li>
-<li>The E2B API key and guest access credentials stay strictly inside the gateway; browsers reach previews only through Grasp's <code>/preview/...</code> proxy.</li>
-<li>The guest callback endpoint into Grasp must forward only <code>/mcp/</code>, <code>/sandbox-inject/</code>, and <code>GET /embed-api/origin/&lt;runID&gt;</code>—never <code>/api/</code> or the web UI. Configure user-facing and callback addresses separately.</li>
-<li>Keep the gateway control plane on loopback only; never expose E2B admin ports, relays, CDP, or dynamic ports to the internet.</li>
+<li>This Compose example uses host networking. Server and Runner can run on separate hosts. Runner and every guest need HTTPS access to each origin in <code>GRASP_RUNNER_SERVERS</code>.</li>
+<li>Forward WebSocket upgrades for <code>/_grasp/runner</code> and <code>/_grasp/runtime</code> to Server <strong>before</strong> it reports ready. Preserve authorization and identity headers. Runner manages lifecycle operations. The guest Runtime carries SSH, IDE, session and preview traffic.</li>
+<li>Keep E2B credentials on Runner. Clients connect through Grasp. Runner needs no inbound port, and guests need no published ports.</li>
+<li>Configure <code>GRASP_MCP_ADVERTISE</code> for guest callbacks. Allow only <code>/mcp/</code>, <code>/sandbox-inject/</code> and <code>GET /embed-api/origin/&lt;sessionId&gt;</code> on the dedicated callback host. Keep the web UI on <code>GRASP_PUBLIC_ADVERTISE</code>.</li>
 </ul>
 <h2 id="template">1. Build a template from a pinned image</h2>
 <p>Build templates from the Grasp environment OCI image pinned by <code>@sha256:</code> digest. The template bundles only system packages, agent CLIs, SSH, code-server, Chromium, and the bootstrap script; Grasp sends its runtime logic at sandbox creation, so runtime updates do not require rebuilding templates.</p>
@@ -123,7 +122,7 @@
 </tr>
 <tr>
 <td><code>--name</code></td>
-<td>Template key inside the gateway YAML, also used as <code>profile</code> in Grasp named connections</td>
+<td>Template key inside the gateway YAML, also used as <code>profile</code> in <code>sandbox.runners[]</code></td>
 </tr>
 <tr>
 <td><code>--minimum-workspace-gib</code></td>
@@ -132,7 +131,7 @@
 </tbody>
 </table></div>
 <p>After building, the script launches a <strong>probe guest</strong> from the returned <code>templateID</code> with public ingress/egress disabled and a 300-second expiry. It validates CPU, memory, bootstrap digest, <code>IMAGE_LEVEL</code>, every agent CLI, and actual free space before deleting the guest. A passing result emits a ready-to-copy <code>gatewayTemplates</code> block; pass <code>--dry-run</code> to validate arguments only.</p>
-<p>For desktop sandboxes, build a second template from the desktop image digest with <code>--desktop</code> (at least <code>4</code> CPU, <code>8192</code> MiB RAM, <code>30</code> GiB free space), and reference it via <code>profile: desktop</code> in a named connection.</p>
+<p>For desktop sandboxes, build a second template from the desktop image digest with <code>--desktop</code> (at least <code>4</code> CPU, <code>8192</code> MiB RAM, <code>30</code> GiB free space), and reference it via <code>profile: desktop</code> in <code>sandbox.runners[]</code>.</p>
 <p>Tencent Cloud Agent Sandbox (AGS) skips this template build and publishes sandbox tools instead; see <a href="/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a>.</p>
 <h2 id="start">2. Configure and start</h2>
 <p>Copy <code>gatewayTemplates</code> under <code>e2b.templates</code> in the gateway YAML:</p>
@@ -179,19 +178,29 @@ e2b:
 <pre><code class="language-dotenv">GRASP_CONFIG=/absolute/private/grasp.yaml
 E2B_GATEWAY_CONFIG=/absolute/private/gateway.e2b.yaml
 E2B_API_KEY=replace-with-provider-key
-SANDBOX_GATEWAY_API_KEY=replace-with-shared-gateway-key
+GRASP_RUNNER_SECRET=replace-with-random-32-byte-secret
+GRASP_RUNNER_SERVERS=https://grasp.example.com
+GRASP_STORAGE_S3_BUCKET=grasp
+GRASP_STORAGE_S3_ACCESS_KEY_ID=REPLACE_WITH_ACCESS_KEY
+GRASP_STORAGE_S3_SECRET_ACCESS_KEY=REPLACE_WITH_SECRET_KEY
+GRASP_STORAGE_S3_REGION=us-east-1
+GRASP_SSH_SECRETS_DIR=/absolute/private/ssh
 GRASP_SECRETS_KEY=replace-with-stable-encryption-key
 GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
-GRASP_MCP_ADVERTISE=https://grasp.example.com
+GRASP_MCP_ADVERTISE=https://grasp-callback.example.com
 </code></pre>
-<p>Keep the two keys distinct: <code>E2B_API_KEY</code> authenticates the gateway to E2B, whereas <code>SANDBOX_GATEWAY_API_KEY</code> is shared between Grasp and the gateway.</p>
-<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml config --quiet
-docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml up -d --build
+<p>Create the S3 bucket first. Mount the SSH private keys named <code>sandbox</code> and <code>gateway</code> from <code>GRASP_SSH_SECRETS_DIR</code>. Every controller must use the same keys.</p>
+<p>Keep the two keys distinct: <code>E2B_API_KEY</code> authenticates the gateway to E2B, whereas <code>GRASP_RUNNER_SECRET</code> is shared between Grasp and the gateway.</p>
+<p>Compose creates the two databases on the <code>e2b-postgres</code> volume. Back up both databases and keep <code>postgres.env</code> private.</p>
+<pre><code class="language-bash">bash deploy/postgres/credentials.sh /absolute/private/postgres.env
+docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml config --quiet
+docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml up -d --build
+docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml exec -T runner /usr/local/bin/sandbox-gateway -healthcheck
 </code></pre>
 <p>Once Grasp is ready, issue an installation code using the same env file and create the initial admin on the web login page:</p>
-<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
+<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
 </code></pre>
-<p>A fresh deployment expects empty volumes; the gateway tracks E2B resource ownership in its own database. By default the gateway listens on <code>127.0.0.1:8899</code> and Grasp listens on <code>8080</code>.</p>
+<p>The health probe checks the Runner connection. Verify Runtime access separately by creating a project and opening its terminal.</p>
 <h2 id="internal-network">3. Internal network access</h2>
 <p>Guest egress rules are enforced independently of the host: host reachability to internal Git, model endpoints, or Grasp callbacks does not grant guest access. E2B blocks <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, and <code>192.168.0.0/16</code> by default.</p>
 <p>On supported self-hosted versions, configure allowlist exceptions in the <strong>E2B orchestrator process environment</strong> (not in gateway YAML, Grasp config, or guest env):</p>
@@ -209,9 +218,9 @@ docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml up
 <h2 id="lifecycle">4. Pause, resume, and reclaim</h2>
 <ul>
 <li>Idle reclaim and manual <strong>Stop environment</strong> follow the same save path; <code>sandbox.idle_ttl_minutes</code> (default <code>360</code>) applies only to E2B.</li>
-<li>With <code>solo_backup.keep: 1</code>, native memory pause is used and resume reconnects to the original guest; with <code>keep &gt; 1</code>, named memory snapshots are created and the latest <code>N</code> are retained.</li>
+<li>With <code>sandbox_backup.keep: 1</code>, native memory pause is used and resume reconnects to the original guest; with <code>keep &gt; 1</code>, named memory snapshots are created and the latest <code>N</code> are retained.</li>
 <li>Ten minutes after a model turn finishes, Grasp drops guest page cache and compacts memory to return free blocks to the host without stopping the guest.</li>
-<li>Memory snapshots do not preserve open sockets: terminals, model requests, and agent control channels reconnect automatically after resume.</li>
+<li>After resume, Runtime reconnects to Server. Reopen interrupted terminals or previews. Check the conversation before retrying a request.</li>
 <li>The gateway data volume stores guest resume credentials (mode <code>0700</code> directory, <code>0600</code> files). Back it up alongside secrets and never remove it with <code>docker compose down -v</code>.</li>
 </ul>
 <p>See <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a> for complete behavior.</p>

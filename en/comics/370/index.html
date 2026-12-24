@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Multi-Replica High Availability · Grasp</title>
-  <meta name="description" content="HA needs 3 shared pillars: external DB, shared blobs_root, and shared SSH host key!">
+  <meta name="description" content="Replicas share a network database, S3 storage and deployment keys.">
   <link rel="canonical" href="https://www.approving-ai.com/en/comics/370/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/370/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/370/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="conversation" href="/en/#conversation">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" data-section="deploy" href="/en/#deploy">Deploy</a>
         <a href="/en/help/">Help Center</a>
@@ -54,12 +54,12 @@
     <header class="comic-reader-head"><div><p class="comic-issue">Episode 370</p><h1>Multi-Replica High Availability</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/en/370.webp">View original <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/en/370.webp" download="370.webp">Download comic <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/544"><img src="/assets/comics/en/370.webp" width="1600" height="1289" alt="DeepSeek-chan: I bumped replicas to 3 for HA—why did all three pods crash on SQLite?!"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.220588235294116%"></li><li style="aspect-ratio:768/544"><img src="/assets/comics/en/370.webp" width="1600" height="1289" alt="Grok-chan: Single-file SQLite can't survive three writers at once! You scaled without shared state!"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.220588235294116%"></li><li style="aspect-ratio:768/499"><img src="/assets/comics/en/370.webp" width="1600" height="1289" alt="DeepSeek-chan: My bad! Which three shared foundations have to be ready before scaling replicas?"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-131.06212424849699%"></li><li style="aspect-ratio:768/499"><img src="/assets/comics/en/370.webp" width="1600" height="1289" alt="Kimi-chan: Switch to an external DB, share blobs_root, and share host_key_path—then scale cleanly!"
+    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/544"><img src="/assets/comics/en/370.webp" width="1600" height="1241" alt="DeepSeek-chan: I scaled to three pods. Why can only one of them read attachments?"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.220588235294116%"></li><li style="aspect-ratio:768/544"><img src="/assets/comics/en/370.webp" width="1600" height="1241" alt="Grok-chan: Check that all three pods use the same database and S3 prefix."
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.220588235294116%"></li><li style="aspect-ratio:768/499"><img src="/assets/comics/en/370.webp" width="1600" height="1241" alt="DeepSeek-chan: My bad! Which three shared foundations have to be ready before scaling replicas?"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-131.06212424849699%"></li><li style="aspect-ratio:768/499"><img src="/assets/comics/en/370.webp" width="1600" height="1241" alt="Kimi-chan: Use the same network database, S3 prefix and deployment keys on every replica!"
       style="width:208.33333333333334%;left:-104.16666666666667%;top:-131.06212424849699%"></li></ol>
-    <nav class="comic-neighbors" aria-label="Continue reading"><a rel="prev" href="/en/comics/369/"><small>Previous comic</small><strong>Open Just 4 Network Arteries</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/en/comics/371/"><small>Next comic</small><strong>Explaining Privileged Containers</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <nav class="comic-neighbors" aria-label="Continue reading"><a rel="prev" href="/en/comics/369/"><small>Previous comic</small><strong>Cluster traffic</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/en/comics/371/"><small>Next comic</small><strong>Explaining Privileged Containers</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">

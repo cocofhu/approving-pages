@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Least-Privilege K8s RBAC · Grasp</title>
-  <meta name="description" content="Never grant cluster-admin—scope gateway to minimal RoleBinding inside grasp-sandboxes!">
+  <meta name="description" content="Never grant cluster-admin—scope Runner to minimal RoleBinding inside grasp-sandboxes!">
   <link rel="canonical" href="https://www.approving-ai.com/en/comics/363/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/363/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/363/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="conversation" href="/en/#conversation">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" data-section="deploy" href="/en/#deploy">Deploy</a>
         <a href="/en/help/">Help Center</a>
@@ -54,9 +54,9 @@
     <header class="comic-reader-head"><div><p class="comic-issue">Episode 363</p><h1>Least-Privilege K8s RBAC</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/en/363.webp">View original <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/en/363.webp" download="363.webp">Download comic <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/512"><img src="/assets/comics/en/363.webp" width="1600" height="1420" alt="DeepSeek-chan: RBAC is driving me bald—can't I just bind cluster-admin to gateway once?"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/en/363.webp" width="1600" height="1420" alt="Claude-chan: Never hand out nuclear keys! If gateway gets compromised, the whole cluster falls!"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/662"><img src="/assets/comics/en/363.webp" width="1600" height="1420" alt="DeepSeek-chan: Okay, okay! What minimal permissions does gateway actually need? Grok-chan: Write the tight least-privilege set!"
+    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/512"><img src="/assets/comics/en/363.webp" width="1600" height="1420" alt="DeepSeek-chan: RBAC is driving me bald—can't I just bind cluster-admin to Runner once?"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/en/363.webp" width="1600" height="1420" alt="Claude-chan: Never hand out nuclear keys! If Runner gets compromised, the whole cluster falls!"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/662"><img src="/assets/comics/en/363.webp" width="1600" height="1420" alt="DeepSeek-chan: Okay, okay! What minimal permissions does Runner actually need? Grok-chan: Write the tight least-privilege set!"
       style="width:208.33333333333334%;left:-4.166666666666667%;top:-93.95770392749245%"></li><li style="aspect-ratio:768/662"><img src="/assets/comics/en/363.webp" width="1600" height="1420" alt="Claude-chan: Bind a minimal RoleBinding inside grasp-sandboxes for just Pod, Deployment, Service, PVC!"
       style="width:208.33333333333334%;left:-104.16666666666667%;top:-93.95770392749245%"></li></ol>
     <nav class="comic-neighbors" aria-label="Continue reading"><a rel="prev" href="/en/comics/362/"><small>Previous comic</small><strong>Why Split Into 2 Namespaces</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/en/comics/364/"><small>Next comic</small><strong>Keep Pull Secrets Local</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>

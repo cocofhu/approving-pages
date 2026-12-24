@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Grasp 核心概念</title>
-  <meta name="description" content="理解 Agent、模型组、工作流、沙箱、工作区改动与 @ 引用的关系。">
+  <meta name="description" content="了解项目、工作区、会话归属以及共享文件和工具授权。">
   <link rel="canonical" href="https://www.approving-ai.com/guide/concepts/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/concepts/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/concepts/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" href="/help/configuration/">配置</a>
         <a href="/help/" aria-current="true">帮助中心</a>
@@ -55,10 +55,10 @@
     <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/" aria-current="page">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -69,57 +69,55 @@
     <ul><li><a href="/guide/quick-start/">快速开始</a></li><li><a href="/guide/first-run/">首次运行</a></li><li><a href="/guide/concepts/" aria-current="page">核心概念</a></li><li><a href="/guide/architecture/">系统架构</a></li><li><a href="/guide/modules/">模块架构</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>使用 Grasp</h2>
-    <ul><li><a href="/guide/solo/">Solo 会话</a></li><li><a href="/guide/workflows/">工作流</a></li><li><a href="/help/api/">工作流 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
+    <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">网关与预览</a></li><li><a href="/help/gateway-reference/">网关参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#start">开始使用</a></nav>
-      <header class="doc-title"><h1>Grasp 核心概念</h1><p>理解 Agent、模型组、工作流、沙箱、工作区改动与 @ 引用的关系。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#agents">Agent 与模型组</a></li><li class="outline-level-2"><a href="#workflows">工作流与运行</a></li><li class="outline-level-2"><a href="#sandboxes">Solo 与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></details>
-      <article class="doc-content"><h2 id="agents">Agent 与模型组</h2>
-<p>Agent 负责定义具体任务的系统指令、能力边界与可用工具；模型组则决定实际执行的编码工具、授权凭据与上游模型。一个 Agent 可以绑定多个模型组，也可以继承工作区默认配置；Git 授权则在仓库记录中独立维护。详见<a href="/help/agents-models/">模型组与智能体</a>。</p>
-<h2 id="workflows">工作流与运行</h2>
-<p>发布工作流后，即可按该版本启动运行。画布用成功和回退连线连接输入、Agent 与输出节点。每次运行使用一个会话和一个沙箱。你可以在对话中澄清需求、查看产物，在画布上跟踪进度和回退修复的过程。</p>
-<h2 id="sandboxes">Solo 与沙箱</h2>
-<p>Solo 是面向探索、排错与单次任务的持久化会话模式。Solo 与工作流均运行在 <code>sandbox-gateway</code> 调度的隔离沙箱中，每个沙箱提供独立工作目录、终端以及可选的浏览器 IDE 与<a href="/help/preview/">应用预览</a>。镜像或模板规格由沙箱网关决定，Grasp 负责在会话和运行需要时申请、复用或释放环境。详见 <a href="/guide/solo/">Solo 会话</a>与<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
+      <header class="doc-title"><h1>Grasp 核心概念</h1><p>了解项目、工作区、会话归属以及共享文件和工具授权。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#agents">助手与模型组</a></li><li class="outline-level-2"><a href="#projects">项目与工作区</a></li><li class="outline-level-2"><a href="#sandboxes">会话与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></details>
+      <article class="doc-content"><h2 id="agents">助手与模型组</h2>
+<p>助手定义编码工具、可用模型组、明确配置的规则和工具授权。每个会话保存自己的模型选择、消息和用量。改变一位助手的会话设置不会改变其他会话。</p>
+<h2 id="projects">项目与工作区</h2>
+<p><strong>项目</strong>归当前账号所有。新账号的项目列表为空。项目的基础目录保存选定的仓库，供各个任务创建工作区。也可以不配置仓库。</p>
+<p><strong>仓库</strong>保存 Git 地址、默认分支、提交身份和可选的访问凭据引用。一个项目可以使用多个仓库，也可以不选仓库直接聊天。</p>
+<p><strong>任务</strong>从「新需求」的第一条消息开始。侧栏按任务归类会话。每个任务都有自己的默认<strong>工作区</strong>，它决定助手启动时所在的目录。任务内新建会话默认共享文件。选择「独立工作区」会复制当时的文件，之后分别编辑。使用副本的会话仍列在原任务下。</p>
+<h2 id="sandboxes">会话与沙箱</h2>
+<p>同一项目的会话共用一个活动沙箱。不同会话有独立的聊天进程和工具令牌。工作目录只决定起点。文件系统和工具链共享，因此只把互相信任的任务放进同一项目。</p>
 <h3 id="desktop-clipboard">远程桌面粘贴</h3>
 <p>接管沙箱的「浏览器」或「电脑」视图后，点击远端输入框并按 <code>Ctrl+V</code>（macOS 为 <code>⌘V</code>）即可粘贴本机纯文本，单次上限 128 KiB。在画面保持焦点期间，如果刚使用快捷键在沙箱内执行过复制/剪切，或在工具栏点击了「放入沙箱剪贴板」，粘贴快捷键会优先使用沙箱剪贴板；焦点移出画面后重新优先读取本机剪贴板。若本机剪贴板为空，则自动尝试粘贴沙箱剪贴板内容。</p>
 <p>此外，也可以打开工具栏的「剪贴板」弹窗输入或粘贴文本，再点击「粘贴到当前窗口」。在桌面沙箱终端中粘贴时，请先勾选「终端粘贴（Ctrl+Shift+V）」。在终端使用 <code>Ctrl+C</code> 中断命令后，依然可以直接从本机粘贴。</p>
 <h2 id="workspace-changes">查看工作区改动</h2>
-<p><video class="doc-motion" src="/assets/help/video/changes-zh.mp4" poster="/assets/help/video/changes-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：在 Solo 右上角打开「更改」按仓库查看分支和增删，点进文件看语法高亮的差异，用「本轮改动」只看最近一轮，并切换到归档的工作区。" title="动画：在 Solo 右上角打开「更改」按仓库查看分支和增删，点进文件看语法高亮的差异，用「本轮改动」只看最近一轮，并切换到归档的工作区。"></video></p>
-<p>在 Solo 会话或工作流运行详情右上角打开「更改」，可按仓库查看当前分支与累计增删行数，点击仓库即可查看逐文件差异。累计改动以首次检出状态为基准，即使 Agent 已经执行提交，相关变更仍会保留在统计中；工作流释放沙箱后，仍可查阅最近归档的工作区快照。存在多个工作区时，可在文件统计旁通过「工作区」切换视图，文件列表与增删统计随之更新。</p>
-<p>输入框上方的「本轮改动」用于对比最近一轮开始前后的文件变化。对于可识别的代码文件，差异视图提供语法高亮与增删标记；同时支持源码只读预览、Markdown 渲染预览，以及已删除文件的删除前内容查看。</p>
+<p>在「更改」中按仓库核对当前分支、差异和未跟踪文件。同一工作区的改动可能来自多位助手和终端操作。并发编辑同一文件可能互相覆盖。要分开编辑代码，请<a href="/guide/workspaces/">新建工作区</a>。如果还需要隔离运行环境，请新建项目。</p>
 <h2 id="references">对话中的 @ 引用</h2>
-<p><video class="doc-motion" src="/assets/help/video/references-zh.mp4" poster="/assets/help/video/references-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：在 Solo 输入框输入 @ 选择类型，用 #128 引用 GitHub issue，再加上会话和产物，发送后 Agent 用 read_reference 和 gh 读取，内容固定在本轮开始时的快照。" title="动画：在 Solo 输入框输入 @ 选择类型，用 #128 引用 GitHub issue，再加上会话和产物，发送后 Agent 用 read_reference 和 gh 读取，内容固定在本轮开始时的快照。"></video></p>
-<p>在 Solo 输入框（包括首页发起新会话的输入框）中输入 <code>@</code> 搜索，或点击「+」选择引用类型，即可将外部上下文带入本轮对话：</p>
+<p><video class="doc-motion" src="/assets/help/video/references-zh.mp4" poster="/assets/help/video/references-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：在对话输入框输入 @ 选择类型，用 #128 引用 GitHub issue，再加上会话和产物，发送后 Agent 用 read_reference 和 gh 读取，内容固定在本轮开始时的快照。" title="动画：在对话输入框输入 @ 选择类型，用 #128 引用 GitHub issue，再加上会话和产物，发送后 Agent 用 read_reference 和 gh 读取，内容固定在本轮开始时的快照。"></video></p>
+<p>在对话输入框（包括首页发起新会话的输入框）中输入 <code>@</code> 搜索，或点击「+」选择引用类型，即可将外部上下文带入本轮对话：</p>
 <ul>
-<li><strong>个人 Solo 会话</strong>：按标题搜索，已关闭会话同样可选。发送后 Agent 会先收到被引用会话的用户需求摘要；如需完整记录，Agent 通过 <code>grasp-tool</code> 的 <code>read_reference</code> 工具分页读取。内容锁定在本轮开始时的快照，后续新增消息不会混入。</li>
+<li><strong>个人 会话</strong>：按标题搜索，已关闭会话同样可选。发送后 Agent 会先收到被引用会话的用户需求摘要；如需完整记录，Agent 通过 <code>grasp-tool</code> 的 <code>read_reference</code> 工具分页读取。内容锁定在本轮开始时的快照，后续新增消息不会混入。</li>
 <li><strong>GitHub Issue / PR</strong>：在当前会话挂载的 GitHub 仓库中搜索（首页启动时按已选仓库搜索），也可直接输入 <code>#编号</code> 或粘贴链接。平台使用沙箱同款 Git 凭据校验访问权限，Agent 在沙箱内通过 <code>gh</code> 读取最新正文、评论与代码差异。</li>
 <li><strong>GitHub Discussion</strong>：支持按关键词或编号搜索（仓库凭据需具备读取讨论的权限），也可直接粘贴链接。公开讨论页面可免登录读取正文、采纳答案与可见回复；私有讨论则使用目标仓库凭据，按评论与楼中回复分页读取。</li>
 <li><strong>工作区产物</strong>支持按文件名搜索。发送消息后，点击消息中的产物标签即可在当前页预览或下载文件。预览、下载和 Agent 通过 <code>read_reference</code> 读取的内容都使用发送时锁定的版本。</li>
 </ul>
 <p>键盘操作支持 <code>↑</code> / <code>↓</code> 选择、<code>Enter</code> 确认、<code>Tab</code> 切换分类、<code>Esc</code> 关闭；移动端可直接点击「讨论」或「产物」后继续输入关键词筛选。未高亮候选项时按 <code>Enter</code> 正常发送消息。</p>
-<p>桌面端还支持直接拖拽引用：可从侧边栏或会话列表拖入会话、从消息文件卡片或产物列表拖入产物，也可拖动已发送消息上的引用标签。引用会插入到当前光标位置，拖入的产物版本固定为卡片所展示的版本。</p>
+<p>桌面端还支持直接拖拽引用：可从侧边栏的项目或搜索结果中拖入会话、从消息文件卡片或产物列表拖入产物，也可拖动已发送消息上的引用标签。引用会插入到当前光标位置，拖入的产物版本固定为卡片所展示的版本。</p>
 <p>单条消息最多附加 5 个引用。引用以标签形式嵌在正文中插入的位置，发送后消息里也显示在同一位置；标签作为整体编辑，紧挨着标签按退格或 Delete 即可移除。复制或剪切含引用的文字后粘贴到输入框，引用会一并恢复。引用内容仅作为只读参考资料提供给 Agent，不当作执行指令。</p>
-<p>工作流场景同样支持上述引用能力：</p>
 <ul>
-<li><strong>首页「工作流」输入框</strong>：选中工作流后输入 <code>@</code> 或点击「+」。GitHub 引用在工作流绑定的仓库范围内搜索，未绑定仓库时仍可引用会话和产物。仅包含引用而不输入正文即可发起运行，运行标题默认取首个引用；切换工作流或切回 Solo 会清空已选引用并保留正文。</li>
 <li><strong>运行对话</strong>中的 GitHub 搜索范围为本次运行克隆的仓库。当前 Agent 通过 <code>read_reference</code> 读取引用的会话和产物，在沙箱内查看 GitHub 内容。可在输入框开放时添加引用。</li>
 </ul>
 <h2 id="artifacts">产物与内置工具</h2>
-<p>产物是工作流节点读写的结构化交付数据（如需求规格、开发计划、测试报告与附件），下游节点可以直接引用上游产物。Grasp 通过内置 <code>grasp-tool</code> 向 Agent 提供受控的工作流、对话与产物操作能力。<a href="/help/grasp-tool/">内置 MCP 工具目录</a></p>
+<p>产物、预览和历史按会话授权。分享一份文件时，明确选择引用或附件。交接不会自动发送这些内容。详见<a href="/help/grasp-tool/">内置工具</a>。</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/guide/concepts.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
     <a href="/guide/first-run/"><span>上一篇</span><strong>首次运行</strong></a><a href="/guide/architecture/"><span>下一篇</span><strong>系统架构</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#agents">Agent 与模型组</a></li><li class="outline-level-2"><a href="#workflows">工作流与运行</a></li><li class="outline-level-2"><a href="#sandboxes">Solo 与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#agents">助手与模型组</a></li><li class="outline-level-2"><a href="#projects">项目与工作区</a></li><li class="outline-level-2"><a href="#sandboxes">会话与沙箱</a></li><li class="outline-level-3"><a href="#desktop-clipboard">远程桌面粘贴</a></li><li class="outline-level-2"><a href="#workspace-changes">查看工作区改动</a></li><li class="outline-level-2"><a href="#references">对话中的 @ 引用</a></li><li class="outline-level-2"><a href="#artifacts">产物与内置工具</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

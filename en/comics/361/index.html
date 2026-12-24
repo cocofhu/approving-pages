@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Grasp's Kubernetes Object List</title>
-  <meta name="description" content="Three standard objects for Grasp; four dedicated K8s objects per sandbox!">
+  <title>Cluster resources · Grasp</title>
+  <meta name="description" content="Grasp has shared endpoints and each project has its own workload.">
   <link rel="canonical" href="https://www.approving-ai.com/en/comics/361/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/361/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/361/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="conversation" href="/en/#conversation">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" data-section="deploy" href="/en/#deploy">Deploy</a>
         <a href="/en/help/">Help Center</a>
@@ -51,14 +51,14 @@
   </header>
   <main class="comic-reader" id="main">
     <nav class="comic-crumb" aria-label="Concept Comics"><a href="/en/#comics">Concept Comics</a><span aria-hidden="true">/</span><a href="/en/#comic-chapter-19">Kubernetes and Tencent Cloud AGS</a></nav>
-    <header class="comic-reader-head"><div><p class="comic-issue">Episode 361</p><h1>Grasp's Kubernetes Object List</h1></div>
+    <header class="comic-reader-head"><div><p class="comic-issue">Episode 361</p><h1>Cluster resources</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/en/361.webp">View original <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/en/361.webp" download="361.webp">Download comic <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/548"><img src="/assets/comics/en/361.webp" width="1600" height="1278" alt="DeepSeek-chan: Ops wants the exact list—what Kubernetes resources does Grasp actually create?"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.072992700729927%"></li><li style="aspect-ratio:768/548"><img src="/assets/comics/en/361.webp" width="1600" height="1278" alt="Kimi-chan: Control plane is just three standard pieces: Deployment, Service, and Ingress!"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.072992700729927%"></li><li style="aspect-ratio:768/532"><img src="/assets/comics/en/361.webp" width="1600" height="1278" alt="DeepSeek-chan: And what gets spawned in the cluster each time a dev opens a sandbox?"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-123.6842105263158%"></li><li style="aspect-ratio:768/532"><img src="/assets/comics/en/361.webp" width="1600" height="1278" alt="GPT-chan: Each sandbox gets its own Deployment, Pod, ClusterIP Service, and PVC."
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-123.6842105263158%"></li></ol>
+    <ol class="comic-panels" aria-label="Four-panel comic"><li style="aspect-ratio:768/519"><img src="/assets/comics/en/361.webp" width="1600" height="1229" alt="DeepSeek-chan: How do we reach Grasp in Kubernetes?"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.19460500963391%"></li><li style="aspect-ratio:768/519"><img src="/assets/comics/en/361.webp" width="1600" height="1229" alt="Kimi-chan: Services and ingress carry web and machine traffic."
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.19460500963391%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/en/361.webp" width="1600" height="1229" alt="DeepSeek-chan: What does each project get?"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-122.8515625%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/en/361.webp" width="1600" height="1229" alt="GPT-chan: Runner creates a Deployment and a PVC. Kubernetes schedules the Pod."
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-122.8515625%"></li></ol>
     <nav class="comic-neighbors" aria-label="Continue reading"><a rel="prev" href="/en/comics/360/"><small>Previous comic</small><strong>Pre-Launch Freeze-Thaw Drill</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/en/comics/362/"><small>Next comic</small><strong>Why Split Into 2 Namespaces</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>起好却不就绪 · Grasp</title>
-  <meta name="description" content="网关起好控制面超时？沙箱curl查mcp回连！">
+  <meta name="description" content="先检查 Runtime 的注册连接。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/450/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/450/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/450/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -54,11 +54,11 @@
     <header class="comic-reader-head"><div><p class="comic-issue">第 450 话</p><h1>起好却不就绪</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/450.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/450.webp" download="450.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/542"><img src="/assets/comics/zh/450.webp" width="1600" height="1278" alt="DeepSeek娘：网关说沙箱起好了，控制面咋死活不就绪直接超时？！"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.29520295202952%"></li><li style="aspect-ratio:768/542"><img src="/assets/comics/zh/450.webp" width="1600" height="1278" alt="Claude娘：这是『回连断路』！沙箱醒了，却摸不到控制面门牌！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.29520295202952%"></li><li style="aspect-ratio:768/538"><img src="/assets/comics/zh/450.webp" width="1600" height="1278" alt="Grok娘：进沙箱curl一下mcp_advertise，果然连不上控制面！"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-121.18959107806691%"></li><li style="aspect-ratio:768/538"><img src="/assets/comics/zh/450.webp" width="1600" height="1278" alt="Claude娘：修通mcp_advertise回连，秒亮绿灯！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-121.18959107806691%"></li></ol>
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/542"><img src="/assets/comics/zh/450.webp" width="1600" height="1231" alt="DeepSeek娘：Runner 创建了沙箱，为什么还在等？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-20.29520295202952%"></li><li style="aspect-ratio:768/542"><img src="/assets/comics/zh/450.webp" width="1600" height="1231" alt="Claude娘：检查 Runtime 到 Grasp 的连接。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-20.29520295202952%"></li><li style="aspect-ratio:768/491"><img src="/assets/comics/zh/450.webp" width="1600" height="1231" alt="Grok娘：反向代理要查什么？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-132.79022403258656%"></li><li style="aspect-ratio:768/491"><img src="/assets/comics/zh/450.webp" width="1600" height="1231" alt="Claude娘：确认 /_grasp/runtime 支持 WebSocket 并保留认证头。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-132.79022403258656%"></li></ol>
     <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/449/"><small>上一篇</small><strong>K8s 查 PVC</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/451/"><small>下一篇</small><strong>编译还是卡死</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Trigger workflows by API · Grasp</title>
-  <meta name="description" content="Create API keys for a published workflow, then start runs, check status, download artifacts, and cancel runs from external systems.">
+  <title>Project, repository and chat endpoints · Grasp</title>
+  <meta name="description" content="Prepare workspaces, track handoffs, verify message delivery and inspect Git changes in the Grasp client.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/api/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/api/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/api/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="header-secondary" data-section="solo" href="/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="conversation" href="/en/#conversation">How it works</a>
         <a class="header-secondary" data-section="sandbox" href="/en/#sandbox">Runtimes</a>
         <a class="header-secondary" href="/en/help/configuration/">Configuration</a>
         <a href="/en/help/" aria-current="true">Help Center</a>
@@ -55,10 +55,10 @@
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/" aria-current="page">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/" aria-current="page">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -69,144 +69,122 @@
     <ul><li><a href="/en/guide/quick-start/">Quick start</a></li><li><a href="/en/guide/first-run/">First run</a></li><li><a href="/en/guide/concepts/">Core concepts</a></li><li><a href="/en/guide/architecture/">Architecture</a></li><li><a href="/en/guide/modules/">Module architecture</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Use Grasp</h2>
-    <ul><li><a href="/en/guide/solo/">Solo sessions</a></li><li><a href="/en/guide/workflows/">Workflows</a></li><li><a href="/en/help/api/" aria-current="page">Workflow API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
+    <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/" aria-current="page">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
-      <header class="doc-title"><h1>Trigger workflows by API</h1><p>Create API keys for a published workflow, then start runs, check status, download artifacts, and cancel runs from external systems.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#keys">Create an API key</a></li><li class="outline-level-2"><a href="#endpoints">Endpoints</a></li><li class="outline-level-2"><a href="#status">Run status</a></li><li class="outline-level-2"><a href="#limits">Current limitations</a></li></ul></details>
-      <article class="doc-content"><p>External systems such as CI pipelines, ticketing tools, and internal portals can start workflows through the standalone <code>/v1</code> API. It authenticates separately from the browser <code>/api</code> endpoints and triggers <strong>published</strong> versions only.</p>
-<h2 id="keys">Create an API key</h2>
-<ol>
-<li>Publish the workflow, then open API access in the workflow editor.</li>
-<li>Select Create key and enter a descriptive name (for example <code>ci-pipeline</code>).</li>
-<li>Copy the full key immediately. Plaintext is displayed once; afterwards the list shows only the prefix and last four characters.</li>
-</ol>
-<p>Each key is scoped to a single workflow. A workflow can hold multiple named keys that can be revoked individually. Only key hashes are stored; keep keys in your external system's secret store rather than front-end code or public repositories. The API access page also lists the workflow's expected <code>inputs</code> keys derived from its input node.</p>
-<h2 id="endpoints">Endpoints</h2>
-<p>Include <code>Authorization: Bearer &lt;API_KEY&gt;</code> with every request. Authentication failures return <code>401</code>; a workflow ID that does not match the key, or a resource belonging to another workflow, returns <code>404</code>.</p>
+      <header class="doc-title"><h1>Project, repository and chat endpoints</h1><p>Prepare workspaces, track handoffs, verify message delivery and inspect Git changes in the Grasp client.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#projects">Choose a workspace</a></li><li class="outline-level-2"><a href="#handoff">Handoff and message delivery</a></li><li class="outline-level-2"><a href="#lifecycle">Chats and sandboxes</a></li></ul></details>
+      <article class="doc-content"><p>These endpoints serve the signed-in Grasp client. Requests use the current account's login session and the <code>/api</code> prefix. Keep session cookies, sandbox tokens and credentials private. See the <a href="https://github.com/cocofhu/grasp/tree/main/plugins/http/openapi">server OpenAPI definitions</a> for request and response formats.</p>
+<h2 id="projects">Choose a workspace</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>Method and path</th>
+<th>Request</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>POST /v1/workflows/{id}/runs</code></td>
-<td>Start a run; returns <code>run_id</code> and initial <code>status</code></td>
+<td><code>GET /repositories</code></td>
+<td>List Git repositories available to projects and workspaces.</td>
 </tr>
 <tr>
-<td><code>GET /v1/runs/{id}</code></td>
-<td>Fetch run status</td>
+<td><code>POST /repositories</code></td>
+<td>Register a repository with <code>name</code> and <code>repoUrl</code>. Include <code>credentialId</code> if authentication is required.</td>
 </tr>
 <tr>
-<td><code>GET /v1/runs/{id}/artifacts</code></td>
-<td>List artifacts produced by the run</td>
+<td><code>GET /projects</code></td>
+<td>List this account’s projects and workspaces, newest project first. New accounts receive an empty list.</td>
 </tr>
 <tr>
-<td><code>GET /v1/artifacts/{id}/download</code></td>
-<td>Download an artifact file</td>
+<td><code>POST /projects</code></td>
+<td>Create a project and its default workspace. Repositories are optional.</td>
 </tr>
 <tr>
-<td><code>POST /v1/runs/{id}/cancel</code></td>
-<td>Cancel the run</td>
+<td><code>POST /projects/{projectId}/spaces</code></td>
+<td>Create a task and its default workspace. Check the returned <code>taskId</code>, <code>id</code> and <code>ready</code>.</td>
+</tr>
+<tr>
+<td><code>PATCH /projects/{projectId}/icon</code></td>
+<td>Update the project icon with <code>type</code>, <code>name</code> and <code>color</code>. Use <code>preset</code>, <code>icon</code> or <code>image</code>. Images are PNG data URLs up to 128 × 128.</td>
+</tr>
+<tr>
+<td><code>PATCH /projects/{projectId}/setup</code></td>
+<td>Use <code>repositoryId</code> to select a repository in this project and set its initialization <code>script</code>. An empty script disables future runs.</td>
 </tr>
 </tbody>
 </table></div>
-<p>All fields in the start payload are optional:</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>inputs</code></td>
-<td>Input variables; valid keys are listed on the API access page</td>
-</tr>
-<tr>
-<td><code>trigger</code></td>
-<td><code>api</code> (default) or <code>manual</code></td>
-</tr>
-<tr>
-<td><code>tags</code></td>
-<td>Run tags</td>
-</tr>
-<tr>
-<td><code>env</code></td>
-<td>Environment variables injected into this run's sandbox, formatted as <code>[{&quot;key&quot;: &quot;…&quot;, &quot;value&quot;: &quot;…&quot;, &quot;secret&quot;: true}]</code>; secret values are masked on read</td>
-</tr>
-</tbody>
-</table></div>
-<pre><code class="language-bash">export GRASP=https://grasp.example.com
-curl -X POST &quot;$GRASP/v1/workflows/wf_9f2/runs&quot; \
-  -H &quot;Authorization: Bearer $GRASP_KEY&quot; -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;inputs&quot;: {&quot;requirement&quot;: &quot;Add dark mode to settings&quot;}}'
-# {&quot;run_id&quot;:&quot;run_42&quot;,&quot;status&quot;:&quot;queued&quot;}
-
-curl -H &quot;Authorization: Bearer $GRASP_KEY&quot; &quot;$GRASP/v1/runs/run_42&quot;
-# {&quot;run_id&quot;:&quot;run_42&quot;,&quot;status&quot;:&quot;waiting_human&quot;,&quot;current_node&quot;:&quot;clarify&quot;, …}
-
-curl -H &quot;Authorization: Bearer $GRASP_KEY&quot; &quot;$GRASP/v1/runs/run_42/artifacts&quot;
-# [{&quot;artifact_id&quot;:&quot;a_17&quot;,&quot;name&quot;:&quot;spec.md&quot;,&quot;kind&quot;:&quot;…&quot;,&quot;size_bytes&quot;:12700}]
-
-curl -OJ -H &quot;Authorization: Bearer $GRASP_KEY&quot; &quot;$GRASP/v1/artifacts/a_17/download&quot;
+<p>To select a repository for a new project, call <code>GET /api/repositories</code> and use the selected repository’s <code>id</code> as <code>repositoryId</code> in <code>repos</code>. This example shows the request body for <code>POST /api/projects</code>. Substitute the real repository ID and generate a fresh <code>requestId</code> for each new project.</p>
+<pre><code class="language-json">{
+  &quot;requestId&quot;: &quot;b961114a-3df6-452a-9363-0b56310c0e09&quot;,
+  &quot;name&quot;: &quot;Storefront&quot;,
+  &quot;repos&quot;: [
+    { &quot;repositoryId&quot;: &quot;31cf4220-7f66-4f92-9062-c96d9a86f59d&quot;, &quot;branch&quot;: &quot;main&quot; }
+  ]
+}
 </code></pre>
-<h2 id="status">Run status</h2>
+<p>The response contains a project <code>id</code> and the <code>defaultSpaceId</code> of its base directory. The first message for a new task uses a newly created task workspace.</p>
+<p>The following paths are relative to <code>/api/projects/{projectId}/spaces/{spaceId}</code>.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>Status</th>
-<th>Meaning</th>
+<th>Request</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>queued</code></td>
-<td>Waiting to start, for example for sandbox capacity</td>
+<td><code>POST /retry</code></td>
+<td>Send <code>{}</code> for all failures, <code>repos</code> to retry selected failures or <code>exclude</code> to remove failed repository IDs. The default workspace accepts a branch correction or removal of all failed checkouts. Only non-default workspaces accept <code>baseRef</code>. Omit unchanged fields. An empty <code>branch</code> selects the remote default for the root or automatic branch naming for other workspaces. Previously prepared worktrees stay intact.</td>
 </tr>
 <tr>
-<td><code>running</code></td>
-<td>Actively executing; <code>current_node</code> identifies the active node</td>
+<td><code>POST /setup</code></td>
+<td>Retry failed setup for a worktree checkout using its <code>repositoryId</code>. Running and successful jobs are left alone.</td>
 </tr>
 <tr>
-<td><code>waiting_human</code></td>
-<td>Waiting for your reply. Answer questions or confirm the next step in the run conversation.</td>
+<td><code>POST /review</code></td>
+<td>Send <code>repositoryId</code> and <code>targetId</code>. Use <code>summaryOnly: true</code> for status, then request the full diff for review.</td>
 </tr>
 <tr>
-<td><code>completed</code></td>
-<td>Completed</td>
+<td><code>POST /merge</code></td>
+<td>Supply the same <code>repositoryId</code>, <code>targetId</code> and the reviewed <code>branch</code>, <code>targetBranch</code>, <code>headSha</code> and <code>targetSha</code> to merge one repository locally.</td>
 </tr>
 <tr>
-<td><code>failed</code></td>
-<td>Failed; <code>error</code> explains the cause</td>
+<td><code>GET /removal-preview</code></td>
+<td>Inspect chats in the task or the selected isolated workspace.</td>
 </tr>
 <tr>
-<td><code>cancelled</code></td>
-<td>Cancelled</td>
+<td><code>POST /delete</code></td>
+<td>Remove a workspace and retain its Git branches. Set <code>deleteTask</code> to confirm removal of a task with all its workspaces.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Keep polling and notify the API key creator to open the conversation when the status is <code>waiting_human</code>. A new launch request creates another run. The cancellation endpoint returns <code>403</code> for read-only historical runs.</p>
-<h2 id="limits">Current limitations</h2>
-<p>Webhook callbacks, SSE or WebSocket event streams, conversation replies via the external API, OpenAPI export, and cross-workflow platform keys are not yet supported. Runs triggered via <code>/v1</code> are recorded in the audit log with the user API key as caller.</p>
+<p>For <code>deleteTask: true</code>, send all workspace IDs in <code>expectedSpaceIds</code>. Chats become read-only unless <code>deleteSessions: true</code> is confirmed with <code>expectedSessionIds</code>. Review the selection again after HTTP 409.</p>
+<p>Keep the same <code>requestId</code> when retrying a creation request. HTTP 200 can include individual checkout failures. A ready workspace may still have failed optional repositories or a setup script in progress. Review again if either branch or commit has changed. See <a href="/en/guide/workspaces/">Projects and workspaces</a>.</p>
+<h2 id="handoff">Handoff and message delivery</h2>
+<p><code>POST /api/conversations</code> takes <code>projectId</code> and <code>agentName</code>. Send a task’s default <code>spaceId</code> and <code>workspaceMode</code> to share it (<code>inherit</code>) or take an independent snapshot (<code>isolated</code>). Use <code>taskId</code> to group chats, <code>spaceId</code> to identify shared files and <code>workspaceKind</code> to label isolated copies.</p>
+<ol>
+<li>Every <code>POST /turns</code> request requires a UUID in <code>clientMessageId</code>, including inline steering. Use a new ID for each message and reuse the original ID and content when retrying. The queue returns a server-assigned <code>userMsgId</code> and the pending count <code>waiting</code>. After disconnection, check <code>GET /receipts/{clientMessageId}</code> first and keep the draft while delivery is uncertain.</li>
+<li><code>GET /messages</code> returns <code>messages</code> in chronological order and a <code>hasMore</code> flag. The default page contains up to 20 messages, with a maximum limit of 100. If <code>hasMore</code> is true, pass the first message ID as <code>cursor</code> to fetch earlier messages.</li>
+<li>Use <code>GET /artifacts</code> and <code>GET /preview</code> for the chat's own artifacts and preview. <code>GET /changes</code> shows files in its workspace. Other chats using that directory may have contributed changes.</li>
+</ol>
+<h2 id="lifecycle">Chats and sandboxes</h2>
+<p><code>POST /api/conversations/{id}/close</code> closes just that chat. Use <code>POST /api/conversations/{id}/restart</code> to restart a closed or failed chat in its original workspace. To stop a task, use <code>POST /api/conversations/{id}/turns/cancel</code>.</p>
+<p>Chats in a project share a <code>sandboxId</code>. Send <code>{&quot;keepAlive&quot;:true}</code> to <code>PUT /api/sandboxes/{sandboxId}/keep-alive</code> to prevent automatic idle reclamation. Explicit stop and wake requests use <code>POST /api/sandboxes/{sandboxId}/stop</code> and <code>POST /api/sandboxes/{sandboxId}/wake</code>. These actions affect the whole project.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/api.md">Edit this page on GitHub</a></p>
       <nav class="doc-next" aria-label="Documentation">
-    <a href="/en/guide/workflows/"><span>Previous</span><strong>Workflows</strong></a><a href="/en/help/agents-models/"><span>Next</span><strong>Model groups and agents</strong></a>
+    <a href="/en/guide/workspaces/"><span>Previous</span><strong>Projects and workspaces</strong></a><a href="/en/help/agents-models/"><span>Next</span><strong>Model groups and agents</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#keys">Create an API key</a></li><li class="outline-level-2"><a href="#endpoints">Endpoints</a></li><li class="outline-level-2"><a href="#status">Run status</a></li><li class="outline-level-2"><a href="#limits">Current limitations</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#projects">Choose a workspace</a></li><li class="outline-level-2"><a href="#handoff">Handoff and message delivery</a></li><li class="outline-level-2"><a href="#lifecycle">Chats and sandboxes</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

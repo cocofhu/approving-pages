@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>开了转发也要通回连 · Grasp</title>
-  <meta name="description" content="网关转发只管去路，归路必通mcp_advertise！">
+  <title>单独检查 MCP · Grasp</title>
+  <meta name="description" content="终端和 MCP 用途不同，都需要验证。">
   <link rel="canonical" href="https://www.approving-ai.com/comics/316/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/comics/316/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/comics/316/">
@@ -32,7 +32,7 @@
     <img src="/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
   </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="header-secondary" data-section="solo" href="/#solo">工作方式</a>
+        <a class="header-secondary" data-section="conversation" href="/#conversation">工作方式</a>
         <a class="header-secondary" data-section="sandbox" href="/#sandbox">运行环境</a>
         <a class="header-secondary" data-section="deploy" href="/#deploy">部署</a>
         <a href="/help/">帮助中心</a>
@@ -51,15 +51,15 @@
   </header>
   <main class="comic-reader" id="main">
     <nav class="comic-crumb" aria-label="概念漫画"><a href="/#comics">概念漫画</a><span aria-hidden="true">/</span><a href="/?comicPage=2#comic-chapter-16">系统架构</a></nav>
-    <header class="comic-reader-head"><div><p class="comic-issue">第 316 话</p><h1>开了转发也要通回连</h1></div>
+    <header class="comic-reader-head"><div><p class="comic-issue">第 316 话</p><h1>单独检查 MCP</h1></div>
       <div class="comic-reader-actions"><a href="/assets/comics/zh/316.webp">查看原图 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a href="/assets/comics/zh/316.webp" download="316.webp">下载漫画 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
     </header>
-    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/316.webp" width="1600" height="1318" alt="DeepSeek娘：开了gateway终端都能敲，怎么交产物还报连不上grasp-tool？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/316.webp" width="1600" height="1318" alt="Grok娘：经典坑！gateway通道只管控制面去沙箱，不管沙箱回来！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/608"><img src="/assets/comics/zh/316.webp" width="1600" height="1318" alt="DeepSeek娘：合着沙箱交产物，还得自己主动回连控制面？"
-      style="width:208.33333333333334%;left:-4.166666666666667%;top:-102.30263157894737%"></li><li style="aspect-ratio:768/608"><img src="/assets/comics/zh/316.webp" width="1600" height="1318" alt="Claude娘：切记双向验通：去路走网关，归路必须直达mcp_advertise！"
-      style="width:208.33333333333334%;left:-104.16666666666667%;top:-102.30263157894737%"></li></ol>
-    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/315/"><small>上一篇</small><strong>网关穿墙转发</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/317/"><small>下一篇</small><strong>一管多朵云</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <ol class="comic-panels" aria-label="四格漫画"><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/316.webp" width="1600" height="1285" alt="DeepSeek娘：终端能用，为什么交付文件还报错？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/512"><img src="/assets/comics/zh/316.webp" width="1600" height="1285" alt="Grok娘：终端使用 Runtime 连接，工具还要访问 MCP。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-21.484375%"></li><li style="aspect-ratio:768/575"><img src="/assets/comics/zh/316.webp" width="1600" height="1285" alt="DeepSeek娘：该从哪里检查呢？"
+      style="width:208.33333333333334%;left:-4.166666666666667%;top:-108.17391304347827%"></li><li style="aspect-ratio:768/575"><img src="/assets/comics/zh/316.webp" width="1600" height="1285" alt="Claude娘：在沙箱里确认能访问 mcp_advertise 指定的地址。"
+      style="width:208.33333333333334%;left:-104.16666666666667%;top:-108.17391304347827%"></li></ol>
+    <nav class="comic-neighbors" aria-label="继续阅读"><a rel="prev" href="/comics/315/"><small>上一篇</small><strong>私网沙箱怎么连</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a rel="next" href="/comics/317/"><small>下一篇</small><strong>多个资源池</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">
