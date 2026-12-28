@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>内置 MCP 服务 grasp-tool · Grasp</title>
-  <meta name="description" content="分别授予助手新建工作区、交接任务、读写产物、提问和注册预览的权限。">
+  <meta name="description" content="分别授予助手管理侧边会话、读写产物、提问和注册预览的权限。">
   <link rel="canonical" href="https://www.approving-ai.com/help/grasp-tool/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/grasp-tool/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/grasp-tool/">
@@ -79,53 +79,43 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
-      <header class="doc-title"><h1>内置 MCP 服务 grasp-tool</h1><p>分别授予助手新建工作区、交接任务、读写产物、提问和注册预览的权限。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#handoff">建立工作区与交接任务</a></li><li class="outline-level-2"><a href="#artifacts">产物与文件交付</a></li><li class="outline-level-2"><a href="#conversation">对话、引用与消息记录</a></li><li class="outline-level-2"><a href="#preview">预览</a></li></ul></details>
+      <header class="doc-title"><h1>内置 MCP 服务 grasp-tool</h1><p>分别授予助手管理侧边会话、读写产物、提问和注册预览的权限。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#handoff">主会话与侧边会话</a></li><li class="outline-level-2"><a href="#artifacts">产物与文件交付</a></li><li class="outline-level-2"><a href="#conversation">对话、引用与消息记录</a></li><li class="outline-level-2"><a href="#preview">预览</a></li></ul></details>
       <article class="doc-content"><p>在 <a href="/help/agent-studio/#capabilities">Agent Studio</a> 配置 <code>grasp-tool</code> 和具体的工具权限。以下签名里的 <code>?</code> 表示可选参数，实际可用工具和完整参数以当前会话的 <code>tools/list</code> 为准。</p>
 <p>在项目沙箱里，Agent 通过本地命令 <code>grasp-runner mcp --stdio</code> 启动工具服务。MCP 配置只需要启动命令和参数。平台令牌由 Runner 在内存中保管，无需把令牌或会话地址填入 Agent 配置。</p>
 <p><code>get_history</code> 按本轮授权读取所属会话。要向前翻页，设置 <code>view=&quot;messages&quot;</code>，将上一页的 <code>next_cursor</code> 作为 <code>cursor</code> 传入。指定其他会话或使用另一个 Chat 的游标都会被拒绝。部署要求见<a href="/help/security/#addresses">Runner 访问地址</a>。</p>
 <p>Agent 可以在发送消息之前列出工具。只有当前对话中已获授权的轮次才能调用它们。接回同一轮可以继续等待原调用。轮次结束或取消后，旧连接上迟到的请求和回复不会进入下一轮。支持恢复原生会话的常驻客户端可能在下一轮开始前重启，保留对话。关闭一个对话会回收它的工具进程，同一项目中的其他对话可以继续运行。</p>
 <p>刷新工具连接时，如果客户端在收到消息前启动失败，系统会按原会话重试启动一次。你可以接回这一轮查看结果，无需重发消息。如果重试仍失败，系统会确认这条消息未发送，继续处理后续排队消息。已执行的工具调用不会因此重放。</p>
-<h2 id="handoff">建立工作区与交接任务</h2>
-<p>以下工具分别授权，默认关闭。它们使用发起会话所在的项目，在项目的所有工作区都可用。</p>
+<h2 id="handoff">主会话与侧边会话</h2>
+<p>在 Agent Studio 分别授权以下四个工具。主会话和侧边会话使用同一工作目录和产物集合，各自保留模型、凭据、历史、工具授权和执行队列。</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>工具</th>
-<th>作用</th>
+<th>用途</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>workspace_create(name, branch?, repos?, requestId?)</code></td>
-<td>在当前项目创建任务及其默认工作区，返回 <code>taskId</code>、<code>spaceId</code> 和 <code>ready</code>。不启动会话。</td>
+<td><code>create_session(agentName, requestId, title?, modelId?, configurationId?)</code></td>
+<td>主会话创建一个空侧聊，保存返回的 <code>sessionId</code>。不会自动发送首条消息。</td>
 </tr>
 <tr>
-<td><code>list_handoff_targets(query?, after?, limit?)</code></td>
-<td>查找本人在当前项目中可交接的其他会话。只返回 <code>sessionId</code>、<code>title</code> 和 <code>available</code>，不发送任务。</td>
+<td><code>list_sessions()</code></td>
+<td>主会话查看自己和侧聊。侧聊只能看到自己和主会话。结果包含状态、<code>busy</code> 和排队数 <code>waiting</code>。</td>
 </tr>
 <tr>
-<td><code>agent_handoff</code></td>
-<td>用 <code>prompt</code> 传入最多 2,048 个字符的任务。用 <code>targetSessionId</code> 指定已有会话，或用 <code>agentName</code> 新建会话，二者必选其一。</td>
+<td><code>send_message(sessionId, message, requestId)</code></td>
+<td>主会话向自己的侧聊发送最多 2,048 个字符的普通文字。返回入队回执和消息 ID。</td>
+</tr>
+<tr>
+<td><code>get_messages(sessionId, after?, limit?)</code></td>
+<td>主会话读取侧聊，侧聊读取主会话。每次按先后顺序返回 1 至 50 条已发布的用户和助手文字，默认最多 20 条。</td>
 </tr>
 </tbody>
 </table></div>
-<p>查找仅限当前业务域内的普通对话轮次，嵌入预览不能使用。<code>targets</code> 中每个会话只出现一次，同名时按 <code>sessionId</code> 选择。当前会话、未运行的会话、已移除的工作区和无法使用的助手或模型均不列出。<code>query</code> 按标题或 ID 做不区分大小写的字面匹配。按会话 ID 排序，默认返回 20 项，<code>limit</code> 可设为 1 至 50。下一页沿用搜索条件，把 <code>nextAfter</code> 传给 <code>after</code>，没有 <code>nextAfter</code> 时已到末页。</p>
-<p>例如，向查到的会话投递一次审阅任务，可使用下面的参数。将示例 ID 换成实际会话和产物的 ID。</p>
-<pre><code class="language-json">{
-  &quot;targetSessionId&quot;: &quot;conversation-example&quot;,
-  &quot;prompt&quot;: &quot;请审阅第 2 版报告。&quot;,
-  &quot;requestId&quot;: &quot;review-report-2&quot;,
-  &quot;artifacts&quot;: [{ &quot;artifactId&quot;: &quot;report&quot;, &quot;revision&quot;: 2 }]
-}
-</code></pre>
-<ul>
-<li>服务端在提交时重新核对身份、项目和目标状态。已有会话沿用自己的工作区、模型和凭据，按入队顺序执行。待核对时无法交接，请先处理待核对操作。</li>
-<li><code>artifacts</code> 可省略。传入时需要 <code>share_artifact</code> 权限，只能列出发起会话创建的 1 至 16 个不同版本。授权仅限指定会话，不随版本更新。入队失败时原有分享不受影响。</li>
-<li>仅新建会话接受 <code>workspaceMode</code>。默认 <code>inherit</code> 沿用发起会话当前的工作区。<code>isolated</code> 复制当前工作文件，在同一任务下新建独立工作区，还需要 <code>workspace_create</code> 权限。</li>
-</ul>
-<p>省略 <code>repos</code> 时沿用当前工作区已就绪的仓库，传入 <code>[]</code> 可创建空目录。也可逐仓指定 <code>repositoryId</code>，按需填写 <code>baseRef</code>、<code>branch</code>、<code>required</code>（默认为 <code>true</code>）。如果 <code>ready</code> 为假，任务尚未启动，请先<a href="/guide/workspaces/#retry">处理失败的仓库</a>再重试。重试时沿用原 <code>requestId</code> 和参数。创建工作区的请求即使尚未就绪，也不能用同一编号更换任务说明或改到其他工作区。省略编号时，同一会话中对同一工具使用完全相同的参数会被视为重试。如需再次执行相同任务，请使用新的编号。</p>
-<p>交接回执包含 <code>handoffId</code> 和 <code>status</code>。工作区尚未就绪时为 <code>preparing</code>。入队后为 <code>queued</code>，同时返回 <code>taskId</code>、<code>workspaceKind</code>、<code>spaceId</code>、<code>ready: true</code> 和 <code>targetSessionId</code>。回执丢失时用原参数和请求号重试，不会重复投递或恢复已撤回的分享。聊天记录和附件不会自动转发。发起方无需等待结果，打开目标会话即可查看进度。</p>
+<p>例如，主会话先创建名为「代码审查」的侧聊，再发消息让它检查当前改动。用 <code>get_messages</code> 读取结果，将上次的 <code>nextAfter</code> 作为同一会话的 <code>after</code>。当 <code>hasMore</code> 为真时继续翻页。若 <code>busy</code> 为真或 <code>waiting</code> 大于零，稍后再查。侧聊完成后不会向主会话写入答复或触发新一轮。</p>
+<p>创建和发送分别使用新的 <code>requestId</code>。重试同一操作时保持 ID 和参数不变。侧聊不能再建侧聊、发送消息或读取另一个侧聊的记录。操作其他工作区请使用页面。</p>
 <h2 id="artifacts">产物与文件交付</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -137,29 +127,29 @@
 <tbody>
 <tr>
 <td><code>register_artifact(path, operation_id, name?)</code></td>
-<td>登记本地文件，返回 <code>artifactId</code>、<code>revision</code>、<code>sizeBytes</code> 和 <code>sha256</code>，不发送消息。</td>
+<td>登记本地文件，返回 <code>versionId</code>、<code>artifactId</code>、<code>revision</code>、<code>sizeBytes</code> 和 <code>sha256</code>，不发送消息。</td>
 </tr>
 <tr>
-<td><code>get_artifact(artifact_id, revision)</code> 或 <code>get_artifact(ref)</code></td>
+<td><code>get_artifact(artifact_id, revision?)</code> 或 <code>get_artifact(ref)</code></td>
 <td>获取指定版本，返回本地绝对路径 <code>path</code>、<code>artifactId</code>、<code>revision</code>、<code>name</code>、<code>sizeBytes</code> 和 <code>sha256</code>。</td>
 </tr>
 <tr>
 <td><code>list_artifacts(q?, source?, limit?, cursor?)</code></td>
-<td>按文件名或 ID 搜索。来源可选本会话最新版本 <code>local</code>、主动分享 <code>shared</code> 或已明确引用 <code>referenced</code>。</td>
+<td>按文件名或 ID 搜索。来源可选本组最新版本 <code>local</code>、主动分享 <code>shared</code> 或已明确引用 <code>referenced</code>。</td>
 </tr>
 <tr>
 <td><code>send_artifact(path, operation_id, name?, caption?)</code></td>
 <td>登记工作区文件并作为附件发送到当前会话。</td>
 </tr>
 <tr>
-<td><code>send_artifact(artifact_id, revision, operation_id, caption?)</code></td>
+<td><code>send_artifact(artifact_id, operation_id, revision?, caption?)</code></td>
 <td>发送已登记的指定版本，无需再次上传。</td>
 </tr>
 </tbody>
 </table></div>
-<p>两种输入只能选一种。发送工作区文件时，<code>report.md</code> 和 <code>./report.md</code> 指向同一文件。传 <code>artifact_id</code> 时必须同时传正整数 <code>revision</code>，不能再传 <code>path</code> 或 <code>name</code>。用 <code>list_artifacts</code> 可查当前版本。附件始终引用发送时的版本，发送不会授予其他会话读取权。</p>
+<p>主会话与侧聊共用本组产物。把返回的 <code>versionId</code> 作为 <code>artifact_id</code> 传入即可取回、发送或固定本组的指定版本。使用普通 <code>artifactId</code> 获取或发送时，需同时传正整数 <code>revision</code>。发送时只能选择路径或 ID 其中一种，附件保留发送时的版本。</p>
 <p>右侧网格和 <code>list_artifacts</code> 按 ID 和版本号区分同名文件。同一版本可以有多个来源。助手持有 <code>read_reference</code> 才能在列表中看到引用来源和 <code>ref</code>。未授予该工具时，仍保留有效的自有和分享来源，网页用户的引用不受影响。工具每页默认返回 24 项，可用 <code>limit</code> 选择 1 至 100 项。读取 <code>items</code> 后，保持筛选条件，将返回的 <code>nextCursor</code> 作为下一次的 <code>cursor</code>，直到没有后续游标。</p>
-<p>本会话或主动分享的产物可用 ID 和正整数版本号获取。仅有引用时，单独传入列表中的原始 <code>ref</code>。引用需要同时授予 <code>read_reference</code>，始终指向附加时选定的版本。源文件更新后仍可获取原版本。</p>
+<p>跨工作区时，用户可以在页面分享指定版本。每个工作区只显示一个分享目标，接收方的主会话与侧聊均可按版本 ID 读取。仅有显式引用时需传原始 <code>ref</code>，并具备 <code>read_reference</code> 权限。</p>
 <p>每次获取前，平台都会核对当前会话对该版本的权限。Runner 可在同一沙箱复用已校验的副本。权限撤回后，工具不再凭该授权返回路径，已复制的文件可能仍在本地。要编辑文件，请先将副本复制到工作区。</p>
 <p>登记产物时，先把文件写到当前聊天的工作区，再传相对路径或该目录内的绝对路径。Runner 流式传输原始字节，文本、图片和压缩包都使用同一个工具。默认取路径末尾的文件名。<code>page.html</code> 与其他文档一样，不会自动更换预览。</p>
 <p>每次新操作在本轮内使用新的 <code>operation_id</code>。响应丢失时沿用原操作号，传原文件名和相同内容，或原产物 ID 和版本。重试只保留一份附件和首次发送的说明。要再次发送同一版本，请换用新的操作号。即使说明相同，两份附件也会按发送顺序显示。即使同名文件已更新，重试仍返回原版本。复用操作号更改名称或内容会被拒绝。超限或中断不会生成可见版本。</p>
@@ -202,7 +192,7 @@
     <a href="/help/agent-studio/"><span>上一篇</span><strong>Agent Studio</strong></a><a href="/help/repositories/"><span>下一篇</span><strong>仓库与 Git 授权</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#handoff">建立工作区与交接任务</a></li><li class="outline-level-2"><a href="#artifacts">产物与文件交付</a></li><li class="outline-level-2"><a href="#conversation">对话、引用与消息记录</a></li><li class="outline-level-2"><a href="#preview">预览</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#handoff">主会话与侧边会话</a></li><li class="outline-level-2"><a href="#artifacts">产物与文件交付</a></li><li class="outline-level-2"><a href="#conversation">对话、引用与消息记录</a></li><li class="outline-level-2"><a href="#preview">预览</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

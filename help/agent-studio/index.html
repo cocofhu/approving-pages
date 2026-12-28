@@ -103,7 +103,7 @@
 <p>添加 <code>grasp-tool</code> 后，再为该助手勾选本职工作所需的工具。空的工具授权列表不会自动开放任何平台工具。</p>
 <ul>
 <li>例如，只负责审阅产物的助手可以使用 <code>list_artifacts</code> 和 <code>get_artifact</code>。授予 <code>send_artifact</code> 后，助手还能把工作区文件或已登记产物的指定版本发送到当前会话。</li>
-<li>授予 <a href="/help/grasp-tool/#handoff"><code>agent_handoff</code></a> 后，助手可以给已有会话排入任务或按助手名新建会话，无需逐次确认。交接产物版本还需授予 <code>share_artifact</code>。新建会话时，默认的 <code>inherit</code> 沿用发起会话的当前目录。选择 <code>isolated</code> 会复制这个目录，还需授予 <code>workspace_create</code>。交接时无法指定任意已有工作区。</li>
+<li><a href="/help/grasp-tool/#handoff">侧边会话工具</a> 分别授权。主会话可创建、列出侧聊、发送消息和轮询结果。侧聊最多只能列出自己与主会话、读取主会话记录。</li>
 <li>授权时同时检查其他 MCP 服务和编码工具的权限。共享沙箱中的终端仍可读写文件，平台工具授权不提供文件系统隔离。</li>
 </ul>
 <h2 id="import-export">导入与导出</h2>

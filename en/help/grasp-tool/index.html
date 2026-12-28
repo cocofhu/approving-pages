@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Built-in MCP tools in grasp-tool · Grasp</title>
-  <meta name="description" content="Grant workspace creation, task handoff, artifacts, questions and preview registration separately.">
+  <meta name="description" content="Grant side chat tools, artifacts, questions and preview registration separately.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/grasp-tool/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/grasp-tool/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/grasp-tool/">
@@ -79,53 +79,43 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
-      <header class="doc-title"><h1>Built-in MCP tools in grasp-tool</h1><p>Grant workspace creation, task handoff, artifacts, questions and preview registration separately.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#handoff">Prepare a workspace and hand off a task</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></details>
+      <header class="doc-title"><h1>Built-in MCP tools in grasp-tool</h1><p>Grant side chat tools, artifacts, questions and preview registration separately.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#handoff">Main and side chats</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></details>
       <article class="doc-content"><p>Configure <code>grasp-tool</code> and individual grants in <a href="/en/help/agent-studio/#capabilities">Agent Studio</a>. A <code>?</code> marks optional arguments below. Use <code>tools/list</code> in this chat to check availability and full schemas.</p>
 <p>In a project sandbox, the agent starts the local tool service with <code>grasp-runner mcp --stdio</code>. The MCP entry needs only the command and arguments. The Runner keeps the platform token in memory. Leave the token and chat endpoint out of the agent configuration.</p>
 <p>Each call to <code>get_history</code> uses the conversation bound to the current turn. To read earlier messages, pass the last page’s <code>next_cursor</code> as <code>cursor</code> with <code>view=&quot;messages&quot;</code>. A cursor from another Chat or an explicit session selector is rejected. See <a href="/en/help/security/#addresses">Runner network settings</a>.</p>
 <p>An agent can list tools before you send a message. Calls require an authorized turn in the current chat. Reconnecting to that turn lets you wait for the original call. Once a turn ends or is cancelled, late requests and replies on its connection cannot carry over to the next turn. A long-running client that supports session resumption may restart before the next turn and continue the same conversation. Closing a chat stops its tool processes while other chats in the project keep running.</p>
 <p>If the client fails to start during a tool connection refresh, the sandbox retries startup once with the same session before sending your message. Reconnect to the turn to see the outcome without resending. If startup fails again, the sandbox confirms the message was never sent and moves on to the next queued message. This recovery never repeats a tool call.</p>
-<h2 id="handoff">Prepare a workspace and hand off a task</h2>
-<p>Each tool has a separate grant, off by default. They use the calling chat’s project from any workspace.</p>
+<h2 id="handoff">Main and side chats</h2>
+<p>Grant each tool in Agent Studio. A main chat and its side chats share a working directory and an artifact collection. Each has its own model, credentials, history, grants and queue.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Tool</th>
-<th>Effect</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>workspace_create(name, branch?, repos?, requestId?)</code></td>
-<td>Prepare a new task and its default workspace in the current project. Return <code>taskId</code>, <code>spaceId</code> and <code>ready</code> without starting a chat.</td>
+<td><code>create_session(agentName, requestId, title?, modelId?, configurationId?)</code></td>
+<td>Open an empty side chat from the main chat. Save the returned <code>sessionId</code>. Send the first message separately.</td>
 </tr>
 <tr>
-<td><code>list_handoff_targets(query?, after?, limit?)</code></td>
-<td>Find your other eligible chats in this project. Returns only <code>sessionId</code>, <code>title</code> and <code>available</code> without sending a task.</td>
+<td><code>list_sessions()</code></td>
+<td>List the main chat and its side chats with status, <code>busy</code> and queue length <code>waiting</code>. A side chat sees only itself and its parent.</td>
 </tr>
 <tr>
-<td><code>agent_handoff</code></td>
-<td>Supply a <code>prompt</code> of up to 2,048 characters and exactly one destination. Use <code>targetSessionId</code> for an existing chat or <code>agentName</code> for a new one.</td>
+<td><code>send_message(sessionId, message, requestId)</code></td>
+<td>Queue up to 2,048 characters of plain text from the main chat to one of its side chats. Returns a receipt with a message ID.</td>
+</tr>
+<tr>
+<td><code>get_messages(sessionId, after?, limit?)</code></td>
+<td>Read a side chat from its parent or the parent from a side chat. Returns published user and assistant text in chronological order. The page size defaults to 20 and ranges from 1 to 50.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Discovery is limited to ordinary turns in the same installation. Embedded previews cannot use it. Each chat appears once in <code>targets</code>. Use <code>sessionId</code> to distinguish identical titles. The current chat, inactive chats, removed workspaces and unusable agents or model configurations are excluded. <code>query</code> matches a literal substring of the title or ID, ignoring case. Results are ordered by session ID. The default page size is 20 and <code>limit</code> accepts 1 to 50. Repeat the query with <code>nextAfter</code> as <code>after</code> until <code>nextAfter</code> is absent.</p>
-<p>To request a review in a chat you found, replace the example IDs with the actual chat and artifact IDs.</p>
-<pre><code class="language-json">{
-  &quot;targetSessionId&quot;: &quot;conversation-example&quot;,
-  &quot;prompt&quot;: &quot;Review revision 2 of the report.&quot;,
-  &quot;requestId&quot;: &quot;review-report-2&quot;,
-  &quot;artifacts&quot;: [{ &quot;artifactId&quot;: &quot;report&quot;, &quot;revision&quot;: 2 }]
-}
-</code></pre>
-<ul>
-<li>The server rechecks ownership, project and availability at submission. An existing chat keeps its own workspace, model and credentials. Tasks run in queue order. Resolve any pending action review before submitting.</li>
-<li>Optional <code>artifacts</code> require <code>share_artifact</code>. List 1 to 16 distinct versions created by the sending chat. Only the selected recipient receives those exact versions. Failed admission preserves prior shares.</li>
-<li>Only new chats accept <code>workspaceMode</code>. The default <code>inherit</code> uses the initiating chat’s current directory. The <code>isolated</code> mode copies its files to a new workspace under the same task and also requires <code>workspace_create</code>.</li>
-</ul>
-<p>Omitting <code>repos</code> selects the current workspace’s ready repositories. Pass <code>[]</code> for an empty directory or list entries with <code>repositoryId</code> and optional <code>baseRef</code>, <code>branch</code> and <code>required</code> (default <code>true</code>). If <code>ready</code> is false, no task has started. <a href="/en/guide/workspaces/#retry">Recover the checkout</a> and retry. Keep the same <code>requestId</code> and arguments on retry. Once the tool reserves a new workspace, changing the prompt or destination requires a new request ID, even while checkout is incomplete. Without a key, identical calls to the same tool in this chat count as retries. Use a fresh key to intentionally repeat a task.</p>
-<p>The receipt includes <code>handoffId</code> and <code>status</code>. While the workspace is unavailable the status is <code>preparing</code>. After admission it is <code>queued</code>, with <code>taskId</code>, <code>workspaceKind</code>, <code>spaceId</code>, <code>ready: true</code> and <code>targetSessionId</code>. If the reply is lost, retry with the original arguments and request ID. Retries neither enqueue another task nor restore revoked shares. History and attachments stay in the source chat. Open the receiving chat to check progress. The sender continues without waiting for a reply.</p>
+<p>For example, open a side chat for review, then send a request to inspect the current changes. Poll with <code>get_messages</code>. Pass the last <code>nextAfter</code> as <code>after</code> for the same chat. Continue paging while <code>hasMore</code> is true. If <code>busy</code> is true or <code>waiting</code> is positive, check again later. Completion never posts a reply to the main chat or starts a new turn there.</p>
+<p>Choose a fresh <code>requestId</code> for each creation and send. Retry with identical arguments and ID. Side chats cannot create chats, send messages or read sibling conversations. Use the web interface to work in another workspace.</p>
 <h2 id="artifacts">Artifacts and file delivery</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -137,29 +127,29 @@
 <tbody>
 <tr>
 <td><code>register_artifact(path, operation_id, name?)</code></td>
-<td>Registers a local file without sending a message. Returns <code>artifactId</code>, <code>revision</code>, <code>sizeBytes</code> and <code>sha256</code>.</td>
+<td>Registers a local file without sending a message. Returns <code>versionId</code>, <code>artifactId</code>, <code>revision</code>, <code>sizeBytes</code> and <code>sha256</code>.</td>
 </tr>
 <tr>
-<td><code>get_artifact(artifact_id, revision)</code> or <code>get_artifact(ref)</code></td>
+<td><code>get_artifact(artifact_id, revision?)</code> or <code>get_artifact(ref)</code></td>
 <td>Returns the absolute local <code>path</code>, <code>artifactId</code>, <code>revision</code>, <code>name</code>, <code>sizeBytes</code> and <code>sha256</code> for a specific revision.</td>
 </tr>
 <tr>
 <td><code>list_artifacts(q?, source?, limit?, cursor?)</code></td>
-<td>Search by file name or ID. Filter by current chat heads (<code>local</code>), direct grants (<code>shared</code>) or attached references (<code>referenced</code>).</td>
+<td>Search by file name or ID. Filter by the latest local versions in this group (<code>local</code>), direct grants (<code>shared</code>) or attached references (<code>referenced</code>).</td>
 </tr>
 <tr>
 <td><code>send_artifact(path, operation_id, name?, caption?)</code></td>
 <td>Registers a workspace file and attaches it to the current conversation.</td>
 </tr>
 <tr>
-<td><code>send_artifact(artifact_id, revision, operation_id, caption?)</code></td>
+<td><code>send_artifact(artifact_id, operation_id, revision?, caption?)</code></td>
 <td>Attaches an existing revision without uploading it again.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Choose one input form. When sending a workspace file, <code>report.md</code> and <code>./report.md</code> refer to the same file. An <code>artifact_id</code> requires a positive integer <code>revision</code> and excludes <code>path</code> and <code>name</code>. Use <code>list_artifacts</code> to look up the current revision. The attachment keeps the revision sent. Sending grants no other conversation access.</p>
+<p>Main and side chats share local artifacts. Use the returned <code>versionId</code> as <code>artifact_id</code> to retrieve, send or pin that exact local revision. For a bare <code>artifactId</code>, supply the positive <code>revision</code> when retrieving or sending. Choose a path or an ID per send. The attachment keeps its original revision.</p>
 <p>The grid and <code>list_artifacts</code> distinguish same-name files by ID and revision. One revision can have multiple sources. The tool lists references and their handles only with the <code>read_reference</code> grant. Without it, local and shared versions remain visible. This does not affect references in the web grid. The tool returns 24 items by default. Set <code>limit</code> to a number from 1 to 100. Read <code>items</code>, then pass <code>nextCursor</code> as <code>cursor</code> with the same filters until the response omits it.</p>
-<p>Use the ID and positive revision number for local or directly shared files. For a reference alone, pass only the original <code>ref</code> returned by the list. A reference also requires <code>read_reference</code> and stays pinned to the selected revision after the source changes.</p>
+<p>Use the web interface to share a fixed version with another workspace. Each recipient appears once. Its main chat and all side chats can read the version by ID. A reference alone requires its original <code>ref</code> and the <code>read_reference</code> grant.</p>
 <p>The platform checks access to that revision for the current chat before each retrieval. The Runner can reuse a verified copy within the sandbox. Revoking a grant stops future retrieval through that grant. Files already copied may remain on disk. Copy the file to your workspace before editing it.</p>
 <p>To register a file, write it inside the current Chat workspace first. Pass a relative path or an absolute path inside that directory. The Runner streams the original bytes, including text, images and archives. The default name is the last path component. A file named <code>page.html</code> follows the same rules as any other document and does not change the preview.</p>
 <p>Choose a fresh <code>operation_id</code> for each operation in a turn. If the response is lost, reuse the original operation ID with the same name and bytes, or the same artifact ID and revision. A retry keeps the first caption and a single attachment. To send the same revision again, use a new operation ID. Both attachments appear in order even if their captions match. The original revision comes back even after another upload. A different payload with that ID is rejected. Oversized or interrupted uploads create no visible revision.</p>
@@ -202,7 +192,7 @@
     <a href="/en/help/agent-studio/"><span>Previous</span><strong>Agent Studio</strong></a><a href="/en/help/repositories/"><span>Next</span><strong>Repositories and Git access</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#handoff">Prepare a workspace and hand off a task</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#handoff">Main and side chats</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

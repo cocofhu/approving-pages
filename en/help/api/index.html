@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Project, repository and chat endpoints · Grasp</title>
-  <meta name="description" content="Prepare workspaces, track handoffs, verify message delivery and inspect Git changes in the Grasp client.">
+  <meta name="description" content="Prepare workspaces, manage side chats, verify message delivery and inspect Git changes in the Grasp client.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/api/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/api/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/api/">
@@ -79,8 +79,8 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
-      <header class="doc-title"><h1>Project, repository and chat endpoints</h1><p>Prepare workspaces, track handoffs, verify message delivery and inspect Git changes in the Grasp client.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#projects">Choose a workspace</a></li><li class="outline-level-2"><a href="#handoff">Handoff and message delivery</a></li><li class="outline-level-2"><a href="#lifecycle">Chats and sandboxes</a></li><li class="outline-level-3"><a href="#stop-turn">Stop a specific turn</a></li></ul></details>
+      <header class="doc-title"><h1>Project, repository and chat endpoints</h1><p>Prepare workspaces, manage side chats, verify message delivery and inspect Git changes in the Grasp client.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#projects">Choose a workspace</a></li><li class="outline-level-2"><a href="#handoff">Side chats and message delivery</a></li><li class="outline-level-2"><a href="#lifecycle">Chats and sandboxes</a></li><li class="outline-level-3"><a href="#stop-turn">Stop a specific turn</a></li></ul></details>
       <article class="doc-content"><p>These endpoints serve the signed-in Grasp client. Requests use the current account's login session and the <code>/api</code> prefix. Keep session cookies, sandbox tokens and credentials private. See the <a href="https://github.com/cocofhu/grasp/tree/main/plugins/http/openapi">server OpenAPI definitions</a> for request and response formats.</p>
 <h2 id="projects">Choose a workspace</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -168,7 +168,7 @@
 </table></div>
 <p>For <code>deleteTask: true</code>, send all workspace IDs in <code>expectedSpaceIds</code>. Chats become read-only unless <code>deleteSessions: true</code> is confirmed with <code>expectedSessionIds</code>. Review the selection again after HTTP 409.</p>
 <p>Keep the same <code>requestId</code> when retrying a creation request. HTTP 200 can include individual checkout failures. A ready workspace may still have failed optional repositories or a setup script in progress. Review again if either branch or commit has changed. See <a href="/en/guide/workspaces/">Projects and workspaces</a>.</p>
-<h2 id="handoff">Handoff and message delivery</h2>
+<h2 id="handoff">Side chats and message delivery</h2>
 <p><code>POST /api/conversations</code> takes <code>projectId</code> and <code>agentName</code>. Send a task’s default <code>spaceId</code> and <code>workspaceMode</code> to share it (<code>inherit</code>) or take an independent snapshot (<code>isolated</code>). Use <code>taskId</code> to group chats, <code>spaceId</code> to identify shared files and <code>workspaceKind</code> to label isolated copies.</p>
 <ol>
 <li>Every <code>POST /turns</code> request requires a UUID in <code>clientMessageId</code>, including inline steering. Use a new ID for each message and reuse the original ID and content when retrying. The queue returns a server-assigned <code>userMsgId</code> and the pending count <code>waiting</code>. After disconnection, check <code>GET /receipts/{clientMessageId}</code> first and keep the draft while delivery is uncertain.</li>
@@ -194,7 +194,7 @@
     <a href="/en/guide/workspaces/"><span>Previous</span><strong>Projects and workspaces</strong></a><a href="/en/help/agents-models/"><span>Next</span><strong>Model groups and agents</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#projects">Choose a workspace</a></li><li class="outline-level-2"><a href="#handoff">Handoff and message delivery</a></li><li class="outline-level-2"><a href="#lifecycle">Chats and sandboxes</a></li><li class="outline-level-3"><a href="#stop-turn">Stop a specific turn</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#projects">Choose a workspace</a></li><li class="outline-level-2"><a href="#handoff">Side chats and message delivery</a></li><li class="outline-level-2"><a href="#lifecycle">Chats and sandboxes</a></li><li class="outline-level-3"><a href="#stop-turn">Stop a specific turn</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

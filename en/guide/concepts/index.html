@@ -86,7 +86,7 @@
 <h2 id="projects">Projects and workspaces</h2>
 <p>Each <strong>project</strong> belongs to an account. New accounts start with an empty project list. The project base directory holds the repositories used to prepare task workspaces. Repositories are optional.</p>
 <p>A <strong>repository</strong> stores the Git URL, default branch, commit identity and a reference to any access credential. A project can use several repositories. You can also chat without selecting one.</p>
-<p>A <strong>task</strong> starts with the first message in <strong>New request</strong>. The sidebar groups chats by task. Each task has a default <strong>workspace</strong>, the directory where its agents start. New chats share that directory by default. Choose <strong>Isolated workspace</strong> for a copy of the current files. Chats using a copy stay under the same task.</p>
+<p>A <strong>task</strong> starts with the first message in <strong>New request</strong>. Its first chat uses the default <strong>workspace</strong>, the directory where its agent starts. The task page makes a copy for each additional main chat. To work in an existing directory, open a side chat from its main chat.</p>
 <h2 id="sandboxes">Conversations and sandboxes</h2>
 <p>Conversations in the same project share one active sandbox. Each conversation has its own chat process and tool token. Working directories select a starting location. Only put mutually trusted tasks in one project because the filesystem and tools are shared.</p>
 <h3 id="desktop-clipboard">Paste into a remote desktop</h3>
@@ -110,7 +110,7 @@
 <li><strong>Run conversation</strong> — GitHub search covers repositories cloned for the run. The active agent can read referenced sessions and artifacts with <code>read_reference</code> and inspect GitHub items in the sandbox. Add references while the composer is available.</li>
 </ul>
 <h2 id="artifacts">Artifacts and built-in tools</h2>
-<p>Artifacts, previews and history are authorized per conversation. Choose a reference or attachment explicitly to share a file. A handoff never sends them automatically. See <a href="/en/help/grasp-tool/">Built-in tools</a>.</p>
+<p>Main and side chats share files and artifacts. History and tool grants belong to each chat. Use the web interface to share a fixed version across workspaces.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/concepts.md">Edit this page on GitHub</a></p>
       <nav class="doc-next" aria-label="Documentation">

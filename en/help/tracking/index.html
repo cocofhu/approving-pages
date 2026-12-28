@@ -90,7 +90,7 @@
 <p>Usage reports show recorded tokens by model and chat. A turn with no usage report can leave totals incomplete.</p>
 <p>Admins can configure per-million-token pricing under Model pricing for input, output, cache reads, and cache writes. Costs are estimated at query time from active rates; models without configured rates are excluded from cost totals. Model names match strictly first, then case-insensitively.</p>
 <h2 id="audit">Audit log</h2>
-<p>Settings → Audit lets you review operations by time, action and caller and export the records. To investigate a handoff, check calls to <code>workspace_create</code> and <code>agent_handoff</code>. Follow the link in the source chat to see progress and results in the receiving chat.</p>
+<p>Filter and export audit records by time, action and caller in Settings → Audit. Check <code>create_session</code> and <code>send_message</code> separately, then inspect the receiving chat’s execution status.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/tracking.md">Edit this page on GitHub</a></p>
       <nav class="doc-next" aria-label="Documentation">

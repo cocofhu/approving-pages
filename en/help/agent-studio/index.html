@@ -103,7 +103,7 @@
 <p>After adding <code>grasp-tool</code>, select only the tools the agent needs. An empty grant list gives no platform tools.</p>
 <ul>
 <li>An artifact reviewer might use <code>list_artifacts</code> and <code>get_artifact</code>. Granting <code>send_artifact</code> also lets the assistant attach a workspace file or a specific saved revision to this conversation.</li>
-<li>Grant <a href="/en/help/grasp-tool/#handoff"><code>agent_handoff</code></a> to let an agent queue tasks in existing chats or start new ones by agent name without further confirmation. Sharing artifact versions also requires <code>share_artifact</code>. For new chats the default <code>inherit</code> mode uses the initiating chat’s current directory. The <code>isolated</code> mode copies this directory and also requires <code>workspace_create</code>. A handoff cannot select an arbitrary existing workspace.</li>
+<li>Grant the <a href="/en/help/grasp-tool/#handoff">side chat tools</a> separately. A main chat can create and list side chats, send messages and poll for results. Side chats can only discover themselves and their parent and read the parent’s messages.</li>
 <li>Review other MCP servers and coding tool permissions too. A shell in the shared sandbox can still read and write files. Platform tool grants do not isolate the filesystem.</li>
 </ul>
 <h2 id="import-export">Import and export</h2>

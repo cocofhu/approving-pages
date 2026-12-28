@@ -80,12 +80,14 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Work in Conversation</h1><p>Open a persistent sandbox session, switch models or tools, inspect previews, and resume stopped environments.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model or hand off a task</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-2"><a href="#lifecycle">Close or restart a chat</a></li></ul></details>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model and collaborate in a side chat</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-2"><a href="#lifecycle">Close, restart or delete a chat</a></li></ul></details>
       <article class="doc-content"><h2 id="create">Create a conversation</h2>
 <p>Select a project at the bottom of the sidebar and choose <strong>New request</strong>. Sending the first message creates a task and its default workspace. Repositories are optional. Draft text, attachments and references stay with each conversation.</p>
-<h2 id="switch-model">Select a model or hand off a task</h2>
-<p>Select a task name to start a chat in that task. Use the arrow to expand or collapse its chats. Each chat can use a different model. Chats share the task’s default workspace unless you choose <a href="/en/guide/workspaces/">Isolated workspace</a> before sending the first message.</p>
-<p>An authorized agent can use <a href="/en/help/grasp-tool/#handoff"><code>agent_handoff</code></a> to queue a task in another eligible chat or start a new chat by agent name. The sender can explicitly share selected artifact versions. History and attachments stay in the original chat. Choose <strong>Open conversation</strong> in the notification or select the recipient’s chat from <strong>Sandbox info</strong> in the original chat. There you can follow progress, stop the task or continue the conversation. Closing the original chat leaves the recipient running.</p>
+<h2 id="switch-model">Select a model and collaborate in a side chat</h2>
+<p>Expand a task with the arrow to see its main chats. The first chat uses the task’s default <a href="/en/guide/workspaces/">workspace</a>. Sending another first message from the task page creates a separate copy.</p>
+<p>To work on the same files, click the chat icon at the top right of a main chat. Choose a chat in the card or select <strong>New chat</strong>, choose an agent and a model, and send the first message. The main toolbar provides sandbox information, resources and artifacts for both chats.</p>
+<p>Drag the divider on wide screens. On a phone, use the back arrow to return to the main chat. Switching tabs or hiding the panel keeps drafts and running tasks intact.</p>
+<p>A main chat with <a href="/en/help/grasp-tool/#handoff">side chat tools</a> can create an empty chat, send a message and poll for results. Side chats can read published text from their parent.</p>
 <p>After a disconnect the client checks the receipt by conversation and request ID. An accepted request executes once. When its status is unknown, keep the draft until delivery can be verified.</p>
 <h2 id="external-actions">Check an external action</h2>
 <p>When a tool reports sending or publishing something and the connection drops, Grasp first reconnects to the original task and checks the result by call ID. If it finds no success or failure receipt, <strong>Check the external action</strong> appears in that chat. Refreshing keeps the hold in place. Other chats stay available.</p>
@@ -128,8 +130,13 @@
 </tbody>
 </table></div>
 <p>Send <code>/new</code> and <code>/compact</code> by themselves without attachments, references, or annotations. They apply at the start of the next turn and stay marked pending until that turn succeeds. External guest preview chats cannot reset context. Unknown skill names return an error; manage skills in <a href="/en/help/agent-studio/#files">Agent Studio</a>.</p>
-<h2 id="lifecycle">Close or restart a chat</h2>
-<p>Open <strong>Sandbox info</strong> in the upper right to view the workspace or close the chat. Once the chat is closed, you can restart or delete it.</p>
+<h2 id="lifecycle">Close, restart or delete a chat</h2>
+<p>Open <strong>Sandbox info</strong> in the upper right to view the workspace, close the chat or delete it. You can restart a closed chat.</p>
+<ul>
+<li>To delete a main chat, find the chat under its task in the sidebar. Open <strong>⋯</strong> on the chat row and select <strong>Delete session</strong>. The <strong>Delete workspace</strong> action on the task row affects workspace files.</li>
+<li>To delete a single side chat, open the chat picker in the upper right and select the trash icon beside its title. The main chat and other side chats stay intact. The <strong>×</strong> on a tab only hides that chat.</li>
+</ul>
+<p><strong>Deleting a main chat permanently deletes all of its side chats and their messages.</strong> Grasp cancels running and queued tasks in all affected chats before removing their histories together. Workspace files and chats in other workspaces stay in place. If a worker is still stopping, the histories remain available. Retry after it stops.</p>
 <p>Closing affects only this conversation. Other chats, worktrees and branches stay in place. Keep-alive and wake apply to the shared project sandbox. Only E2B reclaims idle environments. With keep-alive off, it waits until the entire project reaches the idle timeout. Recovery verifies repositories and worktree links. If an identity or path differs, preserve the files and investigate the error.</p>
 <p>After a workspace is deleted, retained conversations remain available as read-only history. See <a href="/en/guide/workspaces/#remove">Hide or delete a workspace</a>.</p>
 </article>
@@ -138,7 +145,7 @@
     <a href="/en/guide/modules/"><span>Previous</span><strong>Module architecture</strong></a><a href="/en/guide/workspaces/"><span>Next</span><strong>Projects and workspaces</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model or hand off a task</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-2"><a href="#lifecycle">Close or restart a chat</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model and collaborate in a side chat</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-2"><a href="#lifecycle">Close, restart or delete a chat</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

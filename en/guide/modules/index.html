@@ -89,7 +89,7 @@
 <li>The sandbox backend is layered too: <code>handler</code> holds no queue, <code>service</code> does not know CLI protocols, and a new agent transport only touches <code>provider</code>.</li>
 </ul>
 <p>Cross-module transactions belong in app-layer units of work registered in <code>architecture.json</code>. Module stores use <code>database.Handle</code> to access the caller's transaction. The guard identifies participating modules from table types passed to GORM methods, table struct literals, GORM <code>Table</code> names, and calls that pass the transaction or a <code>database.WithTx</code> context to another module. Reading fields from a caller-supplied record does not add a participant. The check has two blind spots. It does not expand helpers in the same module or parse table names in <code>Exec</code> or <code>Raw</code> SQL.</p>
-<p>The root <code>architecture.json</code> defines global policy. Each plugin's <code>architecture.json</code> defines its module directories, allowed dependencies and route prefixes. Packages inherit the nearest module's <code>dir</code>. A <code>packages</code> override applies to one exact package. The schema provider that registers a model determines table ownership. <code>serverschema.Tables</code> collects them at startup. The architecture checks verify the declaring package and reject gateway imports, including indirect paths, from every domain package and from queue operations, model selection, references and handoff. The session and sandbox adapters supply the runtime operations these packages need.</p>
+<p>The root <code>architecture.json</code> defines global policy. Each plugin's <code>architecture.json</code> defines its module directories, allowed dependencies and route prefixes. Packages inherit the nearest module's <code>dir</code>. A <code>packages</code> override applies to one exact package. The schema provider that registers a model determines table ownership. <code>serverschema.Tables</code> collects them at startup. The architecture checks verify the declaring package and reject gateway imports, including indirect paths, from every domain package and from queue operations, model selection, references and the <code>handoff</code> package. The session and sandbox adapters supply the runtime operations these packages need.</p>
 <h3 id="http-contract">HTTP contracts</h3>
 <p>Register routes in OpenAPI and declare their owning prefix in the module manifest. The route test compares method and path pairs, applies the longest matching prefix, and rejects prefixes that own no operation. JSON snapshots cover WebSocket and SSE messages.</p>
 <h3 id="seams">Capability seams</h3>
@@ -167,15 +167,15 @@
 <tbody>
 <tr>
 <td><code>agent-loop/execution/session</code></td>
-<td>Create and recover sessions and manage running chat processes</td>
+<td>Create and recover sessions, manage chat processes, authorize side chat operations and queue messages</td>
 </tr>
 <tr>
 <td><code>agent-loop/execution/selection</code></td>
 <td>Validate the next model, reasoning effort and service tier</td>
 </tr>
 <tr>
-<td><code>agent-loop/execution/references</code>, <code>agent-loop/execution/handoff</code></td>
-<td>Pin authorized references for a turn, check grants and commit a target session and its first task atomically</td>
+<td><code>agent-loop/execution/references</code></td>
+<td>Pin authorized references for a turn</td>
 </tr>
 <tr>
 <td><code>agent-loop/chatcmd</code>, <code>agent-loop/history</code></td>

@@ -115,13 +115,13 @@
 </tbody>
 </table></div>
 <h2 id="control-plane">Control plane</h2>
-<p>Projects own workspaces, checkouts and setup status for each repository. Conversations record their messages and, for a handoff, the source conversation ID. The sandbox service allocates compute per project, then binds each chat’s coding tool, directory, credentials and MCP token.</p>
+<p>Projects own workspaces, checkouts and setup status for each repository. Each chat records its own messages. A side chat also records its parent’s ID. The sandbox service allocates compute per project, then binds each chat’s coding tool, directory, credentials and MCP token.</p>
 <h2 id="turn">One Agent turn</h2>
 <ol>
 <li>Check ownership of the project and workspace and look up the request ID.</li>
 <li>Save the message and receipt together. Process the queue in order while other conversations run independently.</li>
 <li>Deliver input over the chat connection. Check the token and grants on every MCP call.</li>
-<li>Record replies and usage in each conversation. An authorized <code>agent_handoff</code> targets an existing chat or creates one by agent name. The server commits version grants, queue entry and receipt together. The caller receives a queue acknowledgment without waiting for or forwarding the recipient’s reply.</li>
+<li>Each chat stores its own replies and usage and authenticates independently. The main chat can open a side chat in its workspace, queue a message and poll for results with a cursor.</li>
 </ol>
 <h2 id="network">Network and connection direction</h2>
 <p>Each Runner opens one outbound WSS connection to its pool Gateway. Server requests named service streams over the private control endpoint on port 8090. In a replicated pool, a Gateway can forward an open once to the recorded holder, which checks the current connection before dispatch.</p>

@@ -93,11 +93,11 @@
 <tbody>
 <tr>
 <td>Review uncommitted changes without editing the original</td>
-<td>Start a chat in the same task and choose <strong>Isolated workspace</strong>.</td>
+<td>Send a new request from the task page to copy its default workspace.</td>
 </tr>
 <tr>
 <td>Work together on the same files</td>
-<td>Start a shared chat in the task. Both agents can write concurrently and may overwrite each other’s edits.</td>
+<td>Select <strong>New chat</strong> from the chat icon in the main chat. Concurrent edits to the same file can overwrite each other.</td>
 </tr>
 <tr>
 <td>Try a different API implementation and decide later whether to merge it</td>
@@ -105,14 +105,15 @@
 </tr>
 </tbody>
 </table></div>
-<p>Each project uses one sandbox. Each task has a default workspace. Chats keep separate messages, models and permissions. The sidebar groups chats by task and marks chats that use a copy as <strong>Isolated</strong>.</p>
+<p>Chats in a project use one sandbox. Each task has a default workspace. The sidebar lists one main chat per workspace. Open its side chats from the chat bubble at the top right.</p>
+<p>The IDE and new terminals opened from a chat’s Resources panel start in that chat’s workspace. A main chat and its side chats open the same worktrees. The original repositories stay in <code>/root/source</code>.</p>
 <p>A workspace sets the agent’s starting directory. The agent can still access other directories and services inside the sandbox. Create another project for a separate environment. For a conversation without code, skip repository selection when creating a project.</p>
 <p>Creating a project with repositories checks them out individually. The form suggests each repository’s configured branch. Clear the branch when creating or retrying a checkout to use the remote HEAD. If a clone fails, correct the branch in the default workspace and retry, or exclude that repository. You can remove the last failed repository and continue with an empty project. Successful checkouts and local edits stay in place.</p>
 <h2 id="rename">Rename a task or workspace</h2>
 <p>Open the task menu in the sidebar and choose <strong>Rename</strong>. Press Enter to save or Esc to cancel. You can also choose <strong>View workspace</strong> and then <strong>Rename workspace</strong>. To rename an isolated copy separately, open that copy in the workspace details first.</p>
 <p>Only the project owner can rename a workspace. Use 1 to 160 characters after trimming whitespace. Line breaks and null characters are invalid. A task shares its display name with its default workspace. The project name, chat titles, existing Git branches and worktree paths stay unchanged.</p>
 <h2 id="create">Prepare a workspace</h2>
-<p>The first message in <strong>New request</strong> creates a task with its own directory. Select an existing task to start a shared chat or choose <strong>Isolated workspace</strong> to copy the task’s default workspace.</p>
+<p>The first message in <strong>New request</strong> creates a task with its own directory. The first chat uses this directory. Each additional chat started from the task page gets a copy of the task’s default workspace. To share files in a copy, create a side chat from that copy’s main chat.</p>
 <p>You can also create a workspace manually to choose repositories and branches.</p>
 <ol>
 <li>Open the project switcher, choose <strong>View project</strong>, then <strong>New workspace</strong>.</li>
@@ -123,7 +124,7 @@
 </ol>
 <p>A new task starts from a Git commit. An isolated chat instead takes a snapshot of the working files. Each repository retains its current commit, staged changes, unstaged edits, deleted files and untracked files outside the ignore rules. Ordinary directories are copied too. Setup scripts do not run on the copy. If files change while copying, retry the complete snapshot.</p>
 <p>If an untracked directory contains its own Git repository, Grasp stops the copy and shows its workspace-relative path, such as <code>web/sample</code>. Copy the drafts you want to share into an ordinary directory, then move the nested repository out of the workspace. If you want to exclude it, add the directory to the parent repository’s ignore rules. Check the file list and retry.</p>
-<p>Creating a task from project settings sends no message. An authorized agent can <a href="/en/help/grasp-tool/">hand off work</a> from its current workspace, including a copy. The recipient shares that workspace with <code>inherit</code> or gets a fresh snapshot with <code>isolated</code>.</p>
+<p>Creating a task from project settings sends no message. Authorized agents can <a href="/en/help/grasp-tool/#handoff">open side chats</a> in the current directory. Users manage other workspaces in the web interface.</p>
 <h2 id="setup">Copy local files and run setup</h2>
 <p>To copy selected ignored files, add a UTF-8 <code>.worktreeinclude</code> file to the repository in the project’s <strong>default directory</strong>. Use one literal relative path per line. A directory includes its contents. The following example includes local test data and a generated configuration file.</p>
 <pre><code class="language-text">test-data/local/

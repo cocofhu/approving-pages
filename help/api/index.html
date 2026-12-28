@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>项目、仓库与会话接口 · Grasp</title>
-  <meta name="description" content="查看客户端怎样创建项目和工作区、跟踪交接、核实消息送达状态与检查仓库差异。">
+  <meta name="description" content="查看客户端怎样创建项目和工作区、管理侧聊、核实消息送达状态与检查仓库差异。">
   <link rel="canonical" href="https://www.approving-ai.com/help/api/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/api/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/api/">
@@ -79,8 +79,8 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
-      <header class="doc-title"><h1>项目、仓库与会话接口</h1><p>查看客户端怎样创建项目和工作区、跟踪交接、核实消息送达状态与检查仓库差异。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#projects">选择工作位置</a></li><li class="outline-level-2"><a href="#handoff">交接与消息送达</a></li><li class="outline-level-2"><a href="#lifecycle">会话与沙箱</a></li><li class="outline-level-3"><a href="#stop-turn">停止指定轮次</a></li></ul></details>
+      <header class="doc-title"><h1>项目、仓库与会话接口</h1><p>查看客户端怎样创建项目和工作区、管理侧聊、核实消息送达状态与检查仓库差异。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#projects">选择工作位置</a></li><li class="outline-level-2"><a href="#handoff">侧聊与消息送达</a></li><li class="outline-level-2"><a href="#lifecycle">会话与沙箱</a></li><li class="outline-level-3"><a href="#stop-turn">停止指定轮次</a></li></ul></details>
       <article class="doc-content"><p>以下接口供已登录的 Grasp 客户端调用。请求使用当前账号的登录会话，接口前缀为 <code>/api</code>。不要把登录 Cookie、沙箱令牌或凭据发给其他人。请求字段与响应结构见<a href="https://github.com/cocofhu/grasp/tree/main/plugins/http/openapi">服务端 OpenAPI 定义</a>。</p>
 <h2 id="projects">选择工作位置</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -168,12 +168,13 @@
 </table></div>
 <p>设置 <code>deleteTask: true</code> 时，用 <code>expectedSpaceIds</code> 确认任务包含的全部工作区。对话默认转为只读。设置 <code>deleteSessions: true</code> 时要用 <code>expectedSessionIds</code> 确认会话清单。收到 HTTP 409 时重新核对影响范围。</p>
 <p>同一个创建请求重试时，保留原来的 <code>requestId</code>。即使收到 HTTP 200，也要检查各个仓库的状态。工作区就绪时，仍可能有可选仓库失败或初始化脚本正在运行。合并前任意一端的分支或提交改变，都要重新审查。参见<a href="/guide/workspaces/">项目与工作区</a>。</p>
-<h2 id="handoff">交接与消息送达</h2>
+<h2 id="handoff">侧聊与消息送达</h2>
 <p><code>POST /api/conversations</code> 接收 <code>projectId</code> 和 <code>agentName</code>。传入任务的默认 <code>spaceId</code>，可用 <code>workspaceMode</code> 选择共享目录（<code>inherit</code>）或独立快照（<code>isolated</code>）。根据 <code>taskId</code> 归组，按 <code>spaceId</code> 判断是否共用文件，根据 <code>workspaceKind</code> 标记独立副本。</p>
+<p>创建共享侧聊时，把当前会话 ID 填入 <code>parentSessionId</code>，同时传入它的 <code>projectId</code> 和 <code>spaceId</code>，并使用 <code>workspaceMode: inherit</code>。主会话需要属于当前用户，正在该工作区运行。加入已有的独立副本时必须提供对应的主会话。新会话有独立的消息记录，不会自动复制聊天内容。</p>
 <ol>
 <li>每次调用 <code>POST /turns</code> 都必须传入 UUID 格式的 <code>clientMessageId</code>，包括插话。新消息使用新 ID，重试时保持原 ID 和原内容。普通入队响应含服务端分配的 <code>userMsgId</code> 和排队数 <code>waiting</code>。如果连接中断，先查 <code>GET /receipts/{clientMessageId}</code>。未确认送达时保留草稿，避免重复发送。</li>
 <li><code>GET /messages</code> 返回 <code>messages</code> 和 <code>hasMore</code>，每页按时间从早到晚排列。默认读取最近 20 条，最多 100 条。若 <code>hasMore</code> 为真，将本页首条消息的 ID 作为 <code>cursor</code> 获取更早的消息。</li>
-<li><code>GET /artifacts</code> 和 <code>GET /preview</code> 查询指定会话的产物与预览。<code>GET /changes</code> 展示该会话所在工作区的文件变化，同目录内其他会话的改动也可能出现。</li>
+<li><code>GET /artifacts</code> 和 <code>GET /preview</code> 查询主会话与侧聊共用的产物以及会话预览。<code>GET /changes</code> 展示该会话所在工作区的文件变化，同目录内其他会话的改动也可能出现。</li>
 </ol>
 <h2 id="lifecycle">会话与沙箱</h2>
 <p><code>POST /api/conversations/{id}/close</code> 只关闭当前会话。用 <code>POST /api/conversations/{id}/restart</code> 在原工作区重启已关闭或失败的会话。</p>
@@ -194,7 +195,7 @@
     <a href="/guide/workspaces/"><span>上一篇</span><strong>项目与工作区</strong></a><a href="/help/agents-models/"><span>下一篇</span><strong>模型组与智能体</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#projects">选择工作位置</a></li><li class="outline-level-2"><a href="#handoff">交接与消息送达</a></li><li class="outline-level-2"><a href="#lifecycle">会话与沙箱</a></li><li class="outline-level-3"><a href="#stop-turn">停止指定轮次</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#projects">选择工作位置</a></li><li class="outline-level-2"><a href="#handoff">侧聊与消息送达</a></li><li class="outline-level-2"><a href="#lifecycle">会话与沙箱</a></li><li class="outline-level-3"><a href="#stop-turn">停止指定轮次</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

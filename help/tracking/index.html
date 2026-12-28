@@ -90,7 +90,7 @@
 <p>「用量统计」按模型与会话展示已上报的 Token 数据。如果部分回合没有上报，用量合计可能不完整。</p>
 <p>管理员可在「模型单价」中按每 100 万 Token 维护输入、输出、缓存读与缓存写单价；费用在查询时按当前单价动态估算，未配置单价的模型不计费用。模型名优先精确匹配，其次忽略大小写匹配。</p>
 <h2 id="audit">审计日志</h2>
-<p>「设置 → 审计」支持按时间、操作类型和调用方筛选记录并导出。排查交接时，先核对 <code>workspace_create</code> 与 <code>agent_handoff</code> 的调用，再从来源会话打开接收方会话查看进度。任务结果留在接收方会话。</p>
+<p>「设置 → 审计」支持按时间、操作类型和调用方筛选记录并导出。排查侧聊时，分别查看 <code>create_session</code> 与 <code>send_message</code> 的结果，再到目标会话确认执行状态。</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/tracking.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
