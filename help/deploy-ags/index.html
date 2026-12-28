@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/" aria-current="page">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/" aria-current="page">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/" aria-current="page">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/" aria-current="page">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -81,7 +81,8 @@
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
       <header class="doc-title"><h1>接入腾讯云 Agent Sandbox</h1><p>在腾讯云 Agent Sandbox（AGS）上部署并运行 Grasp 沙箱：准备镜像仓库与权限、发布沙箱工具、配置 E2B 网关并完成验证与排障。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#differences">与标准 E2B 的区别</a></li><li class="outline-level-2"><a href="#prerequisites">准备工作</a></li><li class="outline-level-3"><a href="#role">1. 拉取镜像的 CAM 角色</a></li><li class="outline-level-3"><a href="#permissions">2. 发布账号权限</a></li><li class="outline-level-3"><a href="#credentials">3. 凭据</a></li><li class="outline-level-2"><a href="#image">第 1 步：构建并推送镜像</a></li><li class="outline-level-2"><a href="#publish">第 2 步：发布沙箱工具</a></li><li class="outline-level-2"><a href="#configure">第 3 步：配置网关与 Grasp</a></li><li class="outline-level-2"><a href="#verify">第 4 步：部署验证与已知限制</a></li><li class="outline-level-2"><a href="#release">发布新版本与回滚</a></li><li class="outline-level-2"><a href="#troubleshooting">排障</a></li></ul></details>
-      <article class="doc-content"><p>腾讯云 Agent Sandbox（AGS，隶属 Agent Runtime 产品）提供与 E2B 兼容的控制接口及私有流量通道。Grasp 可直接复用内置 E2B 网关驱动，只需在网关配置中设置 <code>e2b.dialect: tencent-ags</code>，无需额外编写适配网关。沙箱同样支持<strong>保留内存状态的暂停与恢复</strong>，自动空闲回收机制与标准 E2B 一致。</p>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-ags-zh.mp4" poster="/assets/help/video/deploy-ags-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="配置并发布 AGS 沙箱工具。Gateway 调用 AGS，Runner 通过 WSS 向本池登记。验证会话、暂停和恢复。" title="配置并发布 AGS 沙箱工具。Gateway 调用 AGS，Runner 通过 WSS 向本池登记。验证会话、暂停和恢复。"></video></p>
+<p>腾讯云 Agent Sandbox（AGS，隶属 Agent Runtime 产品）提供与 E2B 兼容的控制接口及私有流量通道。Grasp 可直接复用内置 E2B 网关驱动，只需在网关配置中设置 <code>e2b.dialect: tencent-ags</code>，无需额外编写适配网关。沙箱同样支持<strong>保留内存状态的暂停与恢复</strong>，自动空闲回收机制与标准 E2B 一致。</p>
 <p>本章按顺序完成全流程接入：</p>
 <ol>
 <li>准备腾讯云资源：镜像仓库、镜像拉取角色与发布子账号权限；</li>
@@ -90,7 +91,7 @@
 <li>配置沙箱网关与 Grasp 并启动；</li>
 <li>完成端到端验证。</li>
 </ol>
-<p>按 <a href="/help/deploy-e2b/#boundary">E2B 部署边界</a> 配置连接。Runner 和沙箱内的 Runtime 主动连接 Grasp，服务商凭据保存在 Runner。</p>
+<p>按 <a href="/help/deploy-e2b/#boundary">E2B 部署边界</a> 配置连接。Grasp 访问 Gateway 的控制地址，沙箱内的 Runner 主动连接本池 Gateway，服务商凭据保存在 Gateway。</p>
 <h2 id="differences">与标准 E2B 的区别</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -162,7 +163,7 @@
 </tr>
 <tr>
 <td>运行主机</td>
-<td>Linux amd64 和 Docker Compose。Runner 与 AGS 沙箱均须能通过 HTTPS 和 WebSocket 访问 <code>GRASP_RUNNER_SERVERS</code>。</td>
+<td>Linux amd64 和 Docker Compose。AGS 沙箱需要能访问本池启动包下载入口及 WSS 注册入口。</td>
 </tr>
 <tr>
 <td>回连地址</td>
@@ -289,7 +290,7 @@ docker push &quot;$AGS_IMAGE_TAG&quot;
 </tr>
 <tr>
 <td><code>--name</code></td>
-<td>网关 YAML 中的模板名，对应 <code>sandbox.runners[]</code> 里的 <code>profile</code></td>
+<td>网关 YAML 中的模板名，对应 <code>sandbox.pools[]</code> 里的 <code>profile</code></td>
 </tr>
 <tr>
 <td><code>--cpu-count</code> / <code>--memory-mb</code></td>
@@ -345,7 +346,6 @@ docker push &quot;$AGS_IMAGE_TAG&quot;
 e2b:
   dialect: tencent-ags
   apiURL: https://api.ap-guangzhou.tencentags.com
-  stateDir: /data/e2b
   defaultTemplate: standard
   templates:
     standard: {templateID: sdt-xxxxxxxx, cpuCores: 4, memoryMB: 8192, diskGi: 19}
@@ -356,23 +356,37 @@ e2b:
 <pre><code class="language-dotenv">GRASP_CONFIG=/absolute/private/grasp.yaml
 E2B_GATEWAY_CONFIG=/absolute/private/gateway.ags.yaml
 E2B_API_KEY=&lt;AGS API Key&gt;
-GRASP_RUNNER_SECRET=replace-with-random-32-byte-secret
-GRASP_RUNNER_SERVERS=https://grasp.example.com
+SBGW_REDIS_URL=redis://redis.example.internal:6379/0
+SBGW_STATE_KEY=replace-with-base64-encoded-32-byte-key
+GRASP_GATEWAY_SECRET=replace-with-random-32-byte-secret
+SBGW_RUNNER_URL=wss://pool.example.com/runner
+SBGW_BOOTSTRAP_URL=https://pool.example.com
+GRASP_STORAGE_S3_BUCKET=grasp
+GRASP_STORAGE_S3_ACCESS_KEY_ID=REPLACE_WITH_ACCESS_KEY
+GRASP_STORAGE_S3_SECRET_ACCESS_KEY=REPLACE_WITH_SECRET_KEY
+GRASP_STORAGE_S3_REGION=us-east-1
+GRASP_SSH_SECRETS_DIR=/absolute/private/ssh
 GRASP_SECRETS_KEY=&lt;稳定的加密密钥&gt;
 GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
+GRASP_MCP_LISTEN=127.0.0.1:8094
 GRASP_MCP_ADVERTISE=https://grasp-callback.example.com
 </code></pre>
+<p>先准备一个网关可访问的 Redis 实例。为每个资源池运行一次 <code>openssl rand -base64 32</code>，生成独立的 <code>SBGW_STATE_KEY</code> 并单独备份。如需多副本，按<a href="/help/gateway/#replicas">网关配置</a>设置各副本的私有控制地址。更换副本时沿用这把密钥、Redis 地址和 PostgreSQL 数据库。Compose 会为网关注入 <code>SBGW_DB_DSN</code>，单独部署时需自行设置。</p>
+<p>提前创建 S3 桶。将名为 <code>sandbox</code> 和 <code>gateway</code> 的 SSH 私钥放在 <code>GRASP_SSH_SECRETS_DIR</code>，供各控制器只读挂载。多个控制器使用同一组密钥。</p>
 <ul>
+<li>将 <code>/runner</code> 的 WebSocket 升级转发到本池 Gateway 的 8093 端口，保留鉴权和身份请求头。每个沙箱的 Runner 仅维持一条出站连接。</li>
 <li><code>E2B_API_KEY</code> 填写 AGS API Key，供沙箱网关调用 AGS 控制面。</li>
-<li><code>GRASP_MCP_ADVERTISE</code> 必须为 AGS 沙箱公网可达的 HTTPS 地址，且仅放行 <code>/mcp/</code>、<code>/sandbox-inject/</code> 与 <code>GET /embed-api/origin/&lt;sessionId&gt;</code>，详见 <a href="/help/deploy-e2b/#boundary">E2B 部署边界</a>。</li>
+<li><code>SBGW_BOOTSTRAP_URL</code> 指向本池下载入口。跨主机时使用 HTTPS，仅将 <code>/bootstrap/</code> 转发到 Gateway 的 8091 端口。限制 Server 的 8092 端口和 Gateway 的 8090 控制端口仅供内部访问。</li>
+<li>将 <code>GRASP_MCP_ADVERTISE</code> 指向 Runner 可达的独立 HTTPS 源地址。该域名仅转发至 <code>GRASP_MCP_LISTEN</code>（127.0.0.1:8094）。网页、嵌入和启动包交付使用各自的监听。</li>
 <li><code>dialect</code> 与 <code>apiURL</code> 也可改由环境文件通过 <code>E2B_DIALECT=tencent-ags</code> 和 <code>E2B_API_URL=https://api.ap-guangzhou.tencentags.com</code> 传入；同时配置时以环境变量为准。</li>
 </ul>
 <p>启动服务并签发安装码：</p>
-<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml config --quiet
-docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml up -d --build
-docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
+<pre><code class="language-bash">bash deploy/postgres/credentials.sh /absolute/private/postgres.env
+docker compose --env-file /absolute/private/grasp-ags.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml config --quiet
+docker compose --env-file /absolute/private/grasp-ags.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml up -d --build
+docker compose --env-file /absolute/private/grasp-ags.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
 </code></pre>
-<p>在网页端使用安装码创建首位管理员。如需启用桌面模板，在 <code>sandbox.runners[]</code> 中指定 <code>profile: desktop</code>。</p>
+<p>在网页端使用安装码创建首位管理员。如需启用桌面模板，在 <code>sandbox.pools[]</code> 中指定 <code>profile: desktop</code>。</p>
 <h2 id="verify">第 4 步：部署验证与已知限制</h2>
 <p>模板探针无法替代完整业务验证。请在 Grasp 中新建 会话逐项核验：</p>
 <ul>
@@ -388,8 +402,8 @@ docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml ex
 <ul>
 <li>升级环境镜像时，请构建新 tag（切勿覆盖已有 tag），使用新的 <code>--tool-name</code> 重新发布，将网关 YAML 中的 <code>templateID</code> 替换为新工具 ID 后重启网关。</li>
 <li>保留上一版沙箱工具以便快速回滚：出现异常时将 <code>templateID</code> 切回旧值并重启网关即可，运行中的既有沙箱不受影响。</li>
-<li>灰度验证时可部署独立 Runner，用 <code>sandbox.default_runner</code> 指定新沙箱使用的资源池。</li>
-<li>多地域部署时，各地域分别完成镜像预热与工具创建，并为每个地域运行独立沙箱网关（配置各自的 <code>apiURL</code> 与 <code>stateDir</code>）。</li>
+<li>灰度验证时可部署独立 Gateway，用 <code>sandbox.default_pool</code> 指定新沙箱使用的资源池。</li>
+<li>多地域部署时，各地域分别完成镜像预热与工具创建，并为每个地域运行独立沙箱网关（分别配置 <code>apiURL</code>、网关数据库和状态密钥）。</li>
 <li>废弃的旧工具与预热缓存可在 AGS 控制台删除；仍被活动沙箱引用的预热缓存会被平台保护并拒绝删除。</li>
 </ul>
 <p>费用按 AGS 的 CPU、内存运行时长与存储计费，暂停状态、镜像预热与镜像仓库单独计费，详见<a href="https://cloud.tencent.com/document/product/1814/133249">腾讯云计费说明</a>。</p>
@@ -440,7 +454,7 @@ docker compose --env-file /absolute/private/grasp-ags.env -f compose.e2b.yaml ex
 </tr>
 <tr>
 <td>会话创建后卡在下载运行时</td>
-<td>沙箱无法连通 <code>GRASP_MCP_ADVERTISE</code>；确认其为公网可达的 HTTPS 地址且正确放行回连路径</td>
+<td>检查沙箱至本池 <code>SBGW_BOOTSTRAP_URL</code> 以及 Gateway 至 <code>SBGW_BOOTSTRAP_SOURCE</code> 的连接</td>
 </tr>
 </tbody>
 </table></div>

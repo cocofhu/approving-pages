@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>用 E2B 部署 · Grasp</title>
-  <meta name="description" content="从固定摘要镜像构建 E2B 模板，配置 Runner 和 Runtime 回连 Grasp，验证内网访问、沙箱暂停和恢复。">
+  <meta name="description" content="从固定摘要镜像构建 E2B 模板，配置 Gateway 控制地址和 Runner 登记，验证内网访问、沙箱暂停和恢复。">
   <link rel="canonical" href="https://www.approving-ai.com/help/deploy-e2b/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-e2b/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-e2b/">
@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/" aria-current="page">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/" aria-current="page">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,23 +72,25 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/" aria-current="page">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/" aria-current="page">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
-      <header class="doc-title"><h1>用 E2B 部署</h1><p>从固定摘要镜像构建 E2B 模板，配置 Runner 和 Runtime 回连 Grasp，验证内网访问、沙箱暂停和恢复。</p></header>
+      <header class="doc-title"><h1>用 E2B 部署</h1><p>从固定摘要镜像构建 E2B 模板，配置 Gateway 控制地址和 Runner 登记，验证内网访问、沙箱暂停和恢复。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#boundary">部署边界</a></li><li class="outline-level-2"><a href="#template">1. 从固定镜像构建模板</a></li><li class="outline-level-2"><a href="#start">2. 配置并启动</a></li><li class="outline-level-2"><a href="#internal-network">3. 内网访问</a></li><li class="outline-level-2"><a href="#lifecycle">4. 暂停、恢复与回收</a></li><li class="outline-level-2"><a href="#verify">5. 部署验证</a></li><li class="outline-level-2"><a href="#ags">腾讯云 Agent Sandbox（AGS）</a></li></ul></details>
-      <article class="doc-content"><p>E2B 驱动支持 E2B Cloud、自托管 E2B / Embed 和<a href="/help/deploy-ags/">腾讯云 Agent Sandbox</a>。E2B 支持保留内存状态的暂停与恢复。自动空闲回收仅对 E2B 生效。部署后请在目标服务上逐项验收。</p>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-e2b-zh.mp4" poster="/assets/help/video/deploy-e2b-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="构建 E2B 模板，分别配置启动包下载和 Runner 登记入口。通过会话验证暂停和恢复。" title="构建 E2B 模板，分别配置启动包下载和 Runner 登记入口。通过会话验证暂停和恢复。"></video></p>
+<p>E2B 驱动支持 E2B Cloud、自托管 E2B / Embed 和<a href="/help/deploy-ags/">腾讯云 Agent Sandbox</a>。E2B 支持保留内存状态的暂停与恢复。自动空闲回收仅对 E2B 生效。部署后请在目标服务上逐项验收。</p>
 <h2 id="boundary">部署边界</h2>
 <ul>
 <li>Linux amd64 宿主机，模板与宿主机架构保持一致。</li>
-<li>Compose 示例使用 host 网络。Server 和 Runner 可以分开部署。Runner 和每台沙箱都要能访问 <code>GRASP_RUNNER_SERVERS</code> 中的每个 HTTPS 地址。</li>
-<li>入口须在 Server 就绪前放行 <code>/_grasp/runner</code> 和 <code>/_grasp/runtime</code> 的 WebSocket 升级，保留鉴权和身份请求头。Runner 负责创建、暂停和恢复，沙箱内的 Runtime 承载 SSH、IDE、会话和预览流量。</li>
-<li>E2B 凭据只交给 Runner。用户通过 Grasp 访问沙箱，无需为 Runner 开放入站端口或映射沙箱端口。</li>
-<li><code>GRASP_MCP_ADVERTISE</code> 指向独立的沙箱回调入口，只转发 <code>/mcp/</code>、<code>/sandbox-inject/</code> 和 <code>GET /embed-api/origin/&lt;sessionId&gt;</code>。用户通过 <code>GRASP_PUBLIC_ADVERTISE</code> 访问网页。</li>
+<li>Compose 示例使用 host 网络。Server 通过 <code>http://127.0.0.1:8090</code> 访问 Gateway。</li>
+<li>将 <code>/runner</code> 的 WebSocket 升级转发到本池 Gateway 的 8093 端口，保留鉴权和身份请求头。每个沙箱的 Runner 仅维持一条出站连接。</li>
+<li>E2B 凭据只交给 Gateway。用户通过 Grasp 访问沙箱，控制端口仅供 Server 访问，无需映射沙箱端口。</li>
+<li><code>SBGW_BOOTSTRAP_URL</code> 指向本池下载入口。跨主机时使用 HTTPS，仅将 <code>/bootstrap/</code> 转发到 Gateway 的 8091 端口。限制 Server 的 8092 端口和 Gateway 的 8090 控制端口仅供内部访问。</li>
+<li>将 <code>GRASP_MCP_ADVERTISE</code> 指向 Runner 可达的独立 HTTPS 源地址。该域名仅转发至 <code>GRASP_MCP_LISTEN</code>（127.0.0.1:8094）。网页、嵌入和启动包交付使用各自的监听。</li>
 </ul>
 <h2 id="template">1. 从固定镜像构建模板</h2>
 <p>模板基于 Grasp 环境 OCI 镜像构建，须使用 <code>@sha256:</code> 不可变摘要固定版本。模板仅包含系统包、Agent CLI、SSH、code-server、Chromium 与引导程序；Grasp 运行时逻辑在创建沙箱时由服务端动态下发，升级运行时逻辑无需重建模板。</p>
@@ -122,7 +124,7 @@
 </tr>
 <tr>
 <td><code>--name</code></td>
-<td>网关 YAML 中的模板名称，对应 <code>sandbox.runners[]</code> 里的 <code>profile</code></td>
+<td>网关 YAML 中的模板名称，对应 <code>sandbox.pools[]</code> 里的 <code>profile</code></td>
 </tr>
 <tr>
 <td><code>--minimum-workspace-gib</code></td>
@@ -131,7 +133,7 @@
 </tbody>
 </table></div>
 <p>构建完成后，脚本会基于返回的 <code>templateID</code> 拉起一个禁用公网出入站、300 秒后自动销毁的<strong>探针沙箱</strong>，校验 CPU、内存、引导程序摘要、<code>IMAGE_LEVEL</code>、各编码工具 CLI 与实际可用空间，校验完毕自动销毁。成功结果中包含可直接复用的 <code>gatewayTemplates</code> 片段；如仅需校验参数计划，可附加 <code>--dry-run</code>。</p>
-<p>如需使用桌面镜像，请以桌面版镜像摘要附加 <code>--desktop</code> 另行构建模板（至少 <code>4</code> CPU、<code>8192</code> MiB 内存、<code>30</code> GiB 空间），并在 <code>sandbox.runners[]</code> 中通过 <code>profile: desktop</code> 指定。</p>
+<p>如需使用桌面镜像，请以桌面版镜像摘要附加 <code>--desktop</code> 另行构建模板（至少 <code>4</code> CPU、<code>8192</code> MiB 内存、<code>30</code> GiB 空间），并在 <code>sandbox.pools[]</code> 中通过 <code>profile: desktop</code> 指定。</p>
 <p>腾讯云 Agent Sandbox（AGS）不走上述模板构建流程，而是将镜像发布为沙箱工具，详见<a href="/help/deploy-ags/">接入腾讯云 Agent Sandbox</a>。</p>
 <h2 id="start">2. 配置并启动</h2>
 <p>将生成的 <code>gatewayTemplates</code> 写入网关 YAML 的 <code>e2b.templates</code>：</p>
@@ -139,7 +141,6 @@
 e2b:
   apiURL: https://api.e2b.example.com
   sandboxURL: https://sandbox.e2b.example.com
-  stateDir: /data/e2b
   templates:
     standard:
       templateID: replace-with-resolved-template-id
@@ -178,8 +179,11 @@ e2b:
 <pre><code class="language-dotenv">GRASP_CONFIG=/absolute/private/grasp.yaml
 E2B_GATEWAY_CONFIG=/absolute/private/gateway.e2b.yaml
 E2B_API_KEY=replace-with-provider-key
-GRASP_RUNNER_SECRET=replace-with-random-32-byte-secret
-GRASP_RUNNER_SERVERS=https://grasp.example.com
+SBGW_REDIS_URL=redis://redis.example.internal:6379/0
+SBGW_STATE_KEY=replace-with-base64-encoded-32-byte-key
+GRASP_GATEWAY_SECRET=replace-with-random-32-byte-secret
+SBGW_RUNNER_URL=wss://pool.example.com/runner
+SBGW_BOOTSTRAP_URL=https://pool.example.com
 GRASP_STORAGE_S3_BUCKET=grasp
 GRASP_STORAGE_S3_ACCESS_KEY_ID=REPLACE_WITH_ACCESS_KEY
 GRASP_STORAGE_S3_SECRET_ACCESS_KEY=REPLACE_WITH_SECRET_KEY
@@ -187,20 +191,23 @@ GRASP_STORAGE_S3_REGION=us-east-1
 GRASP_SSH_SECRETS_DIR=/absolute/private/ssh
 GRASP_SECRETS_KEY=replace-with-stable-encryption-key
 GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
+GRASP_MCP_LISTEN=127.0.0.1:8094
 GRASP_MCP_ADVERTISE=https://grasp-callback.example.com
 </code></pre>
+<p>先准备一个网关可访问的 Redis 实例。为每个资源池运行一次 <code>openssl rand -base64 32</code>，生成独立的 <code>SBGW_STATE_KEY</code> 并单独备份。如需多副本，按<a href="/help/gateway/#replicas">网关配置</a>设置各副本的私有控制地址。更换副本时沿用这把密钥、Redis 地址和 PostgreSQL 数据库。Compose 会为网关注入 <code>SBGW_DB_DSN</code>，单独部署时需自行设置。</p>
+<p>同机双副本可在环境文件设置 <code>SBGW_REPLICA_ID=a</code> 和 <code>SBGW_REPLICA_ORIGINS=a=https://gw-a.internal.example.com,b=https://gw-b.internal.example.com</code>。给下面所有 Compose 命令加上 <code>--profile replicas</code>，启用 ID 为 <code>b</code> 的 <code>gateway-b</code>。私有 HTTPS 源分别指向 8090、8190。将同一池的 <code>control_url</code> 指向两者前的私有负载均衡器，关闭自动重试，保留鉴权和升级头。把下载和 Runner 入口分别转发到 8091、8191 和 8093、8193。自托管时，两副本共用 <code>E2B_API_URL</code> 控制源和 <code>E2B_SANDBOX_URL</code> 私有流量代理。</p>
 <p>提前创建 S3 桶。将名为 <code>sandbox</code> 和 <code>gateway</code> 的 SSH 私钥放在 <code>GRASP_SSH_SECRETS_DIR</code>，供各控制器只读挂载。多个控制器使用同一组密钥。</p>
-<p>注意区分两把密钥：<code>E2B_API_KEY</code> 用于网关调用 E2B 接口，<code>GRASP_RUNNER_SECRET</code> 用于 Grasp 与网关之间的内部鉴权，切勿混用。</p>
+<p>注意区分两把密钥：<code>E2B_API_KEY</code> 用于网关调用 E2B 接口，<code>GRASP_GATEWAY_SECRET</code> 用于 Grasp 与网关之间的内部鉴权，切勿混用。</p>
 <p>Compose 使用 <code>e2b-postgres</code> 卷保存两个 PostgreSQL 数据库。请备份两个库并单独保管 <code>postgres.env</code>。</p>
 <pre><code class="language-bash">bash deploy/postgres/credentials.sh /absolute/private/postgres.env
 docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml config --quiet
 docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml up -d --build
-docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml exec -T runner /usr/local/bin/sandbox-gateway -healthcheck
+docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml exec -T gateway curl -q -fsS --noproxy '*' http://127.0.0.1:8090/readyz
 </code></pre>
 <p>Grasp 就绪后，使用同一环境文件签发安装码，并在网页创建首位管理员：</p>
 <pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/private/postgres.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
 </code></pre>
-<p>健康检查只验证 Runner 已连接。请另外创建项目并打开终端，确认沙箱内的 Runtime 也已连通。</p>
+<p>健康检查验证 Gateway 本机控制端口的就绪状态。请另外创建项目并打开终端，确认 Runner 登记并能收发数据。</p>
 <h2 id="internal-network">3. 内网访问</h2>
 <p>沙箱实例的出站规则独立于宿主机：宿主机能连通内网 Git、模型服务或 Grasp 回连入口，并不代表沙箱实例能连通。E2B 默认拦截 <code>10.0.0.0/8</code>、<code>172.16.0.0/12</code> 与 <code>192.168.0.0/16</code> 私有网段。</p>
 <p>在支持的自托管版本中，可在 <strong>E2B orchestrator 进程环境</strong>中配置放行例外（该配置不属于网关 YAML、Grasp 配置或沙箱内部环境变量）：</p>
@@ -220,8 +227,8 @@ docker compose --env-file /absolute/private/grasp-e2b.env --env-file /absolute/p
 <li>自动空闲回收与手动「停止环境」复用同一保存路径，<code>sandbox.idle_ttl_minutes</code>（默认 <code>360</code>）仅对 E2B 生效。</li>
 <li><code>sandbox_backup.keep: 1</code> 时采用原生内存暂停，恢复时重连原沙箱实例；<code>keep &gt; 1</code> 时创建具名内存快照并保留最近 <code>N</code> 份。</li>
 <li>模型回合结束 10 分钟后，Grasp 会在沙箱实例内部清理页面缓存并整理内存，将空闲内存归还宿主机，且不停止实例。</li>
-<li>恢复后 Runtime 会重新连接 Server。请重新打开已断开的终端和预览，重试请求前先核对会话记录。</li>
-<li>网关数据卷保存沙箱实例的恢复凭据（目录权限 <code>0700</code>，文件权限 <code>0600</code>），应视同敏感凭据纳入备份，切勿执行 <code>docker compose down -v</code> 删除。</li>
+<li>恢复后 Runner 会重新连接本池 Gateway。请重新打开已断开的终端和预览，重试请求前先核对会话记录。</li>
+<li>网关将沙箱恢复凭据加密后写入 PostgreSQL。恢复数据库时需要原来的 <code>SBGW_STATE_KEY</code>。</li>
 </ul>
 <p>更多生命周期细节见<a href="/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
 <h2 id="verify">5. 部署验证</h2>

@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -122,8 +122,8 @@
 </tbody>
 </table></div>
 <h2 id="server">Server</h2>
-<p>The Go service uses Gin for HTTP and GORM for data access. The <a href="https://github.com/cocofhu/grasp/blob/main/profiles/full.yaml">full profile</a> selects 17 plugins at build time. Each plugin has a <code>README.md</code>, a <code>plugin.yaml</code> manifest, an <code>architecture.json</code> module map and a <code>plugin.go</code> entry point.</p>
-<p><code>cmd/gen-plugins</code> reads the selected plugins and parts, checks the types of each plugin's <code>Inputs</code> and <code>Outputs</code>, and generates calls to <code>Register</code> in dependency order. <code>cmd/grasp</code> runs those calls. For example, <code>preview-expose</code> publishes <code>preview-expose.selector</code> so HTTP and MCP use the same preview domain policy. Each plugin constructs its own internal services.</p>
+<p>The Go service uses Gin for HTTP and GORM for data access. The <a href="https://github.com/cocofhu/grasp/blob/main/profiles/full.yaml">full profile</a> selects 19 plugins at build time. Each plugin has a <code>README.md</code>, a <code>plugin.yaml</code> manifest, an <code>architecture.json</code> module map and a <code>plugin.go</code> entry point.</p>
+<p><code>cmd/gen-plugins</code> reads the selected plugins and parts, checks the types of each plugin's <code>Inputs</code> and <code>Outputs</code>, and generates calls to <code>Register</code> in dependency order. <code>cmd/grasp</code> runs those calls. For example, Preview handles app registrations from MCP, browser addresses and feedback. The HTTP proxy reads the same registrations. Each plugin constructs its own internal services.</p>
 <h3 id="server-entry">Entry and access</h3>
 <p>The tables below use paths relative to <code>plugins/</code>. A plugin can contain several modules. Its <code>architecture.json</code> assigns each module to a layer.</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -143,20 +143,16 @@
 <td>Mount the Web application and static files and configure allowed frame ancestors</td>
 </tr>
 <tr>
-<td><code>preview-expose</code></td>
-<td>Select subdomain or disabled exposure for each Runner and match incoming preview hosts</td>
-</tr>
-<tr>
 <td><code>page-harness</code></td>
 <td>Supply the picker, annotations and floating chat through an HTTP extension point. Basic previews work without this plugin</td>
 </tr>
 <tr>
-<td><code>sandbox/ssh</code></td>
+<td><code>ssh-gateway/ssh</code></td>
 <td>Accept local IDE connections, select a sandbox by the <code>sbx-&lt;id&gt;</code> user name and authenticate registered keys</td>
 </tr>
 <tr>
-<td><code>agent-loop/browser</code></td>
-<td>Control pages over CDP (<code>9222</code>) and stream the desktop from websockify (<code>6080</code>) through noVNC</td>
+<td><code>desktop-browser/browser</code></td>
+<td>Open Browser (CDP) and Desktop (picture and sound) streams through the same pool Gateway for one desktop launch. Reconnect to an existing ordinary page</td>
 </tr>
 </tbody>
 </table></div>
@@ -206,8 +202,8 @@
 <td>Resolve and pin @ references from the selected conversation, GitHub and artifact sources within the caller's scope</td>
 </tr>
 <tr>
-<td><code>conversation/reporting</code>, <code>agent/onboarding</code></td>
-<td>Produce usage reports and set up the initial installation and default assistant</td>
+<td><code>conversation/platformstatus</code>, <code>agent/onboarding</code></td>
+<td>Query platform status and set up the initial installation and default assistant</td>
 </tr>
 </tbody>
 </table></div>
@@ -222,7 +218,11 @@
 <tbody>
 <tr>
 <td><code>identity</code></td>
-<td>Own accounts, authentication, installation settings, audit, embedded preview tickets and the token ledger. Usage types live in <code>identity/usage/api/tokens</code></td>
+<td>Own accounts, authentication, installation settings, audit and embedded preview tickets</td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td>Own the token ledger, S3 reports, startup replay, usage analytics, event pages and model pricing. Usage types live in <code>usage/api/tokens</code></td>
 </tr>
 <tr>
 <td><code>agent</code></td>
@@ -245,8 +245,8 @@
 <td>Save Git baselines and snapshots and compare files across sessions in one workspace</td>
 </tr>
 <tr>
-<td><code>artifact</code>, <code>agent-loop/preview</code></td>
-<td>Manage artifact versions and delivery, and register application previews and issue reports</td>
+<td><code>artifact</code>, <code>preview</code></td>
+<td>Manage artifact versions and delivery, and handle app registrations, preview addresses and issue reports</td>
 </tr>
 </tbody>
 </table></div>
@@ -283,7 +283,7 @@
 </table></div>
 <p>The root <code>kernel/</code> supplies registration, lifecycle, scope, configuration helpers, generic errors and localization. The host in <code>cmd/grasp/</code> owns deployment configuration, logging and schema assembly. Root <code>internal/</code> contains build tools, checks and test support. Plugins own their domain types, settings, codes and translations. An <code>internal/</code> directory inside a plugin limits access to implementation packages.</p>
 <h3 id="server-sandbox">Sandbox and workspace</h3>
-<p>Paths in this table are relative to the Runner client in <code>plugins/sandbox/gateway</code>. The ACP frame processor lives in <code>plugins/agent-loop/internal/acpchunk</code>.</p>
+<p>Paths in this table are relative to the Gateway client in <code>plugins/sandbox/gateway</code>. The ACP frame processor lives in <code>plugins/agent-loop/internal/acpchunk</code>.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -294,15 +294,19 @@
 <tbody>
 <tr>
 <td><code>manager.go</code>, <code>project_inputs.go</code>, <code>repository_env.go</code></td>
-<td>Allocate project resources through Runner and prepare bootstrap bundles and repository settings</td>
+<td>Allocate project resources through Gateway and prepare bootstrap bundles and repository settings</td>
 </tr>
 <tr>
-<td><code>gateway.go</code>, <code>gateway_connections.go</code>, <code>runner_inventory.go</code></td>
-<td>Resolve Runner pools and track the completeness of each inventory. Existing sandboxes retain their pool when the default changes</td>
+<td><code>gateway.go</code>, <code>gateway_connections.go</code>, <code>inventory.go</code></td>
+<td>Resolve Gateway pools and track the completeness of each inventory. Existing sandboxes retain their pool when the default changes</td>
 </tr>
 <tr>
 <td><code>gateway_bridge.go</code></td>
-<td>Adapts local clients to Runtime streams</td>
+<td>Keep a loopback listener only for Session. Retire connections when their launch ends</td>
+</tr>
+<tr>
+<td><code>desktop.go</code></td>
+<td>Open fixed services for the authorized pool, instance and launch. Discovery and WebSocket upgrade each use a Browser stream. Discovery supplies only the browser path</td>
 </tr>
 <tr>
 <td><code>acp/</code></td>
@@ -412,11 +416,11 @@
 </tr>
 <tr>
 <td>Add a sandbox provider</td>
-<td>Implement <code>driver.Driver</code> in the Runner module. Keep the Server and Runtime protocols shared across drivers.</td>
+<td>Implement <code>driver.Driver</code> in the Gateway module. Keep the Server and Runtime protocols shared across drivers.</td>
 </tr>
 <tr>
 <td>Add a preview exposure strategy</td>
-<td>Register the provider in <code>plugins/preview-expose/module.go</code>. <a href="https://github.com/cocofhu/grasp/blob/main/plugins/preview-expose/api/SEAM.md">Preview exposure SEAM.md</a></td>
+<td>Register the provider in <code>plugins/preview/module.go</code>. <a href="https://github.com/cocofhu/grasp/blob/main/plugins/preview/internal/address/SEAM.md">Preview exposure SEAM.md</a></td>
 </tr>
 <tr>
 <td>Add a code hosting provider</td>
@@ -449,7 +453,7 @@
 <tbody>
 <tr>
 <td><code>api</code></td>
-<td>Serve sandbox lifecycle requests over the authenticated Runner control connection</td>
+<td>Authenticate HTTP lifecycle requests from Server with the pool key</td>
 </tr>
 <tr>
 <td><code>service</code></td>
@@ -469,9 +473,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>See <a href="/en/help/gateway-reference/">Runner options</a> and the <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md">Runner control API</a>.</p>
+<p>See <a href="/en/help/gateway-reference/">Gateway options</a> and the <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md">Gateway control API</a>.</p>
 <h2 id="sandbox">In-sandbox backend and runtime</h2>
-<p><code>sandbox-gateway/sandbox/cmd/backend</code> starts project services and opens the Runtime connection to Server.</p>
+<p><code>sandbox-gateway/sandbox/cmd/backend</code> starts project services and connects the Runner to the pool Gateway.</p>
 <p>The <code>backend</code> call chain, top to bottom:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>

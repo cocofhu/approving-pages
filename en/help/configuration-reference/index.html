@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/" aria-current="page">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/" aria-current="page">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/" aria-current="page">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/" aria-current="page">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -98,22 +98,6 @@
 </tr>
 </thead>
 <tbody>
-<tr id="option-platform-grasp-link-tls-addr">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_LINK_TLS_ADDR</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.link_tls_addr</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Optional HTTPS listener for machine links. Set together with link_tls_dir.</span></td>
-</tr>
-<tr id="option-platform-grasp-link-tls-dir">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_LINK_TLS_DIR</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.link_tls_dir</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Directory with tls.crt and tls.key for the machine link listener.</span></td>
-</tr>
 <tr id="option-platform-grasp-port">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PORT</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.port</code></span></td>
@@ -146,13 +130,21 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Deployment trust boundary; local-demo is loopback-only</span></td>
 </tr>
+<tr id="option-platform-grasp-mcp-listen">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_MCP_LISTEN</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.mcp_listen</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>host:port</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>:8094</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Dedicated HTTP listener for Runner platform tools and authorized references</span></td>
+</tr>
 <tr id="option-platform-grasp-mcp-advertise">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_MCP_ADVERTISE</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.mcp_advertise</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>derived</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>API base URL used by sandboxes for grasp-tool MCP</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>HTTP(S) origin of the restricted listener as reached by the Runner</span></td>
 </tr>
 <tr id="option-platform-grasp-public-advertise">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PUBLIC_ADVERTISE</code></span></td>
@@ -218,14 +210,6 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Concurrent turns per tenant across all nodes. Zero disables the limit. Pinned at first start.</span></td>
 </tr>
-<tr id="option-platform-grasp-auth-session-ttl">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>auth.session_ttl</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>duration</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>168h</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Session lifetime</span></td>
-</tr>
 <tr id="option-platform-grasp-preview-expose-strategy">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PREVIEW_EXPOSE_STRATEGY</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>preview.expose.strategy</code></span></td>
@@ -242,6 +226,14 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Wildcard subdomain preview base origin (HTTP(S) DNS hostname, no IP literals; production requires https and a separate registrable site)</span></td>
 </tr>
+<tr id="option-platform-grasp-auth-session-ttl">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>auth.session_ttl</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>duration</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>168h</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Session lifetime</span></td>
+</tr>
 <tr id="option-platform-grasp-redis-url">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_REDIS_URL</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>-</code></span></td>
@@ -250,21 +242,21 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Optional Redis URL for session notifications. Environment only. Leave empty for database polling.</span></td>
 </tr>
-<tr id="option-platform-grasp-sandbox-runners">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_RUNNERS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.runners</code></span></td>
+<tr id="option-platform-grasp-sandbox-pools">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_POOLS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.pools</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>local (GRASP_RUNNER_SECRET)</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Runner pools as YAML or JSON. Use api_key_env for secrets.</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Required YAML or JSON array of pools with id, control_url and a distinct credential (prefer api_key_env). HTTPS can use a private ca_file.</span></td>
 </tr>
-<tr id="option-platform-grasp-sandbox-default-runner">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_DEFAULT_RUNNER</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.default_runner</code></span></td>
+<tr id="option-platform-grasp-sandbox-default-pool">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_DEFAULT_POOL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.default_pool</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Runner pool for new sandboxes; existing sandboxes retain their binding</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Gateway pool for new sandboxes; existing sandboxes retain their binding</span></td>
 </tr>
 <tr id="option-platform-grasp-opencode-catalog-url">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_OPENCODE_CATALOG_URL</code></span></td>
@@ -356,7 +348,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-enabled">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_ENABLED</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.enabled</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.enabled</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>boolean</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
@@ -364,7 +356,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-listen">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_LISTEN</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.listen</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.listen</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>host:port</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>:2222</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
@@ -372,7 +364,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-public-host">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_PUBLIC_HOST</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.public_host</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.public_host</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
@@ -380,7 +372,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-public-port">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_PUBLIC_PORT</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.public_port</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.public_port</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>listen port</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
@@ -388,7 +380,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-host-key-path">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_HOST_KEY_PATH</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.host_key_path</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.host_key_path</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
@@ -396,7 +388,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-max-conns">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_MAX_CONNS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.max_conns</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.max_conns</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>200</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
@@ -404,7 +396,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-max-conns-per-sandbox">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_MAX_CONNS_PER_SANDBOX</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.max_conns_per_sandbox</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.max_conns_per_sandbox</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>10</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
@@ -412,7 +404,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-admins-only">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_ADMINS_ONLY</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.admins_only</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>plugins.ssh-gateway.admins_only</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Type</span><span>boolean</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
@@ -535,7 +527,7 @@
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/configuration-reference.md">Edit this page on GitHub</a></p>
       <nav class="doc-next" aria-label="Documentation">
-    <a href="/en/help/deploy-cloud/"><span>Previous</span><strong>Public cloud sandboxes</strong></a><a href="/en/help/gateway/"><span>Next</span><strong>Runner and previews</strong></a>
+    <a href="/en/help/deploy-cloud/"><span>Previous</span><strong>Public cloud sandboxes</strong></a><a href="/en/help/gateway/"><span>Next</span><strong>Gateway and previews</strong></a>
   </nav>
     </main>
     <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#gateway">Gateway, templates, and sandbox runtime</a></li><li class="outline-level-2"><a href="#platform">Grasp server options</a></li></ul></nav>

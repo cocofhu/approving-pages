@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/" aria-current="page">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/" aria-current="page">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/" aria-current="page">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/" aria-current="page">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -112,25 +112,26 @@
 <td>Applied after saving; see <a href="/en/help/settings/">General settings</a> for per-field timing.</td>
 </tr>
 <tr>
-<td>Ports, database, auth, and Runner pools</td>
+<td>Ports, database, auth, and Gateway pools</td>
 <td>Grasp YAML or server environment variables</td>
 <td>Restart the affected service after changes.</td>
 </tr>
 <tr>
 <td>Images, templates, CPU, memory, disk, and networking</td>
-<td>Backend-specific Runner YAML</td>
-<td>Restart the Runner and verify with a new sandbox.</td>
+<td>Backend-specific Gateway YAML</td>
+<td>Restart the Gateway and verify with a new sandbox.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Grasp reads its YAML file from <code>CONFIG_PATH</code> (default <code>config.yaml</code>), while the Runner reads <code>-config</code> or <code>SBGW_CONFIG</code>. Configure each pool on Server and provide each Runner with its own backend configuration.</p>
+<p>Grasp reads its YAML file from <code>CONFIG_PATH</code> (default <code>config.yaml</code>), while the Gateway reads <code>-config</code> or <code>SBGW_CONFIG</code>. Configure each pool on Server and provide each Gateway with its own backend configuration.</p>
+<p>Set <code>sandbox.pools[].control_url</code> on Server. On the Gateway, set the matching <code>SBGW_POOL_ID</code>, the private <code>SBGW_CONTROL_ADDR</code> and a dedicated <code>SBGW_RUNNER_ADDR</code>. Publish one stable <code>SBGW_RUNNER_URL</code> per pool. The release Compose file maps <code>SBGW_RUNNER_PORT</code> to the Gateway listener and WSS URL. Sandbox startup uses a short-lived grant on Gateway port 8091. Gateway reads the published batch from Server on private port 8092. MCP, artifacts and authorized references use separately authenticated platform routes.</p>
 <h2 id="backends">Choose a sandbox backend</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Backend</th>
 <th>Best suited for</th>
-<th>Runner configuration focus</th>
+<th>Gateway configuration focus</th>
 </tr>
 </thead>
 <tbody>
@@ -152,13 +153,13 @@
 </tbody>
 </table></div>
 <p>Follow the deployment guide for your chosen backend: <a href="/en/help/deploy-docker/">Docker</a> · <a href="/en/help/deploy-kubernetes/">Kubernetes</a> · <a href="/en/help/deploy-e2b/">E2B</a> · <a href="/en/help/deploy-cloud/">Public cloud sandboxes</a>.</p>
-<p>Runner selects the sandbox image or template. Release Compose maps <code>SANDBOX_IMAGE</code> to the Docker Runner's image setting. Closing one conversation keeps the project running. E2B reclaims idle sandboxes after <code>360</code> minutes by default. See <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
+<p>Gateway selects the sandbox image or template. Release Compose maps <code>SANDBOX_IMAGE</code> to the Docker Gateway's image setting. Closing one conversation keeps the project running. E2B reclaims idle sandboxes after <code>360</code> minutes by default. See <a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
 <h2 id="precedence">Determine the effective value</h2>
 <ul>
 <li>Standard server options resolve in order: <strong>process environment → YAML → built-in default</strong>.</li>
 <li>Fields editable in General settings resolve in order: <strong>process environment → saved UI value → YAML → built-in default</strong>. Setting the matching environment variable locks the UI field.</li>
 <li>Compose reads <code>.env</code> for variable substitution; verify that new keys are actually passed through container <code>environment</code> entries or mounted config files.</li>
-<li>Grasp's memory override defaults to <code>0</code> (defer to the Runner or template). If an older installation saved a nonzero value in the UI, reset it to <code>0</code> so new sandboxes follow the Runner configuration again.</li>
+<li>Grasp's memory override defaults to <code>0</code> (defer to the Gateway or template). If an older installation saved a nonzero value in the UI, reset it to <code>0</code> so new sandboxes follow the Gateway configuration again.</li>
 </ul>
 <h2 id="time-limits">Tell the time limits apart</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -179,7 +180,7 @@
 </tr>
 <tr>
 <td><code>sandbox.sandbox_create_timeout_seconds</code> (default <code>1200</code> seconds)</td>
-<td>Waits for the Runner to report sandbox readiness, including cold start; align with the Runner's <code>server.finalizeTimeoutSeconds</code>.</td>
+<td>Waits for the Gateway to report sandbox readiness, including cold start; align with the Gateway's <code>server.finalizeTimeoutSeconds</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -226,7 +227,7 @@
 <td>Authentication endpoint for Codex token renewal and device-code sign-in; honors <code>HTTPS_PROXY</code></td>
 </tr>
 <tr>
-<td><code>browser.max_tabs</code> and related</td>
+<td><code>plugins.desktop-browser.max_tabs</code> and related</td>
 <td><code>16</code></td>
 <td>Concurrency cap and idle cleanup for sandbox desktop preview tabs; see the <a href="https://github.com/cocofhu/grasp/blob/main/deploy/grasp/config.example.yaml">full Grasp example config</a></td>
 </tr>
@@ -235,10 +236,10 @@
 <p>See the <a href="/en/help/configuration-reference/">Configuration index</a> for the complete list of server options.</p>
 <h2 id="verify">Verify the deployment</h2>
 <ol>
-<li>Check Grasp at <code>/api/health</code>. In each Runner container run <code>/usr/local/bin/sandbox-gateway -healthcheck</code> with the service configuration. Success confirms at least one connection to a Server. Check the configured pool and driver in the startup logs.</li>
+<li>Check Grasp at <code>/api/health</code>. In each Compose Gateway container run <code>curl -q -fsS --noproxy '*' http://127.0.0.1:8090/readyz</code>. Success confirms that the local Gateway control listener returned HTTP 200 at <code>/readyz</code>. Check the configured pool and driver in the startup logs.</li>
 <li>Open Settings → General to confirm effective values, value sources, and environment lock states.</li>
-<li>Start a Conversation with your target agent and confirm its Runner pool, template, resources, and preview URL; follow <a href="/en/guide/first-run/">First run</a> to validate models and repository cloning.</li>
-<li>For Runner and sandbox runtime keys, see <a href="/en/help/gateway-reference/">Runner options</a> and the full <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">deployment reference</a>.</li>
+<li>Start a Conversation with your target agent and confirm its Gateway pool, template, resources, and preview URL; follow <a href="/en/guide/first-run/">First run</a> to validate models and repository cloning.</li>
+<li>For Gateway and sandbox runtime keys, see <a href="/en/help/gateway-reference/">Gateway options</a> and the full <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">deployment reference</a>.</li>
 </ol>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/configuration.md">Edit this page on GitHub</a></p>

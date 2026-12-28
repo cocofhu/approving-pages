@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/" aria-current="page">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/" aria-current="page">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/" aria-current="page">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/" aria-current="page">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -81,8 +81,8 @@
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
       <header class="doc-title"><h1>用 Kubernetes 部署</h1><p>在 Kubernetes 集群中部署 Grasp 与沙箱网关，在独立命名空间运行沙箱，涵盖 RBAC、密钥、入口、网络策略与验证。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#before">部署前确认</a></li><li class="outline-level-2"><a href="#manifests">1. 调整清单</a></li><li class="outline-level-2"><a href="#rbac">2. 先建权限，再建密钥</a></li><li class="outline-level-2"><a href="#deploy">3. 部署控制面与入口</a></li><li class="outline-level-2"><a href="#network">4. 网络策略</a></li><li class="outline-level-2"><a href="#verify">5. 部署验证</a></li><li class="outline-level-2"><a href="#data">数据与升级</a></li></ul></details>
-      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-k8s-zh.mp4" poster="/assets/help/video/deploy-k8s-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：改好 stack.example.yaml，先 apply RBAC 并用 kubectl auth can-i 核对，再部署控制面并等待 rollout；控制面在 grasp-system，网关用 ServiceAccount 在 grasp-sandboxes 创建沙箱 Pod 和 PVC；最后逐项验收。" title="动画：改好 stack.example.yaml，先 apply RBAC 并用 kubectl auth can-i 核对，再部署控制面并等待 rollout；控制面在 grasp-system，网关用 ServiceAccount 在 grasp-sandboxes 创建沙箱 Pod 和 PVC；最后逐项验收。"></video></p>
-<p><code>grasp-system</code> 运行 Grasp、Runner 和单副本 PostgreSQL 16 StatefulSet。Grasp 和 Runner 使用独立的数据库与账号。沙箱运行在 <code>grasp-sandboxes</code>，按需配置 Ingress。单实例数据库不提供高可用。</p>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-k8s-zh.mp4" poster="/assets/help/video/deploy-k8s-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="配置双 Gateway 副本、池内 TLS 与 Runner 登记。" title="配置双 Gateway 副本、池内 TLS 与 Runner 登记。"></video></p>
+<p><code>grasp-system</code> 运行 Grasp、Gateway 和单副本 PostgreSQL 16 StatefulSet。Grasp 和 Gateway 使用独立的数据库与账号。沙箱运行在 <code>grasp-sandboxes</code>，两个 Gateway Pod 可调度到同一节点，Runner 在集群内登记。Server、PostgreSQL 和 Redis 各一个实例，单节点故障会中断服务。</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -97,11 +97,11 @@
 </tr>
 <tr>
 <td><code>stack.example.yaml</code></td>
-<td>PostgreSQL StatefulSet 和内部 Service、Server 与 Runner 的配置和 Deployment，以及指向 Server 的 <code>grasp</code> 和 <code>grasp-links</code> 两个 Service</td>
+<td>PostgreSQL 与 Gateway StatefulSet、Redis 7、Server、内部 Service 和 TLS 代理</td>
 </tr>
 <tr>
 <td><code>ingress.example.yaml</code></td>
-<td>可选 HTTPS 入口（需集群已有 Ingress Controller 与证书）</td>
+<td>浏览器 HTTPS 入口</td>
 </tr>
 </tbody>
 </table></div>
@@ -139,23 +139,27 @@ cp sandbox-gateway/deploy/k8s/*.example.yaml &quot;$grasp_k8s_dir/&quot;
 </tr>
 <tr>
 <td><code>server.mcp_advertise</code></td>
-<td><code>http://grasp.grasp-system.svc.cluster.local:8080</code>，沙箱 Pod 回连 Grasp 的集群内地址</td>
+<td><code>http://grasp-runner-tools.grasp-system.svc.cluster.local:8094</code>，供 Runner 调用平台工具的独立集群内地址</td>
 </tr>
 <tr>
 <td><code>server.trusted_proxies</code></td>
 <td><code>192.0.2.0/24</code> 为占位值，需替换为 Ingress Controller Pod 连接 Grasp 所在的网段（Pod IP 会变化，勿填单个 <code>/32</code>）；无代理直连填 <code>[]</code></td>
 </tr>
 <tr>
-<td><code>sandbox.runners[0].id</code></td>
+<td><code>sandbox.pools[0].id</code></td>
 <td><code>cluster</code></td>
 </tr>
 <tr>
-<td><code>sandbox.runners[0].api_key_env</code></td>
-<td><code>GRASP_RUNNER_SECRET</code></td>
+<td><code>sandbox.pools[0].control_url</code></td>
+<td><code>http://sandbox-gateway:8090</code></td>
 </tr>
 <tr>
-<td><code>GRASP_RUNNER_SERVERS</code></td>
-<td>Grasp 的 HTTPS 入口，允许两个机器连接路径升级为 WebSocket</td>
+<td><code>sandbox.pools[0].api_key_env</code></td>
+<td><code>GRASP_GATEWAY_SECRET</code></td>
+</tr>
+<tr>
+<td><code>SBGW_RUNNER_URL</code></td>
+<td><code>wss://sandbox-gateway.grasp-system.svc:8444/runner</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -171,18 +175,31 @@ kubectl auth can-i get secrets -n grasp-sandboxes \
 kubectl auth can-i delete pods -n grasp-sandboxes \
   --as=system:serviceaccount:grasp-system:sandbox-gateway
 </code></pre>
-<p>每条检查都应返回 <code>yes</code>。Runner 在专用的 <code>grasp-sandboxes</code> 命名空间内管理 Deployment、Secret 和 PVC，读取 Pod 状态和日志，并在释放资源时删除残留 Pod。读取单个 Secret 用于确认清理结果。集群级权限仅用于读取和修正该命名空间的标签。请将其他服务的密钥放在不同的命名空间。</p>
+<p>每条检查都应返回 <code>yes</code>。Gateway 在专用的 <code>grasp-sandboxes</code> 命名空间内管理 Deployment、Secret 和 PVC，读取 Pod 状态和日志，并在释放资源时删除残留 Pod。读取单个 Secret 用于确认清理结果。集群级权限仅用于读取和修正该命名空间的标签。请将其他服务的密钥放在不同的命名空间。</p>
 <p>以下命令为新部署生成密钥。恢复同一版本的备份时，请使用备份中原有的加密主密钥。</p>
 <pre><code class="language-bash">(
   set -eC
   umask 077
-  openssl rand -hex 32 | tr -d '\n' &gt; &quot;$grasp_k8s_dir/runner-secret&quot;
+  openssl rand -hex 32 | tr -d '\n' &gt; &quot;$grasp_k8s_dir/gateway-secret&quot;
   openssl rand -base64 32 | tr -d '\n' &gt; &quot;$grasp_k8s_dir/secrets-key&quot;
 )
 </code></pre>
 <p>确认密钥文件不含末尾换行符后创建 Secret：</p>
 <p>先创建 S3 桶，在仓库外的 <code>$grasp_k8s_dir/s3.env</code> 中填写 <code>GRASP_STORAGE_S3_BUCKET</code>、<code>GRASP_STORAGE_S3_ACCESS_KEY_ID</code> 和 <code>GRASP_STORAGE_S3_SECRET_ACCESS_KEY</code>，按需配置端点、区域和路径式寻址。限制文件访问权限，并允许 Grasp Pod 访问对象存储。备份数据库时保留同一安装的完整 S3 前缀及两把 SSH 私钥。首次启动时，PostgreSQL 从 <code>grasp-postgres-init</code> 初始化空卷，创建 <code>grasp</code> 和 <code>grasp_gateway</code>。请保管 <code>postgres.env</code>。仅修改 Secret 无法更新库内密码。</p>
-<pre><code class="language-bash">bash deploy/postgres/credentials.sh &quot;$grasp_k8s_dir/postgres.env&quot;
+<p>从同一提交构建 Server（含 Runtime 包）、Gateway 与沙箱引导镜像，替换全部三个 <code>replace-with-revision</code> 标签。两个副本使用同一份 PostgreSQL 清单、Redis 和固定状态密钥。限制 8090 仅供 Server 访问，Redis 与副本端口仅供池内 Gateway 访问。请保留 <code>gateway.env</code>，重启时沿用原密钥。</p>
+<p>在受保护的部署目录放入池内 CA 公钥证书 <code>ca.crt</code>、证书链 <code>tls.crt</code> 和私钥 <code>tls.key</code>。证书的 DNS SAN 需包含 <code>sandbox-gateway.grasp-system.svc</code>、<code>sandbox-gateway-0.gateway-peers.grasp-system.svc</code>、<code>sandbox-gateway-1.gateway-peers.grasp-system.svc</code>。自定义命名空间时同步改名。各副本从 Pod 名取得 ID，使用同一份副本地址表。代理终止 TLS 并保留 HTTP/1.1 Upgrade，禁用请求重试。沙箱仅接收公开 CA。</p>
+<pre><code class="language-bash">(
+  set -eC
+  umask 077
+  {
+    printf 'REDIS_PASSWORD=%s\n' &quot;$(openssl rand -hex 32)&quot;
+    printf 'SBGW_STATE_KEY=%s\n' &quot;$(openssl rand -base64 32)&quot;
+  } &gt; &quot;$grasp_k8s_dir/gateway.env&quot;
+)
+kubectl -n grasp-system create configmap gateway-ca --from-file=ca.crt=&quot;$grasp_k8s_dir/ca.crt&quot;
+kubectl -n grasp-system create secret tls gateway-tls --cert=&quot;$grasp_k8s_dir/tls.crt&quot; --key=&quot;$grasp_k8s_dir/tls.key&quot;
+bash deploy/postgres/credentials.sh &quot;$grasp_k8s_dir/postgres.env&quot;
+kubectl -n grasp-system create secret generic gateway-state --from-env-file=&quot;$grasp_k8s_dir/gateway.env&quot;
 kubectl -n grasp-system create secret generic grasp-postgres --from-env-file=&quot;$grasp_k8s_dir/postgres.env&quot;
 kubectl -n grasp-system create configmap grasp-postgres-init --from-file=10-grasp.sql=deploy/postgres/init.sql
 ssh-keygen -q -t ed25519 -N '' -f &quot;$grasp_k8s_dir/sandbox&quot;
@@ -190,25 +207,26 @@ ssh-keygen -q -t ed25519 -N '' -f &quot;$grasp_k8s_dir/gateway&quot;
 kubectl -n grasp-system create secret generic grasp-object-store \
   --from-env-file=&quot;$grasp_k8s_dir/s3.env&quot;
 kubectl -n grasp-system create secret generic grasp-secrets \
-  --from-file=runner-secret=&quot;$grasp_k8s_dir/runner-secret&quot; \
+  --from-file=gateway-secret=&quot;$grasp_k8s_dir/gateway-secret&quot; \
   --from-file=secrets-key=&quot;$grasp_k8s_dir/secrets-key&quot; \
   --from-file=sandbox=&quot;$grasp_k8s_dir/sandbox&quot; \
   --from-file=gateway=&quot;$grasp_k8s_dir/gateway&quot;
 </code></pre>
 <h2 id="deploy">3. 部署控制面与入口</h2>
-<p>先准备 TLS 和 DNS，将 <code>GRASP_RUNNER_SERVERS</code> 设置为 Ingress 的 HTTPS 地址。两个机器连接路径在应用就绪前经 <code>grasp-links</code> 接入，确保 Runner 能在启动阶段注册。</p>
+<p>将 <code>grasp.example.com</code> 指向 Ingress，在 <code>grasp-system</code> 准备 TLS Secret <code>grasp-tls</code>。域名须与 <code>server.public_advertise</code> 一致。登记端口及副本端口保持集群内可见。</p>
 <pre><code class="language-bash">kubectl apply --dry-run=server -f &quot;$grasp_k8s_dir/stack.example.yaml&quot;
 kubectl apply -f &quot;$grasp_k8s_dir/stack.example.yaml&quot;
 kubectl apply -f &quot;$grasp_k8s_dir/ingress.example.yaml&quot;
 kubectl -n grasp-system rollout status statefulset/grasp-postgres --timeout=5m
-kubectl -n grasp-system rollout status deployment/sandbox-gateway --timeout=5m
+kubectl -n grasp-system rollout status deployment/gateway-redis --timeout=5m
+kubectl -n grasp-system rollout status statefulset/sandbox-gateway --timeout=5m
 kubectl -n grasp-system rollout status deployment/grasp --timeout=5m
 curl --fail --silent https://grasp.example.com/api/health
 </code></pre>
 <p>Grasp 就绪后签发一次性安装码，在登录页创建首位管理员（30 分钟内有效）：</p>
 <pre><code class="language-bash">kubectl -n grasp-system exec deployment/grasp -- /app/grasp-server setup-code
 </code></pre>
-<p>全新部署应使用空白 PVC、各自独立的数据库与专用沙箱命名空间。PostgreSQL 卷 <code>data-grasp-postgres-0</code> 须处于 <code>Bound</code> 状态。沙箱 PVC 会在首次创建沙箱时自动申请。Ingress 需支持 WebSocket Upgrade、长连接超时、大体积附件上传，并保留含端口的 <code>Host</code> 头。对外仅暴露 Grasp，网关、CDP 与 noVNC 均保持在集群内部。</p>
+<p>全新部署应使用空白 PVC、各自独立的数据库与专用沙箱命名空间。PostgreSQL 卷 <code>data-grasp-postgres-0</code> 须处于 <code>Bound</code> 状态。沙箱 PVC 会在首次创建沙箱时自动申请。Ingress 需支持 WebSocket Upgrade、长连接超时、大体积附件上传，并保留含端口的 <code>Host</code> 头。Gateway 控制与下载接口、CDP 和 noVNC 均保持集群内访问。</p>
 <h2 id="network">4. 网络策略</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -223,12 +241,36 @@ curl --fail --silent https://grasp.example.com/api/health
 <td>TCP <code>8080</code>（HTTP 与 WebSocket）</td>
 </tr>
 <tr>
-<td>Grasp、Runner → PostgreSQL</td>
+<td>Grasp、Gateway → PostgreSQL</td>
 <td><code>grasp-postgres</code> 的 TCP <code>5432</code></td>
 </tr>
 <tr>
-<td>Runner / Runtime → Grasp</td>
-<td>HTTPS 443, WebSocket <code>/_grasp/runner</code>, <code>/_grasp/runtime</code></td>
+<td>Grasp → Gateway</td>
+<td>HTTP <code>sandbox-gateway:8090</code></td>
+</tr>
+<tr>
+<td>kubelet → Gateway Pod</td>
+<td>HTTP 8090，启动与存活检查 <code>/healthz</code>，就绪检查 <code>/readyz</code></td>
+</tr>
+<tr>
+<td>沙箱 Pod → Gateway</td>
+<td>HTTP <code>sandbox-gateway.grasp-system.svc:8091</code>，凭短授权下载启动包</td>
+</tr>
+<tr>
+<td>Gateway → Server</td>
+<td>HTTP <code>grasp:8092</code>，读取已发布的启动包</td>
+</tr>
+<tr>
+<td>Runner → 本池 Gateway</td>
+<td><code>wss://sandbox-gateway.grasp-system.svc:8444/runner</code>，代理到本 Pod 的 8093</td>
+</tr>
+<tr>
+<td>Gateway → 对端</td>
+<td><code>gateway-peers</code> 下各自的 Pod DNS，HTTPS 8443</td>
+</tr>
+<tr>
+<td>Gateway → Redis</td>
+<td><code>SBGW_REDIS_URL</code> 指定的内部地址和端口，协调资源生命周期</td>
 </tr>
 <tr>
 <td>网关 → Kubernetes API</td>
@@ -236,7 +278,7 @@ curl --fail --silent https://grasp.example.com/api/health
 </tr>
 <tr>
 <td>沙箱 → Grasp</td>
-<td><code>mcp_advertise</code> 对应端口（<code>8080</code>）</td>
+<td>独立 Service <code>grasp-runner-tools</code> 的 8094，仅用于独立授权的 MCP、产物和授权引用等请求</td>
 </tr>
 <tr>
 <td>各 Pod → DNS 与上游服务</td>
@@ -247,7 +289,7 @@ curl --fail --silent https://grasp.example.com/api/health
 <p>若集群启用默认拒绝策略，请按上表补齐 NetworkPolicy。Pod 能否访问内网依赖 Pod DNS、CNI 路由、NetworkPolicy、节点防火墙与目标 ACL，宿主机节点可达并不代表 Pod 可达。</p>
 <h2 id="verify">5. 部署验证</h2>
 <pre><code class="language-bash">kubectl -n grasp-sandboxes get deployments,pods,pvc
-kubectl -n grasp-system logs deployment/sandbox-gateway --tail=100
+kubectl -n grasp-system logs -l app=sandbox-gateway -c gateway --prefix --tail=100
 </code></pre>
 <p>在 Grasp 中配置模型与 Git 凭据并新建测试会话。待沙箱 PVC 变为 <code>Bound</code>、Pod 变为 <code>Running</code> 后，逐项验证终端、文件持久化、Agent 与 MCP 往返、IDE WebSocket、应用预览及 noVNC。</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -276,7 +318,7 @@ kubectl -n grasp-system logs deployment/sandbox-gateway --tail=100
 </tr>
 <tr>
 <td>沙箱引导超时</td>
-<td>沙箱 Pod 到 Grasp Service 的 DNS 解析与 NetworkPolicy</td>
+<td>检查沙箱 Pod 到 Gateway 8091、Gateway 到 Server 8092 的 DNS 和网络策略</td>
 </tr>
 <tr>
 <td>多人并发登录返回 <code>429</code></td>
@@ -285,7 +327,7 @@ kubectl -n grasp-system logs deployment/sandbox-gateway --tail=100
 </tbody>
 </table></div>
 <h2 id="data">数据与升级</h2>
-<p>停止项目沙箱时，Grasp 先归档工作区、校验备份，再将工作区挂载设为只读并复核文件状态。Runner 确认释放后会删除沙箱的 Deployment、Secret 和 PVC。唤醒时，Runner 重新创建工作负载，Grasp 从备份恢复工作区。请将备份保存在独立的持久存储中。底层 PV 的保留取决于存储类的回收策略。不要通过删除命名空间来重启服务。</p>
+<p>停止项目沙箱时，Grasp 先归档工作区、校验备份，再将工作区挂载设为只读并复核文件状态。Gateway 确认释放后会删除沙箱的 Deployment、Secret 和 PVC。唤醒时，Gateway 重新创建工作负载，Grasp 从备份恢复工作区。请将备份保存在独立的持久存储中。底层 PV 的保留取决于存储类的回收策略。不要通过删除命名空间来重启服务。</p>
 <p>升级前请停止新任务并暂停写入，完整备份两个 PostgreSQL 数据库、S3 安装前缀、需保留的沙箱卷、ConfigMap、Secret 与当前镜像 digest。更新 ConfigMap 或 Secret 后须执行 <code>kubectl rollout restart</code>。从备份恢复时，请先保持 <code>orphanGC.enabled: false</code>，核对数据库记录与集群实际资源一致后再重新开启，防止误删沙箱。</p>
 <p>完整操作说明见仓库中的 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/k8s/README.md">Kubernetes 部署指南</a>。</p>
 </article>

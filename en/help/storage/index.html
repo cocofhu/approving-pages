@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/" aria-current="page">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/" aria-current="page">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/" aria-current="page">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/" aria-current="page">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -80,8 +80,14 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
       <header class="doc-title"><h1>Databases, file storage, and backups</h1><p>Configure the database, S3 and deployment keys and restore a complete installation.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#database">Database</a></li><li class="outline-level-2"><a href="#secrets-key">Credential encryption master key</a></li><li class="outline-level-2"><a href="#files">Attachment and artifact files</a></li><li class="outline-level-2"><a href="#workspace-archives">Workspace archives in S3</a></li><li class="outline-level-3"><a href="#s3">Configure S3</a></li><li class="outline-level-2"><a href="#backup">Backup and restore</a></li></ul></details>
-      <article class="doc-content"><p>Grasp stores persistent files in <strong>S3-compatible object storage</strong>. The database holds permissions, queues, receipts, leases, versions and file references. Redis can accelerate notifications. Each controller can start with empty scratch space.</p>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#chat-stream">Resuming chat output</a></li><li class="outline-level-2"><a href="#database">Database</a></li><li class="outline-level-2"><a href="#secrets-key">Credential encryption master key</a></li><li class="outline-level-2"><a href="#files">Attachment and artifact files</a></li><li class="outline-level-2"><a href="#workspace-archives">Workspace archives in S3</a></li><li class="outline-level-3"><a href="#s3">Configure S3</a></li><li class="outline-level-2"><a href="#backup">Backup and restore</a></li></ul></details>
+      <article class="doc-content"><p>Grasp stores persistent files in <strong>S3-compatible object storage</strong>. The database holds permissions, queues, receipts, leases, versions and file references. Each controller can start with empty scratch space.</p>
+<h2 id="chat-stream">Resuming chat output</h2>
+<p>For multiple Servers, share the installation database and set the same <code>GRASP_REDIS_URL</code> on every Server. Keep Redis on a private network. It carries notifications and holds temporary chat output, including tool events, for 24 hours after the last write to a turn. Configure the Gateway’s <code>SBGW_REDIS_URL</code> separately.</p>
+<p>After a Gateway change, the Server resumes from the last confirmed position on the original Worker and continues delivery over WebSocket. Without Redis, only the original Server process retains the active output. If a configured Redis becomes unreachable or a fragment is missing, replay stops before the gap. Avoid resubmitting the prompt. Completed replies remain available in chat history.</p>
+<p>You can close every chat tab while a reply is in progress. The message ID confirms that the Server accepted your request. The Server acknowledges delivery to the Worker only after the final reply commits. If the acknowledgement is lost, another Server can read the same receipt. The answer and usage are recorded once. A queue paused for review of an external action still needs the owner's decision.</p>
+<p>After a network interruption, the Server reconnects to the original Worker if it is still running. If the Worker exits, the Runner restarts or the sandbox is replaced, saved answers remain available and the queue can advance. A lost computation without a complete result appears as interrupted. Recovery never resends a prompt or tool request.</p>
+<p>If an external action has an unknown outcome, that chat pauses and retains its queued messages. Check the action using its call ID before choosing whether to continue or cancel those messages. Other chats can continue.</p>
 <h2 id="database">Database</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -104,7 +110,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Docker and Kubernetes deploy PostgreSQL 16 with separate databases and users for Grasp and Runner. Standalone binaries can use external databases. Set the driver and DSN for each service. Grasp creates its tables on first start.</p>
+<p>Docker and Kubernetes deploy PostgreSQL 16 with separate databases and users for Grasp and Gateway. Standalone binaries can use external databases. Set the driver and DSN for each service. Grasp creates its tables on first start.</p>
 <pre><code class="language-dotenv"># MySQL: Grasp passes the DSN as-is, so include charset and time parsing parameters
 GRASP_DB_DRIVER=mysql
 GRASP_DB_DSN='grasp:PASSWORD@tcp(db.example.com:3306)/grasp?charset=utf8mb4&amp;parseTime=True&amp;loc=Local'
@@ -113,7 +119,7 @@ GRASP_DB_DSN='grasp:PASSWORD@tcp(db.example.com:3306)/grasp?charset=utf8mb4&amp;
 GRASP_DB_DRIVER=postgres
 GRASP_DB_DSN='postgresql://grasp:PASSWORD@db.example.com:5432/grasp?sslmode=verify-full&amp;connect_timeout=10'
 </code></pre>
-<p>Configure the gateway database independently (<code>SBGW_DB_DRIVER</code>, <code>SBGW_DB_DSN</code>). Because Grasp and the gateway define different <code>sandboxes</code> table schemas, give each service its own database when sharing one server instance, and grant each account privileges to create tables and indexes and read/write its own schema. For a MySQL gateway, choose either a DSN or separate connection fields. The separate fields require <code>database.host</code>, <code>user</code>, and <code>name</code>, with optional <code>port</code> and <code>password</code>. The gateway adds <code>charset=utf8mb4&amp;parseTime=True&amp;loc=Local</code> when <code>params</code> is omitted.</p>
+<p>The sandbox gateway supports <strong>PostgreSQL only</strong>. Set <code>SBGW_DB_DRIVER=postgres</code> and point <code>SBGW_DB_DSN</code> to a dedicated database per pool. Grasp Server and the gateway can use the same PostgreSQL instance but have different <code>sandboxes</code> schemas. Grant each account table and index creation and read/write access to its own database. All Gateways require <code>SBGW_REDIS_URL</code> for Runner routes. Kubernetes and E2B deployments also need a stable <code>SBGW_STATE_KEY</code> shared by the replicas in that pool.</p>
 <h2 id="secrets-key">Credential encryption master key</h2>
 <p>Installation credentials (API keys, Git tokens, SSH keys) are encrypted in the database using a 32-byte random key supplied as Base64 via <code>security.secrets_key</code> or <code>GRASP_SECRETS_KEY</code>:</p>
 <pre><code class="language-bash">head -c 32 /dev/urandom | base64
@@ -265,7 +271,7 @@ GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
 </tr>
 <tr>
 <td>Gateway database</td>
-<td><code>grasp_gateway</code> in the Docker example</td>
+<td><code>grasp_gateway</code> in the Docker example. Back up <code>SBGW_STATE_KEY</code> separately for encrypted deployments.</td>
 </tr>
 <tr>
 <td>Deployment configuration</td>
@@ -273,7 +279,7 @@ GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
 </tr>
 </tbody>
 </table></div>
-<p>Pause writes and capture the database, object versions and Runner state at the same recovery point. Restore in isolation and check message history, downloads, Agent revisions and workspace recovery before resuming writes.</p>
+<p>Pause writes and capture the database, object versions and Gateway state at the same recovery point. Restore in isolation and check message history, downloads, Agent revisions and workspace recovery before resuming writes.</p>
 <p>Start with an empty database and a fresh S3 namespace. This release provides no import from an older deployment.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/storage.md">Edit this page on GitHub</a></p>
@@ -281,7 +287,7 @@ GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
     <a href="/en/help/configuration/"><span>Previous</span><strong>Deployment configuration</strong></a><a href="/en/help/security/"><span>Next</span><strong>Accounts and security</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#database">Database</a></li><li class="outline-level-2"><a href="#secrets-key">Credential encryption master key</a></li><li class="outline-level-2"><a href="#files">Attachment and artifact files</a></li><li class="outline-level-2"><a href="#workspace-archives">Workspace archives in S3</a></li><li class="outline-level-3"><a href="#s3">Configure S3</a></li><li class="outline-level-2"><a href="#backup">Backup and restore</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#chat-stream">Resuming chat output</a></li><li class="outline-level-2"><a href="#database">Database</a></li><li class="outline-level-2"><a href="#secrets-key">Credential encryption master key</a></li><li class="outline-level-2"><a href="#files">Attachment and artifact files</a></li><li class="outline-level-2"><a href="#workspace-archives">Workspace archives in S3</a></li><li class="outline-level-3"><a href="#s3">Configure S3</a></li><li class="outline-level-2"><a href="#backup">Backup and restore</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

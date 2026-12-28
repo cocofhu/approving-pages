@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -185,8 +185,8 @@
 </tbody>
 </table></div>
 <h2 id="server">服务端</h2>
-<p>服务端使用 Gin 处理 HTTP 请求，通过 GORM 访问数据库。<a href="https://github.com/cocofhu/grasp/blob/main/profiles/full.yaml">完整产品清单</a> 选择了 17 个编译期插件。每个插件目录下都有开发说明 <code>README.md</code>、构建清单 <code>plugin.yaml</code>、模块归属表 <code>architecture.json</code> 和入口 <code>plugin.go</code>。</p>
-<p><code>cmd/gen-plugins</code> 从产品清单读取插件和部件，检查各插件 <code>Inputs</code> 与 <code>Outputs</code> 的类型，生成按依赖顺序调用 <code>Register</code> 的 Go 代码。<code>cmd/grasp</code> 执行这些调用。例如 <code>preview-expose</code> 提供 <code>preview-expose.selector</code>，HTTP 和 MCP 使用同一个选择器处理预览域名。插件内的服务由插件自行构造。</p>
+<p>服务端使用 Gin 处理 HTTP 请求，通过 GORM 访问数据库。<a href="https://github.com/cocofhu/grasp/blob/main/profiles/full.yaml">完整产品清单</a> 选择了 19 个编译期插件。每个插件目录下都有开发说明 <code>README.md</code>、构建清单 <code>plugin.yaml</code>、模块归属表 <code>architecture.json</code> 和入口 <code>plugin.go</code>。</p>
+<p><code>cmd/gen-plugins</code> 从产品清单读取插件和部件，检查各插件 <code>Inputs</code> 与 <code>Outputs</code> 的类型，生成按依赖顺序调用 <code>Register</code> 的 Go 代码。<code>cmd/grasp</code> 执行这些调用。例如 Preview 负责 MCP 预览登记、页面地址和用户反馈，HTTP 代理使用同一份登记。插件内的服务由插件自行构造。</p>
 <h3 id="server-entry">入口与接入层</h3>
 <p>以下表格中的路径均相对于 <code>plugins/</code>。一个插件可以包含多个模块，模块的层级以各自的 <code>architecture.json</code> 为准。</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -206,20 +206,16 @@
 <td>挂载 Web 应用和静态资源，设置允许嵌入的来源</td>
 </tr>
 <tr>
-<td><code>preview-expose</code></td>
-<td>按 Runner 选择子域名或禁用独立域名预览，识别入站预览域名</td>
-</tr>
-<tr>
 <td><code>page-harness</code></td>
 <td>通过 HTTP 扩展点提供页面选取、标注和聊天窗口。移除插件仍可使用基础预览</td>
 </tr>
 <tr>
-<td><code>sandbox/ssh</code></td>
+<td><code>ssh-gateway/ssh</code></td>
 <td>本地 IDE 的 SSH 入口，按 <code>sbx-&lt;id&gt;</code> 用户名选择沙箱，用登记的公钥认证</td>
 </tr>
 <tr>
-<td><code>agent-loop/browser</code></td>
-<td>通过 CDP（<code>9222</code>）控制页面，经 noVNC 显示 websockify（<code>6080</code>）传回的桌面</td>
+<td><code>desktop-browser/browser</code></td>
+<td>用同一桌面启动绑定经本池 Gateway 打开 Browser（CDP）和 Desktop（画面、声音）流。重新连接沿用浏览器中已有的普通页面</td>
 </tr>
 </tbody>
 </table></div>
@@ -269,8 +265,8 @@
 <td>按产品选择会话、GitHub 和产物来源，在授权范围内解析并固定 @ 引用</td>
 </tr>
 <tr>
-<td><code>conversation/reporting</code>、<code>agent/onboarding</code></td>
-<td>生成用量统计，完成首次安装与默认助手配置</td>
+<td><code>conversation/platformstatus</code>、<code>agent/onboarding</code></td>
+<td>查询平台状态，完成首次安装与默认助手配置</td>
 </tr>
 </tbody>
 </table></div>
@@ -285,7 +281,11 @@
 <tbody>
 <tr>
 <td><code>identity</code></td>
-<td>管理账户、认证、安装设置、审计、预览抽屉票据和 Token 用量账本。用量类型在 <code>identity/usage/api/tokens</code></td>
+<td>管理账户、认证、安装设置、审计和预览抽屉票据</td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td>管理 Token 用量账本、S3 报告和启动重放，提供统计、明细和模型计价。用量类型在 <code>usage/api/tokens</code></td>
 </tr>
 <tr>
 <td><code>agent</code></td>
@@ -308,8 +308,8 @@
 <td>保存 Git 基线和快照，比较工作区文件改动，同一工作区的会话共享结果</td>
 </tr>
 <tr>
-<td><code>artifact</code>、<code>agent-loop/preview</code></td>
-<td>分别管理产物版本与交付、应用预览注册与问题记录</td>
+<td><code>artifact</code>、<code>preview</code></td>
+<td>分别管理产物版本与交付、应用预览登记、地址策略与问题记录</td>
 </tr>
 </tbody>
 </table></div>
@@ -346,7 +346,7 @@
 </table></div>
 <p>仓库根目录的 <code>kernel/</code> 提供注册、生命周期、作用域、配置读取工具、通用错误和国际化机制。<code>cmd/grasp/</code> 负责部署配置、日志和表注册汇总。根目录 <code>internal/</code> 只用于构建、检查和测试。插件维护业务类型、配置、自有错误和翻译。插件内部的 <code>internal/</code> 限制实现包的导入范围。</p>
 <h4 id="server-sandbox">沙箱客户端</h4>
-<p>Runner 客户端位于 <code>plugins/sandbox/gateway</code>，以下路径相对于该目录。ACP 数据帧由 <code>plugins/agent-loop/internal/acpchunk</code> 处理。</p>
+<p>Gateway 客户端位于 <code>plugins/sandbox/gateway</code>，以下路径相对于该目录。ACP 数据帧由 <code>plugins/agent-loop/internal/acpchunk</code> 处理。</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -357,15 +357,19 @@
 <tbody>
 <tr>
 <td><code>manager.go</code>、<code>project_inputs.go</code>、<code>repository_env.go</code></td>
-<td>通过 Runner 分配项目资源，准备启动包和仓库参数</td>
+<td>通过 Gateway 分配项目资源，准备启动包和仓库参数</td>
 </tr>
 <tr>
-<td><code>gateway.go</code>、<code>gateway_connections.go</code>、<code>runner_inventory.go</code></td>
+<td><code>gateway.go</code>、<code>gateway_connections.go</code>、<code>inventory.go</code></td>
 <td>解析资源池并区分各池的清单是否完整。修改默认池后，已有沙箱保持原绑定</td>
 </tr>
 <tr>
 <td><code>gateway_bridge.go</code></td>
-<td>把本地客户端连接转接到 Runtime 具名流</td>
+<td>只为 Session 保留回环监听。启动绑定失效时关闭关联的连接</td>
+</tr>
+<tr>
+<td><code>desktop.go</code></td>
+<td>按已授权沙箱的资源池、实例和本次启动打开固定服务。CDP 发现和 WebSocket 各用一条 Browser 流，发现结果只提供浏览器路径</td>
 </tr>
 <tr>
 <td><code>acp/</code></td>
@@ -475,11 +479,11 @@
 </tr>
 <tr>
 <td>加一种沙箱云厂商</td>
-<td>在 Runner 模块实现 <code>driver.Driver</code>，与其他驱动共用 Server 和 Runtime 协议。</td>
+<td>在 Gateway 模块实现 <code>driver.Driver</code>，与其他驱动共用 Server 和 Runtime 协议。</td>
 </tr>
 <tr>
 <td>加一种预览暴露方式</td>
-<td>从 <code>plugins/preview-expose/module.go</code> 登记提供者。 <a href="https://github.com/cocofhu/grasp/blob/main/plugins/preview-expose/api/SEAM.md">预览暴露 SEAM.md</a></td>
+<td>从 <code>plugins/preview/module.go</code> 登记提供者。 <a href="https://github.com/cocofhu/grasp/blob/main/plugins/preview/internal/address/SEAM.md">预览暴露 SEAM.md</a></td>
 </tr>
 <tr>
 <td>加一种代码托管实现</td>
@@ -520,7 +524,7 @@
 <tbody>
 <tr>
 <td><code>api</code></td>
-<td>通过 Runner 已认证的控制连接处理沙箱生命周期请求</td>
+<td>接收 Server 发起的 HTTP 控制请求，校验池密钥后处理沙箱生命周期操作</td>
 </tr>
 <tr>
 <td><code>service</code></td>
@@ -540,7 +544,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>配置项见<a href="/help/gateway-reference/">Runner 参数</a>，接口定义见 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md">Sandbox Gateway API</a>。</p>
+<p>配置项见<a href="/help/gateway-reference/">Gateway 参数</a>，接口定义见 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md">Sandbox Gateway API</a>。</p>
 <h2 id="sandbox">沙箱内 backend 与运行时</h2>
 <p><code>sandbox-gateway/sandbox/cmd/backend</code> 启动项目服务并主动连接 Server。</p>
 <p><code>backend</code> 从上到下的调用链：</p>

@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/" aria-current="page">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/" aria-current="page">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/" aria-current="page">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/" aria-current="page">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -98,22 +98,6 @@
 </tr>
 </thead>
 <tbody>
-<tr id="option-platform-grasp-link-tls-addr">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_LINK_TLS_ADDR</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.link_tls_addr</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>机器连接的可选 HTTPS 监听地址。与 GRASP_LINK_TLS_DIR 一起设置</span></td>
-</tr>
-<tr id="option-platform-grasp-link-tls-dir">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_LINK_TLS_DIR</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.link_tls_dir</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>机器连接使用的 tls.crt 和 tls.key 所在目录</span></td>
-</tr>
 <tr id="option-platform-grasp-port">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_PORT</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.port</code></span></td>
@@ -146,13 +130,21 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>部署信任边界；local-demo 仅限 loopback，共享或对外部署须设为 production</span></td>
 </tr>
+<tr id="option-platform-grasp-mcp-listen">
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_MCP_LISTEN</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.mcp_listen</code></span></td>
+<td><span class="reference-label" aria-hidden="true">类型</span><span>host:port</span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>:8094</code></span></td>
+<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>Runner 受限入口的独立 HTTP 监听地址</span></td>
+</tr>
 <tr id="option-platform-grasp-mcp-advertise">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_MCP_ADVERTISE</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>server.mcp_advertise</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>URL</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>derived</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>沙箱回连 grasp-tool MCP 的 API 地址（Base URL）</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>Runner 可达的受限入口 HTTP(S) 源地址</span></td>
 </tr>
 <tr id="option-platform-grasp-public-advertise">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_PUBLIC_ADVERTISE</code></span></td>
@@ -218,14 +210,6 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>租户所有节点合计的并发回合上限，0 表示不限，首次启动时固定</span></td>
 </tr>
-<tr id="option-platform-grasp-auth-session-ttl">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>auth.session_ttl</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>duration</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>168h</code></span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>登录会话有效期</span></td>
-</tr>
 <tr id="option-platform-grasp-preview-expose-strategy">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_PREVIEW_EXPOSE_STRATEGY</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>preview.expose.strategy</code></span></td>
@@ -242,6 +226,14 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>通配子域名预览基址（HTTP(S) 域名 origin，拒绝 IP；production 模式要求 HTTPS 且与平台不同根域）</span></td>
 </tr>
+<tr id="option-platform-grasp-auth-session-ttl">
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>auth.session_ttl</code></span></td>
+<td><span class="reference-label" aria-hidden="true">类型</span><span>duration</span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>168h</code></span></td>
+<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>登录会话有效期</span></td>
+</tr>
 <tr id="option-platform-grasp-redis-url">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_REDIS_URL</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>-</code></span></td>
@@ -250,17 +242,17 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>敏感</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>仅通过环境变量提供的 Redis 连接地址。启用会话通知加速，未设置时从数据库轮询</span></td>
 </tr>
-<tr id="option-platform-grasp-sandbox-runners">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SANDBOX_RUNNERS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>sandbox.runners</code></span></td>
+<tr id="option-platform-grasp-sandbox-pools">
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SANDBOX_POOLS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>sandbox.pools</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>local (GRASP_RUNNER_SECRET)</code></span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>敏感</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>资源池的 YAML 或 JSON 列表。每项使用唯一 id，建议用 api_key_env 指定密钥环境变量</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>资源池的 YAML 或 JSON 列表。每池指定 id、control_url 和独立密钥 api_key_env，HTTPS 可选 ca_file</span></td>
 </tr>
-<tr id="option-platform-grasp-sandbox-default-runner">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SANDBOX_DEFAULT_RUNNER</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>sandbox.default_runner</code></span></td>
+<tr id="option-platform-grasp-sandbox-default-pool">
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SANDBOX_DEFAULT_POOL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>sandbox.default_pool</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>string</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -356,7 +348,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-enabled">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_ENABLED</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.enabled</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.enabled</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>boolean</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -364,7 +356,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-listen">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_LISTEN</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.listen</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.listen</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>host:port</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>:2222</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -372,7 +364,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-public-host">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_PUBLIC_HOST</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.public_host</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.public_host</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>string</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -380,7 +372,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-public-port">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_PUBLIC_PORT</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.public_port</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.public_port</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>listen port</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -388,7 +380,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-host-key-path">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_HOST_KEY_PATH</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.host_key_path</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.host_key_path</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>path</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>敏感</span></td>
@@ -396,7 +388,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-max-conns">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_MAX_CONNS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.max_conns</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.max_conns</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>200</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -404,7 +396,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-max-conns-per-sandbox">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_MAX_CONNS_PER_SANDBOX</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.max_conns_per_sandbox</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.max_conns_per_sandbox</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>10</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -412,7 +404,7 @@
 </tr>
 <tr id="option-platform-grasp-ssh-gateway-admins-only">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SSH_GATEWAY_ADMINS_ONLY</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>ssh_gateway.admins_only</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>plugins.ssh-gateway.admins_only</code></span></td>
 <td><span class="reference-label" aria-hidden="true">类型</span><span>boolean</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
@@ -535,7 +527,7 @@
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/configuration-reference.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">
-    <a href="/help/deploy-cloud/"><span>上一篇</span><strong>公有云沙箱</strong></a><a href="/help/gateway/"><span>下一篇</span><strong>Runner 与预览</strong></a>
+    <a href="/help/deploy-cloud/"><span>上一篇</span><strong>公有云沙箱</strong></a><a href="/help/gateway/"><span>下一篇</span><strong>Gateway 与预览</strong></a>
   </nav>
     </main>
     <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#gateway">沙箱网关、模板与运行时参数</a></li><li class="outline-level-2"><a href="#platform">Grasp 服务端字段</a></li></ul></nav>

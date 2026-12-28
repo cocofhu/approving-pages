@@ -116,7 +116,7 @@
             <p>Learn how projects, workspaces, conversations and tool permissions fit together.</p>
           </a></li><li><a class="help-card" href="/en/guide/architecture/">
             <h3>Architecture</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>How the browser, Grasp server, Runner and project Runtime communicate.</p>
+            <p>How the browser, Grasp server, Gateway and sandbox Runner communicate.</p>
           </a></li><li><a class="help-card" href="/en/guide/modules/">
             <h3>Module architecture</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Responsibilities and dependency direction of the web front end, each server layer, sandbox-gateway and the in-sandbox backend, module by module.</p>
@@ -176,22 +176,22 @@
             <p>Deploy Grasp and the Kubernetes sandbox gateway in a cluster with sandboxes isolated in a dedicated namespace, covering RBAC, secrets, ingress, networking, and verification.</p>
           </a></li><li><a class="help-card" href="/en/help/deploy-e2b/">
             <h3>E2B deployment</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Build a pinned E2B template, connect Runner and Runtime to Grasp, configure internal network access and verify pause and resume.</p>
+            <p>Build a pinned E2B template, configure Gateway control and Runner registration, configure internal network access and verify pause and resume.</p>
           </a></li><li><a class="help-card" href="/en/help/deploy-ags/">
             <h3>Tencent Cloud AGS</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Deploy and run Grasp sandboxes on Tencent Cloud Agent Sandbox (AGS)—prepare the registry and IAM permissions, publish a sandbox tool, configure the E2B gateway, and verify or troubleshoot the stack.</p>
           </a></li><li><a class="help-card" href="/en/help/deploy-cloud/">
             <h3>Public cloud sandboxes</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Connect a cloud sandbox provider using an E2B-compatible service or a Runner driver, then verify Runtime connectivity.</p>
+            <p>Connect a cloud sandbox provider using an E2B-compatible service or a Gateway driver, then verify Runner registration.</p>
           </a></li><li><a class="help-card" href="/en/help/configuration-reference/">
             <h3>Configuration index</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Find Grasp environment variables, YAML keys, defaults, and what each setting controls.</p>
           </a></li><li><a class="help-card" href="/en/help/gateway/">
-            <h3>Runner and previews</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Configure Runner pools, backend drivers, and preview exposure policies, and diagnose sandbox startup issues.</p>
+            <h3>Gateway and previews</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Configure Gateway pools, backend drivers, and preview exposure policies, and diagnose sandbox startup issues.</p>
           </a></li><li><a class="help-card" href="/en/help/gateway-reference/">
-            <h3>Runner options</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>Look up defaults and effects for Runner, Docker, Kubernetes, E2B, and sandbox runtime settings.</p>
+            <h3>Gateway options</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Look up defaults and effects for Gateway, Docker, Kubernetes, E2B, and sandbox runtime settings.</p>
           </a></li><li><a class="help-card" href="/en/help/sandbox-lifecycle/">
             <h3>Sandbox lifecycle</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>Compare idle reclaim, stop, restore, capacity, and cleanup behavior across Docker, Kubernetes, and E2B backends.</p>

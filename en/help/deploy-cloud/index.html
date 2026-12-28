@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Connect public cloud sandboxes · Grasp</title>
-  <meta name="description" content="Connect a cloud sandbox provider using an E2B-compatible service or a Runner driver, then verify Runtime connectivity.">
+  <meta name="description" content="Connect a cloud sandbox provider using an E2B-compatible service or a Gateway driver, then verify Runner registration.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/deploy-cloud/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-cloud/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-cloud/">
@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,16 +72,17 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/" aria-current="page">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
-      <header class="doc-title"><h1>Connect public cloud sandboxes</h1><p>Connect a cloud sandbox provider using an E2B-compatible service or a Runner driver, then verify Runtime connectivity.</p></header>
+      <header class="doc-title"><h1>Connect public cloud sandboxes</h1><p>Connect a cloud sandbox provider using an E2B-compatible service or a Gateway driver, then verify Runner registration.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#contract">Driver contract</a></li><li class="outline-level-2"><a href="#runtime">Runtime bootstrap</a></li><li class="outline-level-2"><a href="#data-plane">Data plane</a></li><li class="outline-level-2"><a href="#named-connections">Register resource pools</a></li><li class="outline-level-2"><a href="#verify">Verification</a></li></ul></details>
-      <article class="doc-content"><p>Grasp manages cloud sandboxes through a Runner for each resource pool.</p>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-cloud-en.mp4" poster="/assets/help/video/deploy-cloud-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Set a private control URL and key for the cloud pool, check Runner registration and verify creation, session traffic and cleanup." title="Set a private control URL and key for the cloud pool, check Runner registration and verify creation, session traffic and cleanup."></video></p>
+<p>Grasp manages cloud sandboxes through a Gateway for each resource pool.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -100,28 +101,31 @@
 </tr>
 <tr>
 <td>Another cloud API</td>
-<td>Implement a driver in the Runner to translate lifecycle operations into provider requests.</td>
+<td>Implement a driver in the Gateway to translate lifecycle operations into provider requests.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="contract">Driver contract</h2>
-<p>Keep provider credentials in the Runner. Persist the provider resource ID so that a restart can reconcile creation, inspection, logs, pause, resume and deletion. See the <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md">Runner contract</a>.</p>
+<p>Keep provider credentials in the Gateway. Persist the provider resource ID so that a restart can reconcile creation, inspection, logs, pause, resume and deletion. See the <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md">Gateway contract</a>.</p>
 <h2 id="runtime">Runtime bootstrap</h2>
-<p>Use a matching Server, Runner and Runtime bundle. The image starts <code>/grasp-bootstrap.sh</code>. Allow the sandbox to reach <code>server.mcp_advertise</code> for bootstrap downloads, MCP and artifacts.</p>
+<p>Use a matching Server, Gateway and Runtime bundle. The image starts <code>/grasp-bootstrap.sh</code>. Use the pool for bootstrap downloads and separate callbacks for MCP and artifacts.</p>
 <h2 id="data-plane">Data plane</h2>
-<p>Both the Runner and the Runtime must reach the HTTPS origins in <code>GRASP_RUNNER_SERVERS</code>. Allow WebSocket upgrades on <code>/_grasp/runner</code> and <code>/_grasp/runtime</code> during startup. The Runtime handles the session, IDE, SSH, desktop and application streams without publishing sandbox ports.</p>
+<p>The sandbox Runner opens one outbound WSS connection to its pool Gateway. Forward <code>/runner</code> with authorization and identity headers to port 8093. Use <code>SBGW_BOOTSTRAP_URL</code> for short-lived downloads. Keep separately authorized MCP, artifact and reference routes available.</p>
 <h2 id="named-connections">Register resource pools</h2>
 <pre><code class="language-yaml">sandbox:
-  runners:
+  pools:
     - id: docker-v1
-      api_key_env: DOCKER_RUNNER_SECRET
+      control_url: http://127.0.0.1:8090
+      api_key_env: DOCKER_GATEWAY_SECRET
     - id: cloud-v1
-      api_key_env: CLOUD_RUNNER_SECRET
-  default_runner: cloud-v1
+      control_url: https://cloud-gateway.example.com
+      ca_file: /run/grasp/cloud-ca.pem
+      api_key_env: CLOUD_GATEWAY_SECRET
+  default_pool: cloud-v1
 </code></pre>
-<p>Set the matching environment variables on the Server. Supply each Runner with its own <code>GRASP_RUNNER_ID</code> and the matching secret in <code>SBGW_API_KEYS</code>. Changing the default affects new allocations. Existing sandboxes remain bound to their original pool.</p>
+<p>Set the matching environment variables on the Server. Set the private listener in <code>SBGW_CONTROL_ADDR</code>, the pool ID in <code>SBGW_POOL_ID</code> and the matching secret in <code>SBGW_API_KEYS</code> on each Gateway. Changing the default affects new allocations. Existing sandboxes remain bound to their original pool.</p>
 <h2 id="verify">Verification</h2>
-<p>Run <code>sandbox-gateway -healthcheck</code> in the Runner service environment. Start a project, send a message, open the terminal and IDE, then restart the Runner and confirm the project still opens.</p>
+<p>Check that <code>GET /readyz</code> returns 200 on the private control listener of each Gateway. Start a project, send a message, open the terminal and IDE, then restart the Gateway and confirm the project still opens.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-cloud.md">Edit this page on GitHub</a></p>
       <nav class="doc-next" aria-label="Documentation">

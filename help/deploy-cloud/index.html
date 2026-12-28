@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>接入公有云沙箱 · Grasp</title>
-  <meta name="description" content="使用 E2B 兼容服务或 Runner 驱动接入公有云沙箱，配置多资源池并验证 Runtime 回连。">
+  <meta name="description" content="使用 E2B 兼容服务或 Gateway 驱动接入公有云沙箱，配置多资源池并验证 Runner 登记。">
   <link rel="canonical" href="https://www.approving-ai.com/help/deploy-cloud/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-cloud/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-cloud/">
@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,16 +72,17 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/" aria-current="page">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
-      <header class="doc-title"><h1>接入公有云沙箱</h1><p>使用 E2B 兼容服务或 Runner 驱动接入公有云沙箱，配置多资源池并验证 Runtime 回连。</p></header>
+      <header class="doc-title"><h1>接入公有云沙箱</h1><p>使用 E2B 兼容服务或 Gateway 驱动接入公有云沙箱，配置多资源池并验证 Runner 登记。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#contract">驱动契约</a></li><li class="outline-level-2"><a href="#runtime">运行时引导</a></li><li class="outline-level-2"><a href="#data-plane">数据通道</a></li><li class="outline-level-2"><a href="#named-connections">登记多个资源池</a></li><li class="outline-level-2"><a href="#verify">验证</a></li></ul></details>
-      <article class="doc-content"><p>每个资源池部署一个 Runner，由它管理云厂商的沙箱资源。</p>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-cloud-zh.mp4" poster="/assets/help/video/deploy-cloud-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="为公有云资源池配置独立的控制地址和密钥，检查 Runner 登记，实测沙箱创建、会话和清理。" title="为公有云资源池配置独立的控制地址和密钥，检查 Runner 登记，实测沙箱创建、会话和清理。"></video></p>
+<p>每个资源池部署一个 Gateway，由它管理云厂商的沙箱资源。</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -100,28 +101,31 @@
 </tr>
 <tr>
 <td>其他云厂商的沙箱 API</td>
-<td>在 Runner 中增加驱动，将生命周期操作转换为云厂商的 API 请求。</td>
+<td>在 Gateway 中增加驱动，将生命周期操作转换为云厂商的 API 请求。</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="contract">驱动契约</h2>
-<p>在 Runner 中保存云厂商凭据与资源标识，确保重启后仍能核对创建进度、查询状态、读取日志、暂停、恢复和释放资源。详见 <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md">Runner 契约</a>。</p>
+<p>在 Gateway 中保存云厂商凭据与资源标识，确保重启后仍能核对创建进度、查询状态、读取日志、暂停、恢复和释放资源。详见 <a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md">Gateway 契约</a>。</p>
 <h2 id="runtime">运行时引导</h2>
-<p>Server、Runner 和 Runtime 运行包应使用匹配的版本。镜像通过 <code>/grasp-bootstrap.sh</code> 启动。沙箱需要访问 <code>server.mcp_advertise</code>，用于引导下载、MCP 调用和产物传输。</p>
+<p>Server、Gateway 和 Runtime 运行包应使用匹配的版本。镜像通过 <code>/grasp-bootstrap.sh</code> 启动。沙箱从本池下载启动包，按独立授权使用 MCP 和产物服务。</p>
 <h2 id="data-plane">数据通道</h2>
-<p>Runner 和 Runtime 均需访问 <code>GRASP_RUNNER_SERVERS</code> 指定的 HTTPS 地址。启动期间就要允许 <code>/_grasp/runner</code> 和 <code>/_grasp/runtime</code> 升级为 WebSocket。会话、IDE、SSH、桌面与应用预览由 Runtime 提供，无需发布沙箱端口。</p>
+<p>每个沙箱的 Runner 只向本池 Gateway 建立一条出站 WSS。将 <code>/runner</code> 的升级请求、鉴权与身份头转发到 8093。启动包使用 <code>SBGW_BOOTSTRAP_URL</code> 和短授权。MCP、产物和授权引用继续使用各自的授权入口。</p>
 <h2 id="named-connections">登记多个资源池</h2>
 <pre><code class="language-yaml">sandbox:
-  runners:
+  pools:
     - id: docker-v1
-      api_key_env: DOCKER_RUNNER_SECRET
+      control_url: http://127.0.0.1:8090
+      api_key_env: DOCKER_GATEWAY_SECRET
     - id: cloud-v1
-      api_key_env: CLOUD_RUNNER_SECRET
-  default_runner: cloud-v1
+      control_url: https://cloud-gateway.example.com
+      ca_file: /run/grasp/cloud-ca.pem
+      api_key_env: CLOUD_GATEWAY_SECRET
+  default_pool: cloud-v1
 </code></pre>
-<p>在 Server 端设置示例中的两个密钥环境变量。每个 Runner 单独设置 <code>GRASP_RUNNER_ID</code>，将对应密钥写入 <code>SBGW_API_KEYS</code>。切换默认值会影响新分配的沙箱，已有沙箱继续使用创建时的资源池。</p>
+<p>在 Server 端设置示例中的两个密钥环境变量。每个 Gateway 单独设置内部监听地址 <code>SBGW_CONTROL_ADDR</code> 和资源池标识 <code>SBGW_POOL_ID</code>，将对应密钥写入 <code>SBGW_API_KEYS</code>。切换默认值会影响新分配的沙箱，已有沙箱继续使用创建时的资源池。</p>
 <h2 id="verify">验证</h2>
-<p>在 Runner 服务环境中执行 <code>sandbox-gateway -healthcheck</code>。新建项目并发送消息，打开终端和编辑器，再重启 Runner 验证项目仍可打开。</p>
+<p>在每个 Gateway 的内部控制端口确认 <code>GET /readyz</code> 返回 200。新建项目并发送消息，打开终端和编辑器，再重启 Gateway 验证项目仍可打开。</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/deploy-cloud.md">在 GitHub 上编辑此页</a></p>
       <nav class="doc-next" aria-label="文档目录">

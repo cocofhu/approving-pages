@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/" aria-current="page">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/" aria-current="page">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/" aria-current="page">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/" aria-current="page">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -81,7 +81,7 @@
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
       <header class="doc-title"><h1>用 Docker 部署</h1><p>在单台 Linux 主机上通过 Compose 运行 Grasp 与 Docker 驱动沙箱网关，完成配置、启动、网络配置与部署验证。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#before">部署前确认</a></li><li class="outline-level-2"><a href="#config">1. 准备部署配置</a></li><li class="outline-level-2"><a href="#network">2. 配置网络与入口</a></li><li class="outline-level-2"><a href="#start">3. 校验、拉取并启动</a></li><li class="outline-level-2"><a href="#verify">4. 部署验证</a></li><li class="outline-level-2"><a href="#data">数据、升级与恢复</a></li></ul></details>
-      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-docker-zh.mp4" poster="/assets/help/video/deploy-docker-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：在仓库外写好 production.env，用同一组 Compose 参数校验、拉取并启动，健康检查通过；Grasp 与 Docker 网关同机 host 网络，网关经 docker.sock 创建沙箱容器；最后逐项验收终端、文件、Agent 往返、IDE、预览和 noVNC。" title="动画：在仓库外写好 production.env，用同一组 Compose 参数校验、拉取并启动，健康检查通过；Grasp 与 Docker 网关同机 host 网络，网关经 docker.sock 创建沙箱容器；最后逐项验收终端、文件、Agent 往返、IDE、预览和 noVNC。"></video></p>
+      <article class="doc-content"><p><video class="doc-motion" src="/assets/help/video/deploy-docker-zh.mp4" poster="/assets/help/video/deploy-docker-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="生成 Gateway 证书，校验并启动 Compose 服务。沙箱内的 Runner 连到 Gateway 的 18443 端口。打开会话检查终端、文件、Agent、IDE、预览和桌面。" title="生成 Gateway 证书，校验并启动 Compose 服务。沙箱内的 Runner 连到 Gateway 的 18443 端口。打开会话检查终端、文件、Agent、IDE、预览和桌面。"></video></p>
 <p>Docker 驱动适用于单台 Linux 主机：Grasp 与沙箱网关同机运行，沙箱作为容器运行在宿主机 Docker 引擎上。如只需本机体验，请直接参考<a href="/guide/quick-start/">快速开始</a>；下文为共享或生产环境的完整部署步骤。</p>
 <h2 id="before">部署前确认</h2>
 <blockquote>
@@ -90,7 +90,7 @@
 <ul>
 <li>一台 Linux amd64 主机，已安装 Git、Docker Engine 与 Compose v2，部署账号具备访问 Docker socket 的权限。</li>
 <li>已准备域名、TLS 反向代理及容量充足的持久磁盘。</li>
-<li>Server 的应用端口和机器连接端口默认分别为 8080 和 18443。</li>
+<li>Server 在 8080 提供网页和 API。Gateway 在 18443 接收本池 Runner 的 WSS 登记。</li>
 <li>网关挂载 <code>/var/run/docker.sock</code>，沙箱以 <code>privileged</code> 权限运行以支持 Docker-in-Docker。由于 Docker socket 权限等同宿主机管理员，该主机仅应运行受信任的工作负载。</li>
 </ul>
 <h2 id="config">1. 准备部署配置</h2>
@@ -102,7 +102,7 @@ cp sandbox-gateway/deploy/docker/compose.production.example.yaml \
 umask 077
 </code></pre>
 <p>首次部署时生成网关 API Key 与凭据加密主密钥。<code>GRASP_SECRETS_KEY</code> 一经设定切勿更换，否则已保存的凭据将无法解密：</p>
-<pre><code class="language-bash">openssl rand -hex 32       # GRASP_RUNNER_SECRET
+<pre><code class="language-bash">openssl rand -hex 32       # GRASP_GATEWAY_SECRET
 openssl rand -base64 32    # GRASP_SECRETS_KEY
 </code></pre>
 <p>编写 <code>$grasp_deploy_dir/production.env</code>，替换所有占位值后执行 <code>chmod 600</code>：</p>
@@ -110,8 +110,8 @@ openssl rand -base64 32    # GRASP_SECRETS_KEY
 SANDBOX_GATEWAY_IMAGE=ghcr.io/cocofhu/sandbox-gateway:5.2.0
 SANDBOX_IMAGE=ghcr.io/cocofhu/universal-sandbox:5.2.0
 GRASP_PORT=8080
-GRASP_LINK_TLS_PORT=18443
-GRASP_RUNNER_SECRET=REPLACE_WITH_GENERATED_RUNNER_SECRET
+SBGW_RUNNER_PORT=18443
+GRASP_GATEWAY_SECRET=REPLACE_WITH_GENERATED_GATEWAY_SECRET
 GRASP_STORAGE_S3_BUCKET=grasp
 GRASP_STORAGE_S3_ACCESS_KEY_ID=REPLACE_WITH_ACCESS_KEY
 GRASP_STORAGE_S3_SECRET_ACCESS_KEY=REPLACE_WITH_SECRET_KEY
@@ -119,7 +119,8 @@ GRASP_STORAGE_S3_REGION=us-east-1
 GRASP_SECRETS_KEY=REPLACE_WITH_GENERATED_BASE64_KEY
 GRASP_TRUSTED_PROXIES=127.0.0.1,::1
 GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
-GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
+GRASP_MCP_LISTEN=:8094
+GRASP_MCP_ADVERTISE=http://10.20.30.10:8094
 </code></pre>
 <p>提前创建 S3 桶。将名为 <code>sandbox</code> 和 <code>gateway</code> 的 SSH 私钥放在 <code>.localdata/secrets/</code>，供各控制器只读挂载。多个控制器使用同一组密钥。</p>
 <ul>
@@ -142,12 +143,24 @@ GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
 <td>浏览器访问 Grasp 的对外地址（含协议及非默认端口）</td>
 </tr>
 <tr>
-<td><code>GRASP_MCP_ADVERTISE</code></td>
-<td><strong>沙箱内部</strong>可访问的 Grasp 地址，用于拉取运行时包、调用 MCP 及回连服务；注意容器内的 <code>127.0.0.1</code> 指向容器自身</td>
+<td><code>GRASP_MCP_LISTEN</code>、<code>GRASP_MCP_ADVERTISE</code></td>
+<td>独立 HTTP 监听与 Runner 可达的受限源地址。跨信任边界时单独配置 HTTPS 代理。</td>
 </tr>
 <tr>
-<td>Runner / Runtime → Server</td>
-<td><code>https://host.docker.internal:18443</code></td>
+<td>Server → Gateway</td>
+<td><code>http://127.0.0.1:8090</code></td>
+</tr>
+<tr>
+<td>Runner → Gateway</td>
+<td><code>wss://host.docker.internal:18443/runner</code>，端口由 <code>SBGW_RUNNER_PORT</code> 指定</td>
+</tr>
+<tr>
+<td>沙箱 → Gateway</td>
+<td><code>http://host.docker.internal:8091/bootstrap/…</code>，凭短授权下载启动包</td>
+</tr>
+<tr>
+<td>Gateway → Server</td>
+<td><code>http://127.0.0.1:8092</code>，读取本次启动包</td>
 </tr>
 <tr>
 <td>沙箱 → 内网</td>
@@ -155,29 +168,29 @@ GRASP_MCP_ADVERTISE=http://10.20.30.10:8080
 </tr>
 </tbody>
 </table></div>
-<p>反向代理对外终止 HTTPS 并转发至 <code>8080</code>，须保留原始 Host（含端口，如 Nginx 中的 <code>proxy_set_header Host $http_host</code>）、透传 WebSocket Upgrade 并调大长连接超时。应用预览通过 <code>/preview/...</code> 代理，无需额外配置预览域名。请在宿主机防火墙中限制 <code>8080</code> 仅允许反向代理与沙箱回连，切勿向公网暴露 Docker socket、沙箱网关、CDP 或 noVNC 端口。</p>
+<p>反向代理将浏览器 HTTPS 与 WebSocket 流量转至 8080 并保留原始 Host。Runner 只可访问本池 Gateway 和 8094 受限入口。禁止沙箱直连 8080 业务、8090 控制和 8092 包读取端口。不要公开 Docker socket、CDP 或 noVNC。</p>
 <h2 id="start">3. 校验、拉取并启动</h2>
 <p>在仓库根目录使用同一组 Compose 参数执行全部操作：</p>
-<p>Compose 在本机 <code>127.0.0.1:15432</code> 启动 PostgreSQL 16，为 Grasp 与 Runner 分别建库。初始化只在空数据目录执行。请保留原始的 <code>postgres.env</code>。</p>
+<p>Compose 在本机 <code>127.0.0.1:15432</code> 启动 PostgreSQL 16，为 Grasp 与 Gateway 分别建库。初始化只在空数据目录执行。请保留原始的 <code>postgres.env</code>。</p>
 <pre><code class="language-bash">bash deploy/postgres/credentials.sh &quot;$grasp_deploy_dir/postgres.env&quot;
 grasp_compose=(docker compose --project-name grasp \
   --env-file &quot;$grasp_deploy_dir/production.env&quot; --env-file &quot;$grasp_deploy_dir/postgres.env&quot; \
   -f compose.release.yaml -f &quot;$grasp_deploy_dir/compose.production.yaml&quot;)
 &quot;${grasp_compose[@]}&quot; config --quiet
-bash scripts/runner-tls.sh .localdata/link-tls
+bash scripts/runner-tls.sh .localdata/runner-tls
 &quot;${grasp_compose[@]}&quot; pull
 docker pull ghcr.io/cocofhu/universal-sandbox:5.2.0
 &quot;${grasp_compose[@]}&quot; up -d
 &quot;${grasp_compose[@]}&quot; ps
 curl --fail --silent http://127.0.0.1:8080/api/health
-&quot;${grasp_compose[@]}&quot; exec -T runner /usr/local/bin/sandbox-gateway -healthcheck
+&quot;${grasp_compose[@]}&quot; exec -T gateway curl -q -fsS --noproxy '*' http://127.0.0.1:8090/readyz
 </code></pre>
 <p>服务就绪后签发一次性安装码，在登录页填写安装码、用户名与密码创建首位管理员：</p>
 <pre><code class="language-bash">&quot;${grasp_compose[@]}&quot; exec -T grasp /app/grasp-server setup-code
 </code></pre>
 <p>安装码 30 分钟内有效。<code>config --quiet</code> 仅做配置校验，不会在终端打印展开后的密钥。持久数据位于仓库根目录的 <code>.localdata</code>。后续运维请勿使用不带生产覆盖配置的 <code>./start.sh</code> 管理该栈。</p>
 <h2 id="verify">4. 部署验证</h2>
-<p>健康检查仅证明进程存活。请登录 Grasp，配置模型与 Git 凭据，新建测试会话并逐项验证：</p>
+<p>请使用自带 curl 的配套 Gateway 镜像。Compose 通过 <code>/readyz</code> 检查网关能否接收新工作。排空期间该端点返回 503，<code>/healthz</code> 仍返回 200。请登录 Grasp，配置模型与 Git 凭据，新建测试会话并逐项验证：</p>
 <ul>
 <li>沙箱顺利启动，终端可正常执行命令，文件在停止并唤醒沙箱后保持完整；</li>
 <li>Agent 与 MCP 往返调用正常；</li>
@@ -196,8 +209,8 @@ curl --connect-timeout 5 --max-time 15 -I https://git.internal.example.com
 </thead>
 <tbody>
 <tr>
-<td>Runner</td>
-<td><code>GRASP_RUNNER_SECRET</code>, <code>GRASP_LINK_TLS_PORT</code>, <code>tls.crt</code></td>
+<td>Gateway</td>
+<td><code>GRASP_GATEWAY_SECRET</code>, <code>SBGW_RUNNER_PORT</code>, <code>tls.crt</code></td>
 </tr>
 <tr>
 <td>多人并发登录返回 <code>429</code></td>
@@ -205,7 +218,7 @@ curl --connect-timeout 5 --max-time 15 -I https://git.internal.example.com
 </tr>
 <tr>
 <td>容器反复退出、运行时下载失败</td>
-<td>网关与沙箱日志，以及沙箱至 <code>GRASP_MCP_ADVERTISE</code> 的 DNS、路由与 TLS</td>
+<td>网关与沙箱日志，以及沙箱到 <code>SBGW_BOOTSTRAP_URL</code>、Gateway 到 <code>SBGW_BOOTSTRAP_SOURCE</code> 的 DNS、路由与 TLS</td>
 </tr>
 <tr>
 <td>页面正常，终端、IDE 或 noVNC 断连</td>
@@ -227,7 +240,7 @@ curl --connect-timeout 5 --max-time 15 -I https://git.internal.example.com
 </thead>
 <tbody>
 <tr>
-<td>Grasp 和 Runner 数据库</td>
+<td>Grasp 和 Gateway 数据库</td>
 <td><code>.localdata/postgres/</code>，分别使用 <code>grasp</code> 和 <code>grasp_gateway</code></td>
 </tr>
 <tr>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Grasp architecture</title>
-  <meta name="description" content="How the browser, Grasp server, Runner and project Runtime communicate.">
+  <meta name="description" content="How the browser, Grasp server, Gateway and sandbox Runner communicate.">
   <link rel="canonical" href="https://www.approving-ai.com/en/guide/architecture/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/architecture/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/architecture/">
@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,16 +72,16 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#start">Get started</a></nav>
-      <header class="doc-title"><h1>Grasp architecture</h1><p>How the browser, Grasp server, Runner and project Runtime communicate.</p></header>
+      <header class="doc-title"><h1>Grasp architecture</h1><p>How the browser, Grasp server, Gateway and sandbox Runner communicate.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#components">Components</a></li><li class="outline-level-2"><a href="#control-plane">Control plane</a></li><li class="outline-level-2"><a href="#turn">One Agent turn</a></li><li class="outline-level-2"><a href="#network">Network and connection direction</a></li><li class="outline-level-2"><a href="#gateways">Resource pools</a></li><li class="outline-level-2"><a href="#runtime-bundle">Image and runtime bundle</a></li><li class="outline-level-2"><a href="#data">Where data lives</a></li><li class="outline-level-2"><a href="#security">Security boundaries</a></li></ul></details>
-      <article class="doc-content"><p>The <strong>Grasp server</strong> serves the interface, orchestrates work and stores data. <strong>Runner</strong> manages sandbox resources. The <strong>Runtime</strong> in each sandbox connects to Grasp to carry chat, IDE, application preview and desktop traffic. See <a href="/en/guide/modules/">Module architecture</a> for package responsibilities.</p>
+      <article class="doc-content"><p>The <strong>Grasp server</strong> serves the interface, orchestrates work and stores data. <strong>Gateway</strong> manages sandbox resources. The <strong>Runner</strong> in each sandbox connects to its Gateway to carry chat, IDE, application preview and desktop traffic. See <a href="/en/guide/modules/">Module architecture</a> for package responsibilities.</p>
 <h2 id="components">Components</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -98,7 +98,7 @@
 <td>Vue 3 project and conversation views. The release image serves it from the Grasp server on the same <code>8080</code> port as the API</td>
 </tr>
 <tr>
-<td>Runner</td>
+<td>Gateway</td>
 <td><code>sandbox-gateway/gateway/</code></td>
 <td>Creates, stops, restores and removes sandboxes using one driver per pool</td>
 </tr>
@@ -110,7 +110,7 @@
 <tr>
 <td>Runtime bundle</td>
 <td><code>sandbox-gateway/sandbox/</code></td>
-<td>The server delivers startup scripts, the agent bridge and the services that connect the project to Grasp</td>
+<td>Server publishes the bundle. The pool Gateway delivers startup scripts, the agent bridge and the Runner to the sandbox</td>
 </tr>
 </tbody>
 </table></div>
@@ -121,14 +121,18 @@
 <li>Check ownership of the project and workspace and look up the request ID.</li>
 <li>Save the message and receipt together. Process the queue in order while other conversations run independently.</li>
 <li>Deliver input over the chat connection. Check the token and grants on every MCP call.</li>
-<li>Record replies and usage in each conversation. An authorized <code>agent_handoff</code> opens a separate chat and queues only the explicit task. The caller receives a queue acknowledgment without waiting for or forwarding the recipient’s reply.</li>
+<li>Record replies and usage in each conversation. An authorized <code>agent_handoff</code> targets an existing chat or creates one by agent name. The server commits version grants, queue entry and receipt together. The caller receives a queue acknowledgment without waiting for or forwarding the recipient’s reply.</li>
 </ol>
 <h2 id="network">Network and connection direction</h2>
-<p>Allow WebSocket upgrades at <code>/_grasp/runner</code> and <code>/_grasp/runtime</code> before application readiness. The first connection handles lifecycle and the second carries named project services. Preserve authorization and machine headers. The project must also reach <code>server.mcp_advertise</code> for bundles and tools.</p>
+<p>Each Runner opens one outbound WSS connection to its pool Gateway. Server requests named service streams over the private control endpoint on port 8090. In a replicated pool, a Gateway can forward an open once to the recorded holder, which checks the current connection before dispatch.</p>
+<p>In Docker Compose, Gateway terminates TLS on port 18443. In the Kubernetes example, the Runner registers at <code>wss://sandbox-gateway.grasp-system.svc:8444/runner</code>. The proxy in the Gateway Pod terminates TLS on port 8444 and forwards only the exact path <code>/runner</code> to <code>127.0.0.1:8093</code>, preserving the WebSocket upgrade, authorization and identity headers.</p>
+<p>Runner registration and chat Workers have independent lifetimes. The holder rechecks ownership before delivering another command on an existing session. After a reconnect, a running Worker retains the turn and its operation ID. See <a href="/en/help/gateway/#replicas">Multiple gateway replicas</a>.</p>
+<p>Sandbox startup uses a short-lived grant on Gateway port 8091. Gateway reads the published batch from Server on private port 8092.</p>
+<p>The Runner also has a single HTTP(S) origin for platform tools, artifacts and authorized references. Server listens separately on port 8094 by default. Chat, interaction and control traffic stays on the pool Gateway. Keep the browser API and bundle reader off the Runner network. See <a href="/en/help/security/#addresses">access settings</a>.</p>
 <h2 id="gateways">Resource pools</h2>
-<p>Build Grasp Server, Runner and the Runtime bundle from one revision. Give each pool a stable ID in <code>sandbox.runners</code> and an independent secret via <code>api_key_env</code>. The default pool is <code>local</code> using <code>GRASP_RUNNER_SECRET</code>. When there is more than one pool, set <code>sandbox.default_runner</code>. Existing allocations keep their pool.</p>
-<p>On Runner, set <code>GRASP_RUNNER_ID</code>, the same secret as <code>SBGW_API_KEYS</code> and a reachable HTTPS origin as <code>GRASP_RUNNER_SERVERS</code>. Both Runner and the projects need access to this origin. Use one random secret of at least 32 bytes per pool. Start with dedicated storage.</p>
-<p>Server starts reconciliation when any configured Runner answers the capability probe. An offline pool reports unknown live status. The other pools keep serving their projects. If the default pool is offline, restore it before retrying a new allocation. An unconfirmed allocation keeps its quota until the responsible pool is known or every pool has returned a full inventory.</p>
+<p>Build Server, Gateway and the Runtime bundle from one revision. In <code>sandbox.pools</code>, give each pool a unique <code>id</code>, an HTTP(S) origin in <code>control_url</code> and a separate credential via <code>api_key_env</code>. HTTPS verifies the host against system roots or the private PEM bundle in that pool’s <code>ca_file</code>. Set <code>sandbox.default_pool</code> for multiple pools. It applies only to new allocations without an explicit pool. Existing projects retain their binding.</p>
+<p>On Gateway set <code>SBGW_CONTROL_ADDR</code>, <code>SBGW_POOL_ID</code>, a unique <code>SBGW_API_KEYS</code> secret of at least 32 bytes, <code>SBGW_RUNNER_ADDR</code> and <code>SBGW_RUNNER_URL=wss://pool.example.com/runner</code>.</p>
+<p>Server starts reconciliation when any configured Gateway answers the capability probe. An offline pool reports unknown live status. The other pools keep serving their projects. If the default pool is offline, restore it before retrying a new allocation. An unconfirmed allocation keeps its quota until the responsible pool is known or every pool has returned a full inventory.</p>
 <h2 id="runtime-bundle">Image and runtime bundle</h2>
 <p>The image holds only the environment. Grasp's logic ships in the runtime bundle, released with the Grasp server:</p>
 <ul>
@@ -136,7 +140,7 @@
 <li><strong>Running sandboxes</strong> keep their installed Runtime. Create a sandbox or perform a cold recreation to load a new bundle. Resuming an E2B snapshot may restore the previous version.</li>
 <li><strong>Compatibility</strong> is tracked by the image capability level <code>IMAGE_LEVEL</code>. The bundle declares the minimum level it needs; an older image fails to start and asks for a rebuild.</li>
 </ul>
-<p>Build Server, Runner and the bundle from the same revision. Update the image when the system packages, Agent CLIs, toolchain, code-server, sshd or bootstrap script change.</p>
+<p>Build Server, Gateway and the bundle from the same revision. Update the image when the system packages, Agent CLIs, toolchain, code-server, sshd or bootstrap script change.</p>
 <h2 id="data">Where data lives</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -164,7 +168,7 @@
 </tr>
 <tr>
 <td>Sandbox records and creation specs</td>
-<td>Runner’s own database, <code>grasp_gateway</code> in the Docker example</td>
+<td>Gateway’s own database, <code>grasp_gateway</code> in the Docker example</td>
 </tr>
 <tr>
 <td>Workspace files and uncommitted changes</td>

@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/" aria-current="page">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/" aria-current="page">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/" aria-current="page">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/" aria-current="page">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -166,7 +166,7 @@
 <li>save changes under Settings → General; see <a href="/en/help/settings/">General settings</a>;</li>
 <li>edit model pricing in usage analytics;</li>
 <li>run installation maintenance operations;</li>
-<li>connect to any sandbox through the SSH gateway. Regular members may connect only to their own Conversation sandboxes, and <code>ssh_gateway.admins_only</code> restricts access solely to admins; see <a href="/en/help/local-ide/">Local IDE</a>.</li>
+<li>connect to any sandbox through the SSH gateway. Regular members may connect only to their own Conversation sandboxes, and <code>plugins.ssh-gateway.admins_only</code> restricts access solely to admins; see <a href="/en/help/local-ide/">Local IDE</a>.</li>
 </ul>
 <h2 id="addresses">Addresses</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -184,13 +184,19 @@
 <td>External address browsers use to reach Grasp, used when building preview proxy links</td>
 </tr>
 <tr>
+<td><code>server.mcp_listen</code> / <code>GRASP_MCP_LISTEN</code></td>
+<td><code>:8094</code></td>
+<td>Dedicated Runner HTTP listener. Restart Server to change it.</td>
+</tr>
+<tr>
 <td><code>server.mcp_advertise</code> / <code>GRASP_MCP_ADVERTISE</code></td>
-<td><code>http://host.docker.internal:&lt;port&gt;</code></td>
-<td>Address sandboxes use to reach Grasp for runtime and configuration bundles and MCP calls</td>
+<td><code>http://host.docker.internal:8094</code></td>
+<td>Single HTTP(S) origin reachable by the Runner. An empty value uses the dedicated listener port.</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>mcp_advertise</code> must be reachable <strong>from inside each sandbox</strong> and point to the API endpoint serving <code>/mcp/sessions/:sessionId</code> rather than a static-frontend-only host. The gateway data channel does not replace this path. If sandboxes stall during startup or agents cannot call grasp-tool, verify this setting first. See <a href="/en/guide/architecture/#network">Architecture</a> for the full connection map.</p>
+<p>Allow the Runner to reach its own pool Gateway and this one restricted origin. Across trust boundaries, terminate HTTPS on a dedicated hostname and forward to <code>mcp_listen</code>. Use a scheme, host and optional port only. Block sandbox access to the browser API, Gateway control and the Server bundle reader. Bring up a replacement listener before changing the advertised origin. Existing turns keep their original address.</p>
+<p>The listener accepts tool discovery and invocation on <code>POST /mcp/sessions/:sessionId</code>. Builds with artifact references also accept <code>GET /mcp/sessions/:sessionId/references/:refId</code> with a <code>read_reference</code> grant for a revision attached to that session. Exclude Authorization headers from proxy logs. A POST without credentials should return 401 and <code>/api/live</code> should return 404.</p>
 <h2 id="embedding">Embedding in another portal</h2>
 <p>Embedding Grasp inside an iframe is blocked by default. To permit it, list allowed origins in <code>server.frame_ancestors</code> / <code>GRASP_FRAME_ANCESTORS</code> separated by spaces or commas (for example <code>https://portal.example.com</code>).</p>
 <h2 id="preview-links">Preview and share links</h2>

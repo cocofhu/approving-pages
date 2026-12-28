@@ -116,7 +116,7 @@
             <p>了解项目、工作区、会话归属以及共享文件和工具授权。</p>
           </a></li><li><a class="help-card" href="/guide/architecture/">
             <h3>系统架构</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>浏览器、Grasp 服务端、Runner 和项目 Runtime 各自负责什么，如何通信。</p>
+            <p>浏览器、Grasp 服务端、Gateway 和沙箱内 Runner 各自负责什么，如何通信。</p>
           </a></li><li><a class="help-card" href="/guide/modules/">
             <h3>模块架构</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>按代码模块拆解 Web 前端、服务端各层、sandbox-gateway 和沙箱内 backend 的职责与依赖方向。</p>
@@ -176,22 +176,22 @@
             <p>在 Kubernetes 集群中部署 Grasp 与沙箱网关，在独立命名空间运行沙箱，涵盖 RBAC、密钥、入口、网络策略与验证。</p>
           </a></li><li><a class="help-card" href="/help/deploy-e2b/">
             <h3>E2B 部署</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>从固定摘要镜像构建 E2B 模板，配置 Runner 和 Runtime 回连 Grasp，验证内网访问、沙箱暂停和恢复。</p>
+            <p>从固定摘要镜像构建 E2B 模板，配置 Gateway 控制地址和 Runner 登记，验证内网访问、沙箱暂停和恢复。</p>
           </a></li><li><a class="help-card" href="/help/deploy-ags/">
             <h3>腾讯云 AGS</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>在腾讯云 Agent Sandbox（AGS）上部署并运行 Grasp 沙箱：准备镜像仓库与权限、发布沙箱工具、配置 E2B 网关并完成验证与排障。</p>
           </a></li><li><a class="help-card" href="/help/deploy-cloud/">
             <h3>公有云沙箱</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>使用 E2B 兼容服务或 Runner 驱动接入公有云沙箱，配置多资源池并验证 Runtime 回连。</p>
+            <p>使用 E2B 兼容服务或 Gateway 驱动接入公有云沙箱，配置多资源池并验证 Runner 登记。</p>
           </a></li><li><a class="help-card" href="/help/configuration-reference/">
             <h3>配置项索引</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>按配置名查找 Grasp 环境变量、YAML 键、默认值与用途。</p>
           </a></li><li><a class="help-card" href="/help/gateway/">
-            <h3>Runner 与预览</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>配置 Runner 资源池、后端驱动与预览暴露策略，并排查沙箱启动与网络连通性问题。</p>
+            <h3>Gateway 与预览</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>配置 Gateway 资源池、后端驱动与预览暴露策略，并排查沙箱启动与网络连通性问题。</p>
           </a></li><li><a class="help-card" href="/help/gateway-reference/">
-            <h3>Runner 参数</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            <p>查询 Runner 公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p>
+            <h3>Gateway 参数</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>查询 Gateway 公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p>
           </a></li><li><a class="help-card" href="/help/sandbox-lifecycle/">
             <h3>沙箱生命周期</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <p>比较 Docker、Kubernetes 与 E2B 三种后端的空闲回收、停止保存、恢复、容量与清理行为。</p>

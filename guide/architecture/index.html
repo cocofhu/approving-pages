@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Grasp 系统架构</title>
-  <meta name="description" content="浏览器、Grasp 服务端、Runner 和项目 Runtime 各自负责什么，如何通信。">
+  <meta name="description" content="浏览器、Grasp 服务端、Gateway 和沙箱内 Runner 各自负责什么，如何通信。">
   <link rel="canonical" href="https://www.approving-ai.com/guide/architecture/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/architecture/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/architecture/">
@@ -58,7 +58,7 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
@@ -72,16 +72,16 @@
     <ul><li><a href="/guide/conversations/">会话</a></li><li><a href="/guide/workspaces/">项目与工作区</a></li><li><a href="/help/api/">会话 API</a></li><li><a href="/help/agents-models/">模型组与智能体</a></li><li><a href="/help/agent-studio/">Agent Studio</a></li><li><a href="/help/grasp-tool/">内置 MCP 工具</a></li><li><a href="/help/repositories/">仓库与 Git 授权</a></li><li><a href="/help/preview/">应用预览与标注</a></li><li><a href="/help/settings/">常规设置</a></li><li><a href="/help/tracking/">追踪与审计</a></li><li><a href="/help/local-ide/">本地 IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>部署与配置</h2>
-    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Runner 与预览</a></li><li><a href="/help/gateway-reference/">Runner 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+    <ul><li><a href="/help/configuration/">部署配置</a></li><li><a href="/help/storage/">存储与备份</a></li><li><a href="/help/security/">账号与安全</a></li><li><a href="/help/deploy-docker/">Docker 部署</a></li><li><a href="/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/help/deploy-e2b/">E2B 部署</a></li><li><a href="/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/help/configuration-reference/">配置项索引</a></li><li><a href="/help/gateway/">Gateway 与预览</a></li><li><a href="/help/gateway-reference/">Gateway 参数</a></li><li><a href="/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>排查与贡献</h2>
     <ul><li><a href="/help/troubleshooting/">常见问题</a></li><li><a href="/help/contributing/">贡献</a></li></ul>
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#start">开始使用</a></nav>
-      <header class="doc-title"><h1>Grasp 系统架构</h1><p>浏览器、Grasp 服务端、Runner 和项目 Runtime 各自负责什么，如何通信。</p></header>
+      <header class="doc-title"><h1>Grasp 系统架构</h1><p>浏览器、Grasp 服务端、Gateway 和沙箱内 Runner 各自负责什么，如何通信。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#components">组件</a></li><li class="outline-level-2"><a href="#control-plane">控制面内部</a></li><li class="outline-level-2"><a href="#turn">一次助手回合</a></li><li class="outline-level-2"><a href="#network">网络与连接方向</a></li><li class="outline-level-2"><a href="#gateways">资源池与驱动</a></li><li class="outline-level-2"><a href="#runtime-bundle">镜像与运行时包</a></li><li class="outline-level-2"><a href="#data">数据存放</a></li><li class="outline-level-2"><a href="#security">安全边界</a></li></ul></details>
-      <article class="doc-content"><p><strong>Grasp 服务端</strong>负责界面、编排与数据持久化。<strong>Runner</strong> 管理沙箱资源。每个沙箱内的 <strong>Runtime</strong> 单独连接 Grasp，传输会话、IDE、应用预览与远程桌面的数据。各代码包的详细职责见<a href="/guide/modules/">模块架构</a>。</p>
+      <article class="doc-content"><p><strong>Grasp 服务端</strong>负责界面、编排与数据持久化。<strong>Gateway</strong> 管理沙箱资源。每个沙箱内的 <strong>Runner</strong> 单独连接本池 Gateway，传输会话、IDE、应用预览与远程桌面的数据。各代码包的详细职责见<a href="/guide/modules/">模块架构</a>。</p>
 <h2 id="components">组件</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -98,7 +98,7 @@
 <td>基于 Vue 3 的项目和会话界面。发布镜像由 Grasp 服务直接提供，和 API 共用 <code>8080</code> 端口</td>
 </tr>
 <tr>
-<td>Runner</td>
+<td>Gateway</td>
 <td><code>sandbox-gateway/gateway/</code></td>
 <td>创建、停止、恢复和删除沙箱，每个资源池使用一种驱动</td>
 </tr>
@@ -110,7 +110,7 @@
 <tr>
 <td>运行时包</td>
 <td><code>sandbox-gateway/sandbox/</code></td>
-<td>Grasp 下发启动脚本、Agent 桥接服务，以及连接项目与 Grasp 的 Runtime</td>
+<td>Server 发布运行包，本池 Gateway 向沙箱交付启动脚本、Agent 桥接服务和 Runner</td>
 </tr>
 </tbody>
 </table></div>
@@ -121,14 +121,18 @@
 <li>服务器检查账号、项目与工作区归属，查找请求编号。</li>
 <li>新消息和回执一同持久化。会话工作线程按顺序执行，其他会话可同时运行。</li>
 <li>编码工具通过独立连接接收消息。MCP 每次调用均检查令牌与工具权限。</li>
-<li>回合结果和用量写回各自会话。获授权的 <code>agent_handoff</code> 会直接创建独立会话，只把指定的简短任务加入接收方队列，不等待或转发执行结果。</li>
+<li>回合结果和用量写回各自会话。获授权的 <code>agent_handoff</code> 可选择已有会话或按助手名新建。服务端一起提交固定版本授权、接收方队列和回执，不等待或转发执行结果。</li>
 </ol>
 <h2 id="network">网络与连接方向</h2>
-<p>在应用就绪之前就要允许 <code>/_grasp/runner</code> 和 <code>/_grasp/runtime</code> 升级 WebSocket，保留鉴权和机器标识请求头。Runner 处理沙箱生命周期，Runtime 承载会话、终端、IDE、桌面和应用请求。沙箱还需能访问 <code>server.mcp_advertise</code> 以下载运行包并调用工具。</p>
+<p>Runner 只向本池 Gateway 建立一条出站 WSS。Server 通过本池私有控制端口 8090 请求指定服务流。多副本池的入口按 Redis 归属将开流请求最多转发一次，持有连接的副本在下发前复核代次。</p>
+<p>Docker Compose 由 Gateway 在 18443 终止 TLS。Kubernetes 示例中，Runner 向 <code>wss://sandbox-gateway.grasp-system.svc:8444/runner</code> 登记。Gateway Pod 内的代理在 8444 终止 TLS，仅将精确路径 <code>/runner</code> 转发至 <code>127.0.0.1:8093</code>，保留 WebSocket Upgrade、鉴权和身份头。</p>
+<p>Runner 登记和会话 Worker 的生命周期相互独立。连接交接后，持有者会在旧会话交付下一条命令前复核归属。重连时，仍在运行的 Worker 保留原操作号和任务进度。详见<a href="/help/gateway/#replicas">多副本网关</a>。</p>
+<p>沙箱通过短授权从 Gateway 的 8091 端口下载启动包。Gateway 经 Server 的私有 8092 端口读取已发布的批次。</p>
+<p>Runner 还可以直连一个 HTTP(S) 受限入口，用于平台工具、产物和授权引用。Server 默认在 8094 端口单独监听。控制、聊天和交互继续经过本池 Gateway。禁止 Runner 访问网页 API 及 Server 的包读取端口。详见<a href="/help/security/#addresses">访问地址</a>。</p>
 <h2 id="gateways">资源池与驱动</h2>
-<p>Server、Runner 和 Runtime 包使用同一提交构建，首次部署使用独立存储。为每个资源池在 <code>sandbox.runners</code> 中填写唯一的 <code>id</code> 和 <code>api_key_env</code>。默认池 <code>local</code> 使用 <code>GRASP_RUNNER_SECRET</code>。多个资源池时，使用 <code>sandbox.default_runner</code> 指定新建沙箱的资源池。已有项目保持原绑定。</p>
-<p>Runner 设置 <code>GRASP_RUNNER_ID</code>、<code>SBGW_API_KEYS</code> 和 <code>GRASP_RUNNER_SERVERS</code>。每个池使用一个至少 32 字节的随机密钥，在 Server 与 Runner 分别注入相同值。Server 的 HTTPS 地址必须同时允许 Runner 与沙箱访问。</p>
-<p>任一已配置的 Runner 通过能力探测后，Server 即可启动对账。离线池中的沙箱显示状态未知，其他池继续服务已有项目。默认池离线时，新建项目环境会失败，请在该池恢复后重试。尚未确认的创建请求仍占用配额，直到找到对应实例或所有资源池都返回完整清单。</p>
+<p>使用同一提交构建 Server、Gateway 和 Runtime 包。为 <code>sandbox.pools</code> 中的每个池填写唯一的 <code>id</code>、HTTP(S) 控制地址 <code>control_url</code> 和独立密钥的环境变量名 <code>api_key_env</code>。HTTPS 默认使用系统根证书校验主机名，可通过 <code>ca_file</code> 为该池指定独立的 PEM 信任根。多池时必须设置 <code>sandbox.default_pool</code>，供未指定池的新分配使用。已有项目保留原绑定。</p>
+<p>在 Gateway 设置私有 <code>SBGW_CONTROL_ADDR</code>、<code>SBGW_POOL_ID</code>、至少 32 字节的独立密钥 <code>SBGW_API_KEYS</code>、<code>SBGW_RUNNER_ADDR</code> 和 <code>SBGW_RUNNER_URL=wss://pool.example.com/runner</code>。</p>
+<p>任一已配置的 Gateway 通过能力探测后，Server 即可启动对账。离线池中的沙箱显示状态未知，其他池继续服务已有项目。默认池离线时，新建项目环境会失败，请在该池恢复后重试。尚未确认的创建请求仍占用配额，直到找到对应实例或所有资源池都返回完整清单。</p>
 <h2 id="runtime-bundle">镜像与运行时包</h2>
 <p>镜像只放环境，Grasp 的逻辑放在运行时包里，随 Grasp 服务一起发布：</p>
 <ul>
@@ -136,7 +140,7 @@
 <li><strong>运行中的沙箱</strong>保留已安装的 Runtime。要加载新包，请新建或冷重建沙箱。恢复 E2B 快照时可能仍使用保存快照时的版本。</li>
 <li><strong>兼容性</strong>由镜像能力等级 <code>IMAGE_LEVEL</code> 保证。运行时包声明所需的最低等级，镜像不够时启动失败并提示重建镜像。</li>
 </ul>
-<p>Server、Runner 和运行时包应使用同一提交构建。系统软件、Agent CLI、工具链、code-server、sshd 或引导脚本变化时，请同步更新镜像。</p>
+<p>Server、Gateway 和运行时包应使用同一提交构建。系统软件、Agent CLI、工具链、code-server、sshd 或引导脚本变化时，请同步更新镜像。</p>
 <h2 id="data">数据存放</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -164,7 +168,7 @@
 </tr>
 <tr>
 <td>沙箱记录与创建规格</td>
-<td>Runner 独立的数据库，Docker 示例为 <code>grasp_gateway</code></td>
+<td>Gateway 独立的数据库，Docker 示例为 <code>grasp_gateway</code></td>
 </tr>
 <tr>
 <td>工作区文件与未提交的改动</td>

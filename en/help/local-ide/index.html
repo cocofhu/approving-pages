@@ -58,7 +58,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/" aria-current="page">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -72,7 +72,7 @@
     <ul><li><a href="/en/guide/conversations/">Conversations</a></li><li><a href="/en/guide/workspaces/">Projects and workspaces</a></li><li><a href="/en/help/api/">Chat API</a></li><li><a href="/en/help/agents-models/">Model groups and agents</a></li><li><a href="/en/help/agent-studio/">Agent Studio</a></li><li><a href="/en/help/grasp-tool/">Built-in MCP tools</a></li><li><a href="/en/help/repositories/">Repositories and Git access</a></li><li><a href="/en/help/preview/">App preview and annotation</a></li><li><a href="/en/help/settings/">General settings</a></li><li><a href="/en/help/tracking/">Tracking and audit</a></li><li><a href="/en/help/local-ide/" aria-current="page">Local IDE</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Deploy and configure</h2>
-    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Runner and previews</a></li><li><a href="/en/help/gateway-reference/">Runner options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+    <ul><li><a href="/en/help/configuration/">Deployment configuration</a></li><li><a href="/en/help/storage/">Storage and backups</a></li><li><a href="/en/help/security/">Accounts and security</a></li><li><a href="/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/en/help/configuration-reference/">Configuration index</a></li><li><a href="/en/help/gateway/">Gateway and previews</a></li><li><a href="/en/help/gateway-reference/">Gateway options</a></li><li><a href="/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
   </section><section class="docs-nav__group">
     <h2>Troubleshoot and contribute</h2>
     <ul><li><a href="/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/en/help/contributing/">Contributing</a></li></ul>
@@ -84,7 +84,11 @@
       <article class="doc-content"><p>With the built-in SSH gateway enabled, you can connect to any sandbox—whether E2B, Docker, or Kubernetes—directly from VS Code, Cursor (Remote-SSH), or a local terminal. Only the IDE and the OS built-in OpenSSH client are required.</p>
 <p><video class="doc-motion" src="/assets/help/video/ssh-en.mp4" poster="/assets/help/video/ssh-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: a local IDE connects to the SSH gateway as sbx-&lt;id&gt;; the gateway checks the registered key and logs into the sandbox sshd as root." title="Animation: a local IDE connects to the SSH gateway as sbx-&lt;id&gt;; the gateway checks the registered key and logs into the sandbox sshd as root."></video></p>
 <p>The SSH username identifies the target sandbox: <code>sbx-&lt;sandbox-id&gt;</code>. The gateway authenticates the public key registered in Grasp and then opens a <code>root</code> session into the sandbox. Public keys remain in Grasp and are never written into sandboxes; deleting a key immediately terminates active connections using it.</p>
+<p>If the Runner reconnects to a different Gateway replica in the pool, your SSH connection may drop. Reconnect with the same host, port and <code>sbx-&lt;sandbox-id&gt;</code> username to return to the original workspace. Grasp checks your access again. Open a new terminal session if the old one disconnected.</p>
+<p>For the browser IDE and built-in terminal, reopen both from the same sandbox after a disconnect. Saved files remain in the workspace. The terminal starts a new shell, so check the result of any interrupted command before running it again. Both tools work with the public SSH listener disabled.</p>
+<p>Switching workspace tabs keeps the connections open. Closing an IDE or terminal tab with × disconnects only that tab. Leaving the page ends the built-in shell. When you return with the browser’s Back button, the active terminal starts a new shell.</p>
 <h2 id="admin">Admins: enable the gateway</h2>
+<p>Select <code>ssh-gateway</code> in the product profile. It is included in <code>full</code>, <code>headless</code> and <code>development</code> and omitted from <code>minimal</code>. Products without the plugin omit the local IDE controls and keep public key management, the built-in terminal and the browser IDE. When the plugin is present but the listener is disabled, the SSH keys page shows a notice.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -95,37 +99,37 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ssh_gateway.enabled</code></td>
+<td><code>plugins.ssh-gateway.enabled</code></td>
 <td><code>GRASP_SSH_GATEWAY_ENABLED</code></td>
 <td>Set to <code>true</code> to enable; disabled by default</td>
 </tr>
 <tr>
-<td><code>ssh_gateway.listen</code></td>
+<td><code>plugins.ssh-gateway.listen</code></td>
 <td><code>GRASP_SSH_GATEWAY_LISTEN</code></td>
 <td>Listen address; defaults to <code>:2222</code></td>
 </tr>
 <tr>
-<td><code>ssh_gateway.public_host</code></td>
+<td><code>plugins.ssh-gateway.public_host</code></td>
 <td><code>GRASP_SSH_GATEWAY_PUBLIC_HOST</code></td>
 <td>Hostname clients connect to; defaults to the browser hostname if unset</td>
 </tr>
 <tr>
-<td><code>ssh_gateway.public_port</code></td>
+<td><code>plugins.ssh-gateway.public_port</code></td>
 <td><code>GRASP_SSH_GATEWAY_PUBLIC_PORT</code></td>
 <td>Port clients connect to; set when a port mapping or load balancer translates ports</td>
 </tr>
 <tr>
-<td><code>ssh_gateway.host_key_path</code></td>
+<td><code>plugins.ssh-gateway.host_key_path</code></td>
 <td><code>GRASP_SSH_GATEWAY_HOST_KEY_PATH</code></td>
-<td>Gateway host private key path; generated automatically on first start</td>
+<td>Required when enabled. Mount the provisioned host private key read-only.</td>
 </tr>
 <tr>
-<td><code>ssh_gateway.max_conns</code> / <code>ssh_gateway.max_conns_per_sandbox</code></td>
+<td><code>plugins.ssh-gateway.max_conns</code> / <code>plugins.ssh-gateway.max_conns_per_sandbox</code></td>
 <td><code>GRASP_SSH_GATEWAY_MAX_CONNS</code> / <code>GRASP_SSH_GATEWAY_MAX_CONNS_PER_SANDBOX</code></td>
 <td>Global and per-sandbox connection limits; defaults to <code>200</code> / <code>10</code></td>
 </tr>
 <tr>
-<td><code>ssh_gateway.admins_only</code></td>
+<td><code>plugins.ssh-gateway.admins_only</code></td>
 <td><code>GRASP_SSH_GATEWAY_ADMINS_ONLY</code></td>
 <td>Restrict connections to administrator accounts</td>
 </tr>
@@ -135,7 +139,7 @@
 <ul>
 <li><strong>Expose the TCP port</strong>: Docker Compose examples use host networking, so opening the port in the host firewall is sufficient. A Kubernetes Ingress forwards HTTP only; create a <code>LoadBalancer</code> or <code>NodePort</code> Service such as the commented <code>grasp-ssh</code> manifest at the end of <code>sandbox-gateway/deploy/k8s/stack.example.yaml</code>. Corporate networks restricted to port 443 may block direct SSH traffic.</li>
 <li><strong>Persist the host key</strong>: All sandboxes share this single host key so rebuilt or resumed sandboxes never trigger &quot;host key changed&quot; warnings. Store it on a persistent volume (examples use <code>/data</code>) and share it across replicas; otherwise clients warn after every redeploy.</li>
-<li><strong>Startup-only configuration</strong>: Restart Grasp after modifying any SSH gateway setting.</li>
+<li><strong>Restart Grasp after changing listener settings.</strong> Login and periodic authorization checks use the latest admin restriction.</li>
 </ul>
 <h2 id="security">Security notes</h2>
 <ul>
