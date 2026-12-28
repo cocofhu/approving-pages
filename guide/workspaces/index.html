@@ -80,7 +80,7 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>让多个助手协作修改代码</h1><p>选择共享目录或独立工作树，准备多个仓库，处理失败并逐仓审查和合并。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#merge">逐仓核对与合并</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li></ul></details>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#rename">重命名任务或工作区</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#merge">逐仓核对与合并</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li></ul></details>
       <article class="doc-content"><h2 id="choose">先选工作位置</h2>
 <p>假设你在「商城」项目里同时改前端和接口。另一位助手能否看到你刚改的文件，取决于它在哪个目录工作。</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -109,6 +109,9 @@
 <p>工作区决定助手的起始目录。助手仍可访问同一沙箱中的其他目录和服务。需要隔离环境时，请另建项目。如果只想聊天，新建项目时可跳过仓库选择。</p>
 <p>创建带仓库的项目时，系统会逐个签出仓库。表单会填入登记的默认分支。创建或重试时清空分支名，就会使用远端的默认分支（<code>HEAD</code>）。分支名写错或克隆失败时，在默认工作区更正分支并重试，或排除失败的仓库。排除最后一个失败的仓库后，项目可以为空。已经签出的仓库和本地修改会保留。</p>
 <p>修改仓库设置里的地址后，已有项目仍按原地址恢复签出和本地修改。Grasp 不会把新地址的凭据提供给原签出。要在同一项目里继续为这个仓库创建工作区，请先把登记地址改回原值。要使用新地址，请另建项目。</p>
+<h2 id="rename">重命名任务或工作区</h2>
+<p>在侧栏打开任务的更多操作，选择<strong>重命名</strong>。输入名称后按 Enter 保存，按 Esc 取消。也可以选择<strong>查看工作区</strong>，再点<strong>重命名工作区</strong>。要单独修改一个独立工作区的名称，先在详情中点开该副本。</p>
+<p>只有项目所有者可以改名。名称去掉首尾空白后须为 1 至 160 个字符，不能包含换行或空字符。任务名称与它的默认工作区名称相同。改名会保留项目名称、会话标题、已有 Git 分支和工作树路径。</p>
 <h2 id="create">准备工作区</h2>
 <p>在「新需求」发送第一条消息时会创建任务和专属目录。选择已有任务后可以直接新建共享会话，也可选「独立工作区」复制任务默认工作区。</p>
 <p>如果需要自己指定仓库和分支，可以先手动创建工作区。</p>
@@ -173,7 +176,7 @@ config/dev.local.json
     <a href="/guide/conversations/"><span>上一篇</span><strong>会话</strong></a><a href="/help/api/"><span>下一篇</span><strong>会话 API</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#merge">逐仓核对与合并</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#rename">重命名任务或工作区</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#merge">逐仓核对与合并</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
