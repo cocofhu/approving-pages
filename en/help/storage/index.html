@@ -279,7 +279,12 @@ GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
 </tr>
 </tbody>
 </table></div>
-<p>Pause writes and capture the database, object versions and Gateway state at the same recovery point. Restore in isolation and check message history, downloads, Agent revisions and workspace recovery before resuming writes.</p>
+<p>Pause writes and capture the databases, object versions and Gateway state at the same recovery point. Keep a separate record of subsequent access changes and project deletions, including project IDs, times and affected accounts. Keep those records outside the rollback scope.</p>
+<ol>
+<li>Isolate user traffic and stop the old controllers. Restore the databases and objects to the same point in time. Check the inventory under the target prefix. Overwriting objects in place can leave newer objects behind.</li>
+<li>An older backup can restore revoked access and deleted projects. Reconcile the intended state against the independent records. Use normal management actions to reapply necessary revocations and deletions. Check project IDs and the impact summary before deleting. Keep the installation isolated if you cannot verify the intended state.</li>
+<li>Restart the service. Verify that former members no longer have access and deleted projects remain absent. Check message history, downloads, Agent revisions and workspace recovery before admitting user traffic.</li>
+</ol>
 <p>Start with an empty database and a fresh S3 namespace. This release provides no import from an older deployment.</p>
 </article>
       <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/storage.md">Edit this page on GitHub</a></p>

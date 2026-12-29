@@ -82,6 +82,8 @@
       <header class="doc-title"><h1>沙箱保存、回收与恢复</h1><p>比较 Docker、Kubernetes 与 E2B 三种后端的空闲回收、停止保存、恢复、容量与清理行为。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#active-work">共享沙箱何时能停止</a></li><li class="outline-level-2"><a href="#memory-trim">E2B 空闲内存归还</a></li><li class="outline-level-2"><a href="#restore-points">恢复点数量与失败处理</a></li><li class="outline-level-2"><a href="#upgrade">升级与运维</a></li></ul></details>
       <article class="doc-content"><p>每个项目使用一个沙箱，项目内的任务、工作区与会话都在这里运行。「设置 → 常规」中的空闲时长仅对 E2B 生效，默认 <strong>6 小时（360 分钟）</strong>。Docker 与 Kubernetes 沙箱不会因空闲自动回收。所有后端共用全局容量上限，默认 <strong>15 个</strong>沙箱。</p>
+<p>监控卡片显示最新一次采样的值。沙箱重建后，如果新实例缺少磁盘数据，卡片显示「—」，选定时段内的旧样本仍可在曲线和统计中查看。</p>
+<p>Docker 仅在网关确认工作区没有引入外部挂载，并且运行时核实该目录直接挂载了独立 tmpfs 时上报磁盘用量。共享卷、主机目录、Kubernetes 的 PVC 子目录和无法确认归属的挂载不返回磁盘指标。E2B 统计客机内的工作区文件系统。</p>
 <p><video class="doc-motion" src="/assets/help/video/lifecycle-zh.mp4" poster="/assets/help/video/lifecycle-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。" title="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。"></video></p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
