@@ -176,6 +176,7 @@
 <li>Use <code>GET /artifacts</code> and <code>GET /preview</code> for the chat's own artifacts and preview. <code>GET /changes</code> shows files in its workspace. Other chats using that directory may have contributed changes.</li>
 </ol>
 <h2 id="lifecycle">Chats and sandboxes</h2>
+<p>Supply a nonempty <code>title</code> when creating a main or side chat to give it a fixed name. Otherwise, when the first text message starts running, Grasp uses its first sentence, up to 60 characters. For <code>/skill</code>, only the text after the skill name counts. An attachment or command without text keeps the default name. Grasp adopts the first usable name in event order, skipping placeholders and echoes of the first sentence. A manual rename stops automatic updates. Grasp makes no extra model request for a title.</p>
 <p><code>POST /api/conversations/{id}/close</code> closes just that chat. Use <code>POST /api/conversations/{id}/restart</code> to restart a closed or failed chat in its original workspace.</p>
 <p>Chats in a project share a <code>sandboxId</code>. Send <code>{&quot;keepAlive&quot;:true}</code> to <code>PUT /api/sandboxes/{sandboxId}/keep-alive</code> to prevent automatic idle reclamation. Explicit stop and wake requests use <code>POST /api/sandboxes/{sandboxId}/stop</code> and <code>POST /api/sandboxes/{sandboxId}/wake</code>. These actions affect the whole project.</p>
 <h3 id="stop-turn">Stop a specific turn</h3>
