@@ -80,7 +80,7 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Built-in MCP tools in grasp-tool</h1><p>Grant side chat tools, artifacts, questions and preview registration separately.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#handoff">Main and side chats</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></details>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#handoff">Main and side chats</a></li><li class="outline-level-2"><a href="#subagents">Viewing subagents in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></details>
       <article class="doc-content"><p>Configure <code>grasp-tool</code> and individual grants in <a href="/en/help/agent-studio/#capabilities">Agent Studio</a>. A <code>?</code> marks optional arguments below. Use <code>tools/list</code> in this chat to check availability and full schemas.</p>
 <p>In a project sandbox, the agent starts the local tool service with <code>grasp-runner mcp --stdio</code>. The MCP entry needs only the command and arguments. The Runner keeps the platform token in memory. Leave the token and chat endpoint out of the agent configuration.</p>
 <p>Each call to <code>get_history</code> uses the conversation bound to the current turn. To read earlier messages, pass the last page’s <code>next_cursor</code> as <code>cursor</code> with <code>view=&quot;messages&quot;</code>. A cursor from another Chat or an explicit session selector is rejected. See <a href="/en/help/security/#addresses">Runner network settings</a>.</p>
@@ -116,6 +116,10 @@
 </table></div>
 <p>For example, open a side chat for review, then send a request to inspect the current changes. Poll with <code>get_messages</code>. Pass the last <code>nextAfter</code> as <code>after</code> for the same chat. Continue paging while <code>hasMore</code> is true. If <code>busy</code> is true or <code>waiting</code> is positive, check again later. Completion never posts a reply to the main chat or starts a new turn there.</p>
 <p>Choose a fresh <code>requestId</code> for each creation and send. Retry with identical arguments and ID. Side chats cannot create chats, send messages or read sibling conversations. Use the web interface to work in another workspace.</p>
+<h2 id="subagents">Viewing subagents in chat</h2>
+<p>When an agent delegates work and reports it through the Runner, select the subagent summary in a reply to see the tasks for that turn. The chat menu lists subagents from all loaded turns in the current chat. Load earlier messages to find older tasks.</p>
+<p>Open a task to see what the agent shared, such as the assignment, tool steps and final answer. Some agents report only a status. The parent reply can end before the outcome is known. Older replies without subagent events have no tasks to display.</p>
+<p>A subagent stays with its parent reply. It has no message box or session ID for <code>send_message</code>. To follow up, ask in the original chat or open an independent side chat.</p>
 <h2 id="artifacts">Artifacts and file delivery</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -192,7 +196,7 @@
     <a href="/en/help/agent-studio/"><span>Previous</span><strong>Agent Studio</strong></a><a href="/en/help/repositories/"><span>Next</span><strong>Repositories and Git access</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#handoff">Main and side chats</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#handoff">Main and side chats</a></li><li class="outline-level-2"><a href="#subagents">Viewing subagents in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
