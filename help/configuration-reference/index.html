@@ -210,6 +210,14 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>租户所有节点合计的并发回合上限，0 表示不限，首次启动时固定</span></td>
 </tr>
+<tr id="option-platform-grasp-auth-session-ttl">
+<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>auth.session_ttl</code></span></td>
+<td><span class="reference-label" aria-hidden="true">类型</span><span>duration</span></td>
+<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>168h</code></span></td>
+<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>登录会话有效期</span></td>
+</tr>
 <tr id="option-platform-grasp-preview-expose-strategy">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_PREVIEW_EXPOSE_STRATEGY</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>preview.expose.strategy</code></span></td>
@@ -225,14 +233,6 @@
 <td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>通配子域名预览基址（HTTP(S) 域名 origin，拒绝 IP；production 模式要求 HTTPS 且与平台不同根域）</span></td>
-</tr>
-<tr id="option-platform-grasp-auth-session-ttl">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>auth.session_ttl</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>duration</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>168h</code></span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>登录会话有效期</span></td>
 </tr>
 <tr id="option-platform-grasp-redis-url">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_REDIS_URL</code></span></td>

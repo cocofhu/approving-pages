@@ -210,6 +210,14 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Concurrent turns per tenant across all nodes. Zero disables the limit. Pinned at first start.</span></td>
 </tr>
+<tr id="option-platform-grasp-auth-session-ttl">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>auth.session_ttl</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>duration</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>168h</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Session lifetime</span></td>
+</tr>
 <tr id="option-platform-grasp-preview-expose-strategy">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PREVIEW_EXPOSE_STRATEGY</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>preview.expose.strategy</code></span></td>
@@ -225,14 +233,6 @@
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Wildcard subdomain preview base origin (HTTP(S) DNS hostname, no IP literals; production requires https and a separate registrable site)</span></td>
-</tr>
-<tr id="option-platform-grasp-auth-session-ttl">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>auth.session_ttl</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>duration</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>168h</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Session lifetime</span></td>
 </tr>
 <tr id="option-platform-grasp-redis-url">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_REDIS_URL</code></span></td>
