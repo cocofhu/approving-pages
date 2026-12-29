@@ -80,7 +80,7 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>使用会话</h1><p>创建持久化沙箱会话、切换编码工具与模型、查看预览，并在停止后按需恢复环境。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">选择模型与侧聊协作</a></li><li class="outline-level-2"><a href="#external-actions">核对外部操作</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">关闭、重启和删除会话</a></li></ul></details>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">选择模型与侧聊协作</a></li><li class="outline-level-2"><a href="#external-actions">核对外部操作</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-3"><a href="#压缩长对话">压缩长对话</a></li><li class="outline-level-2"><a href="#lifecycle">关闭、重启和删除会话</a></li></ul></details>
       <article class="doc-content"><h2 id="create">创建会话</h2>
 <p>从侧栏底部切换项目，选择「新需求」。发送第一条消息时会创建任务和默认工作区。无需配置仓库。切换对话时分别保留草稿、附件与引用。</p>
 <p>工作区名称对项目成员可见。首页创建的任务会使用「新任务」和短编号，例如「新任务 a2c0e48f」。这样，即使项目在发送过程中开启共享，草稿首行也不会出现在任务名称和自动生成的分支名中。项目所有者可以在侧栏重命名任务。</p>
@@ -123,7 +123,7 @@
 </tr>
 <tr>
 <td><code>/compact</code></td>
-<td>压缩上下文，下一轮重开编码工具会话并仅注入平台整理的近期对话摘录，适用于长对话上下文膨胀时</td>
+<td>优先在原会话中压缩长对话。工具不支持时，下一轮使用历史摘录</td>
 </tr>
 <tr>
 <td><code>/skill &lt;名称&gt; [本轮任务]</code></td>
@@ -131,7 +131,14 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>/new</code> 和 <code>/compact</code> 需单独发送，不能同时携带附件、引用或标注；命令会在下一轮开始时生效，该轮完成前状态显示为「待生效」。外部分享给访客的预览对话不支持重置上下文。若指定的技能不存在，系统会返回提示；可用技能在<a href="/help/agent-studio/#files">Agent Studio</a>中维护。</p>
+<p><code>/new</code> 和 <code>/compact</code> 需单独发送，不能携带附件、引用或标注。外部访客的预览对话不支持重置上下文。技能可以在 <a href="/help/agent-studio/#files">Agent Studio</a> 中维护，名称不存在时页面会提示。</p>
+<h3 id="压缩长对话">压缩长对话</h3>
+<p>手动发送 <code>/compact</code> 后，命令按会话队列顺序执行。共享会话中的成员能看到发起人和同一条进度记录。压缩只影响当前会话。工作区文件和页面里的历史消息都会保留。</p>
+<ul>
+<li><strong>原生压缩</strong>。Codex、OpenCode、Claude Code、CodeBuddy 和提供摘要接口的本地 Cursor SDK 支持在原会话中压缩。工具可能调用模型并产生费用。展开详情可以查看工具报告的摘要或裁剪方式、上下文大小和模型用量。缺失的数据不会估算。</li>
+<li><strong>历史摘录</strong>。使用 Kimi Code、DeepSeek Harness、Trae、旧版运行包，或者原会话无法沿用时，Grasp 会在下一轮重开工具会话并带入关键要求和近期消息。该轮成功后才显示摘录已使用。连续请求只保留最后一次待用摘录。待生效的 <code>/new</code> 优先，当前上下文没有历史时跳过压缩。</li>
+<li><strong>中断和恢复</strong>。断线后会找回原操作的结果。失败、取消或无法确认时不会自动重试压缩，也不会自动改用摘录。可以继续发送消息，或用 <code>/new</code> 开启新上下文。</li>
+</ul>
 <h2 id="lifecycle">关闭、重启和删除会话</h2>
 <p>点击右上角的「沙箱信息」可以查看工作区、关闭或删除当前会话。关闭后，可以重启会话。</p>
 <ul>
@@ -147,7 +154,7 @@
     <a href="/guide/modules/"><span>上一篇</span><strong>模块架构</strong></a><a href="/guide/workspaces/"><span>下一篇</span><strong>项目与工作区</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">选择模型与侧聊协作</a></li><li class="outline-level-2"><a href="#external-actions">核对外部操作</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">关闭、重启和删除会话</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">选择模型与侧聊协作</a></li><li class="outline-level-2"><a href="#external-actions">核对外部操作</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-3"><a href="#压缩长对话">压缩长对话</a></li><li class="outline-level-2"><a href="#lifecycle">关闭、重启和删除会话</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

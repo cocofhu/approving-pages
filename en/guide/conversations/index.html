@@ -80,7 +80,7 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Work in Conversation</h1><p>Open a persistent sandbox session, switch models or tools, inspect previews, and resume stopped environments.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model and collaborate in a side chat</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-2"><a href="#lifecycle">Close, restart or delete a chat</a></li></ul></details>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model and collaborate in a side chat</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-3"><a href="#compact-a-long-conversation">Compact a long conversation</a></li><li class="outline-level-2"><a href="#lifecycle">Close, restart or delete a chat</a></li></ul></details>
       <article class="doc-content"><h2 id="create">Create a conversation</h2>
 <p>Select a project at the bottom of the sidebar and choose <strong>New request</strong>. Sending the first message creates a task and its default workspace. Repositories are optional. Draft text, attachments and references stay with each conversation.</p>
 <h2 id="switch-model">Select a model and collaborate in a side chat</h2>
@@ -121,7 +121,7 @@
 </tr>
 <tr>
 <td><code>/compact</code></td>
-<td>Compacts context by restarting the coding tool's session on the next turn with a concise platform-generated excerpt, useful when long threads degrade model recall</td>
+<td>Compacts a long conversation in the current tool session when supported. Otherwise the next turn uses a history excerpt</td>
 </tr>
 <tr>
 <td><code>/skill &lt;name&gt; [task]</code></td>
@@ -129,7 +129,14 @@
 </tr>
 </tbody>
 </table></div>
-<p>Send <code>/new</code> and <code>/compact</code> by themselves without attachments, references, or annotations. They apply at the start of the next turn and stay marked pending until that turn succeeds. External guest preview chats cannot reset context. Unknown skill names return an error; manage skills in <a href="/en/help/agent-studio/#files">Agent Studio</a>.</p>
+<p>Send <code>/new</code> and <code>/compact</code> alone, without attachments, references or annotations. External guest preview chats cannot reset context. Manage skills in <a href="/en/help/agent-studio/#files">Agent Studio</a>. Unknown skill names return an error.</p>
+<h3 id="compact-a-long-conversation">Compact a long conversation</h3>
+<p>Send <code>/compact</code> manually. It runs in queue order and affects only this conversation. In a shared conversation, members see who requested it and can follow its progress in one entry. Earlier messages remain visible and workspace files stay intact.</p>
+<ul>
+<li><strong>Native compaction</strong> keeps the existing session in Codex, OpenCode, Claude Code, CodeBuddy and local Cursor SDK versions that support summarization. The tool may call a model and incur charges. Expand the entry for the reported method (summary or trimming), context size and model usage. Missing counts are left out.</li>
+<li><strong>History excerpts</strong> are used for Kimi Code, DeepSeek Harness, Trae, older runtimes or a session that cannot be reused. On the next turn, Grasp opens a fresh tool session with key instructions and recent messages. The excerpt is marked as applied once that turn succeeds. Only the latest pending excerpt is kept. A pending <code>/new</code> takes priority. Empty contexts skip compaction.</li>
+<li><strong>Recovery</strong> follows the original operation after a disconnect. A failed, cancelled or unconfirmed request triggers neither another compaction nor an automatic excerpt. Continue the conversation or send <code>/new</code> to start fresh.</li>
+</ul>
 <h2 id="lifecycle">Close, restart or delete a chat</h2>
 <p>Open <strong>Sandbox info</strong> in the upper right to view the workspace, close the chat or delete it. You can restart a closed chat.</p>
 <ul>
@@ -145,7 +152,7 @@
     <a href="/en/guide/modules/"><span>Previous</span><strong>Module architecture</strong></a><a href="/en/guide/workspaces/"><span>Next</span><strong>Projects and workspaces</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model and collaborate in a side chat</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-2"><a href="#lifecycle">Close, restart or delete a chat</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create a conversation</a></li><li class="outline-level-2"><a href="#switch-model">Select a model and collaborate in a side chat</a></li><li class="outline-level-2"><a href="#external-actions">Check an external action</a></li><li class="outline-level-2"><a href="#tools">Open a terminal, preview, or IDE</a></li><li class="outline-level-2"><a href="#commands">Chat commands</a></li><li class="outline-level-3"><a href="#compact-a-long-conversation">Compact a long conversation</a></li><li class="outline-level-2"><a href="#lifecycle">Close, restart or delete a chat</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
