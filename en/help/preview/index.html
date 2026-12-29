@@ -80,7 +80,7 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>App previews and annotations</h1><p>Register a preview for one chat, open an app and point to an element when sending feedback.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#register">The agent registers a preview</a></li><li class="outline-level-2"><a href="#open">Open the preview</a></li><li class="outline-level-3"><a href="#desktop-sound">Desktop sound and reconnecting</a></li><li class="outline-level-2"><a href="#annotate">Pick an element and send a message</a></li></ul></details>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#register">The agent registers a preview</a></li><li class="outline-level-2"><a href="#project-previews">Find previews in a project</a></li><li class="outline-level-2"><a href="#open">Open the preview</a></li><li class="outline-level-3"><a href="#desktop-sound">Desktop sound and reconnecting</a></li><li class="outline-level-2"><a href="#annotate">Pick an element and send a message</a></li></ul></details>
       <article class="doc-content"><p>Two chats in one project can preview different apps. Use a different listening port for each service. A shared desktop still shows the same sandbox screen.</p>
 <h2 id="register">The agent registers a preview</h2>
 <p>After starting an app, an agent with <code>set_preview</code> permission can register it through <a href="/en/help/grasp-tool/#preview">grasp-tool</a>.</p>
@@ -90,10 +90,14 @@
 <li>For an already deployed environment, register its <code>url</code> directly rather than running a reverse proxy inside the sandbox.</li>
 <li>A new registration replaces this chat's active preview only. Other chats retain their selections.</li>
 <li>Register front-end pages only. The page communicates with its own backend API and database; registering backend ports disables front-end element picking, and internal sandbox service ports are rejected.</li>
-<li>Once a port is registered, the browser inside the sandbox desktop navigates to that page, allowing the agent to test it in the same browser via the <code>chrome-devtools</code> MCP.</li>
+<li>Private chat registrations can open a page on the sandbox desktop. Shared chats use separate preview frames so registering an app leaves the shared desktop in place.</li>
 <li>External URLs load directly in an iframe without server-side probing; cross-origin pages cannot be annotated.</li>
 </ul>
 <p>The agent can pin a static HTML file from this chat with <code>pin_artifact(artifact_id, revision?)</code>. Supplying a revision keeps that version on display after edits. The app preview stays available. To compare several layouts side by side inside a question card, use the card's built-in HTML demo instead.</p>
+<h2 id="project-previews">Find previews in a project</h2>
+<p>Open <strong>Previews</strong> and filter by workspace. Select a card to open the app or its chat title to return to the conversation. Project admins and developers with execution access can see shared chat previews. Existing private chat previews remain in their owners’ catalogs.</p>
+<p>Cards show the last recorded app check and screenshot time. Reading the list or loading an image leaves a sleeping sandbox asleep. <strong>Retry</strong> downloads the failed image again. <strong>Retake screenshot</strong> captures a new image in a separate browser. The project owner can turn off automatic screenshots.</p>
+<p>Shared previews require sign-in and HTTPS or a loopback address. Browsers that block third-party cookies may prevent some resources from loading. If new resources stop loading after five minutes, reopen the preview.</p>
 <h2 id="open">Open the preview</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -135,7 +139,7 @@
     <a href="/en/help/repositories/"><span>Previous</span><strong>Repositories and Git access</strong></a><a href="/en/help/settings/"><span>Next</span><strong>General settings</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#register">The agent registers a preview</a></li><li class="outline-level-2"><a href="#open">Open the preview</a></li><li class="outline-level-3"><a href="#desktop-sound">Desktop sound and reconnecting</a></li><li class="outline-level-2"><a href="#annotate">Pick an element and send a message</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#register">The agent registers a preview</a></li><li class="outline-level-2"><a href="#project-previews">Find previews in a project</a></li><li class="outline-level-2"><a href="#open">Open the preview</a></li><li class="outline-level-3"><a href="#desktop-sound">Desktop sound and reconnecting</a></li><li class="outline-level-2"><a href="#annotate">Pick an element and send a message</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

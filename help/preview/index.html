@@ -80,7 +80,7 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>应用预览与标注</h1><p>在指定会话登记预览，打开应用并点选元素提交反馈。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#sidebar">使用聊天侧栏</a></li><li class="outline-level-2"><a href="#register">Agent 登记预览</a></li><li class="outline-level-2"><a href="#open">打开预览</a></li><li class="outline-level-3"><a href="#desktop-sound">桌面连接</a></li><li class="outline-level-2"><a href="#annotate">点选元素并发送消息</a></li></ul></details>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#sidebar">使用聊天侧栏</a></li><li class="outline-level-2"><a href="#register">Agent 登记预览</a></li><li class="outline-level-2"><a href="#project-previews">在项目页查看预览</a></li><li class="outline-level-2"><a href="#open">打开预览</a></li><li class="outline-level-3"><a href="#desktop-sound">桌面连接</a></li><li class="outline-level-2"><a href="#annotate">点选元素并发送消息</a></li></ul></details>
       <article class="doc-content"><p>同一项目中的两个会话可以预览不同应用。请为每个服务分配不同端口。查看沙箱桌面时，同一项目中的会话看到的是同一块屏幕。</p>
 <h2 id="sidebar">使用聊天侧栏</h2>
 <p>点击聊天右上角的四格按钮打开侧栏。拖动侧栏左边缘调整宽度，再次点击四格按钮可以隐藏或恢复侧栏。放大后点击还原可回到原来的分栏宽度。</p>
@@ -98,10 +98,14 @@
 <li>已部署的外部环境可直接登记 <code>url</code>，无需在沙箱内另起反向代理。</li>
 <li>重新登记只会替换当前会话的活动预览。其他会话仍保留自己的选择。</li>
 <li>仅登记前端页面。后端 API 与数据库端口应由前端自行访问，登记非前端端口会使页面失去元素选取能力；沙箱内置服务端口会被直接拒绝。</li>
-<li>登记端口后，沙箱桌面中的浏览器会自动切换至该页面，Agent 亦可通过 <code>chrome-devtools</code> MCP 在同一浏览器内自测。</li>
+<li>个人会话登记端口后，沙箱桌面中的浏览器可自动切换到该页面。共享会话各自打开隔离的预览框，不会切换其他人正在操作的桌面页面。</li>
 <li>外部 URL 由浏览器直接在 iframe 中打开，平台不做连通探测；跨域站点不支持点选标注。</li>
 </ul>
 <p>Agent 可调用 <code>pin_artifact(artifact_id, revision?)</code> 在产物面板固定当前会话的静态 HTML 文件。指定版本后，文件更新时仍展示该版本。应用预览入口保持不变。若只需在提问卡片中并排对比若干方案，使用提问卡片的 HTML 示例即可。</p>
+<h2 id="project-previews">在项目页查看预览</h2>
+<p>在「预览」中按工作区筛选，点击卡片打开应用，点击会话标题返回对话。项目所有者授予执行权限后，管理员和开发者可以查看共享会话的预览。已有个人会话的预览仍只出现在本人目录中。</p>
+<p>卡片显示上次应用探测结果和截图时间。查看列表或缩略图不会唤醒沙箱。图片加载失败时，点击「重试」只会重新下载该图。点击「刷新缩略图」才会重新截图。后台截图不会占用桌面。项目所有者可关闭自动截图。</p>
+<p>共享预览需登录，通过 HTTPS 或本机回环地址访问。部分浏览器拦截第三方 Cookie 时，预览框中的资源可能无法加载。打开页面五分钟后，如果新资源加载失败，请重新打开预览。</p>
 <h2 id="open">打开预览</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -127,6 +131,8 @@
 </table></div>
 <p>浏览器使用路径代理、独立子域名或仅通过桌面访问，取决于部署配置。见<a href="/help/gateway/#preview">网关与预览</a>。</p>
 <h3 id="desktop-sound">桌面连接</h3>
+<p>同一项目中的会话可同时观看桌面。一个会话的内置助手正在操作桌面或浏览器时，其他会话的助手仍可查看桌面截图和窗口列表。切换操作者前，等上次操作完成并空闲 30 秒再试。用户接管时，助手暂停发起新的桌面和浏览器操作。</p>
+<p>同一沙箱里的 Chromium 仍共享标签页、Cookie 和登录状态。不同工作区也能看到同一屏幕。请与其他查看者约定由谁接管，在共享项目中避免登录私人账号。</p>
 <p>可以只看画面。需要听声音时，等画面连接成功，再点击工具栏的声音按钮。关闭声音不会中断画面。关闭查看窗口或画面断开时，声音会一起停止。</p>
 <p>如果你已接管电脑，离开页面或画面断开时，当前窗口会交还键鼠。浏览器从缓存恢复页面后，桌面以静音、只读方式重新连接。切换标签页也会交还键鼠，但画面与声音保持连接。</p>
 <p>如果 Gateway 切换副本后画面断开，请点击「重新连接」，确认桌面后再打开声音。手动停止沙箱后，旧窗口的重连请求不会启动它。请先在沙箱管理界面启动沙箱，再进入桌面。</p>
@@ -143,7 +149,7 @@
     <a href="/help/repositories/"><span>上一篇</span><strong>仓库与 Git 授权</strong></a><a href="/help/settings/"><span>下一篇</span><strong>常规设置</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#sidebar">使用聊天侧栏</a></li><li class="outline-level-2"><a href="#register">Agent 登记预览</a></li><li class="outline-level-2"><a href="#open">打开预览</a></li><li class="outline-level-3"><a href="#desktop-sound">桌面连接</a></li><li class="outline-level-2"><a href="#annotate">点选元素并发送消息</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#sidebar">使用聊天侧栏</a></li><li class="outline-level-2"><a href="#register">Agent 登记预览</a></li><li class="outline-level-2"><a href="#project-previews">在项目页查看预览</a></li><li class="outline-level-2"><a href="#open">打开预览</a></li><li class="outline-level-3"><a href="#desktop-sound">桌面连接</a></li><li class="outline-level-2"><a href="#annotate">点选元素并发送消息</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
