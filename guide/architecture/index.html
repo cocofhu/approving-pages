@@ -128,7 +128,7 @@
 <p>Docker Compose 由 Gateway 在 18443 终止 TLS。Kubernetes 示例中，Runner 向 <code>wss://sandbox-gateway.grasp-system.svc:8444/runner</code> 登记。Gateway Pod 内的代理在 8444 终止 TLS，仅将精确路径 <code>/runner</code> 转发至 <code>127.0.0.1:8093</code>，保留 WebSocket Upgrade、鉴权和身份头。</p>
 <p>Runner 登记和会话 Worker 的生命周期相互独立。连接交接后，持有者会在旧会话交付下一条命令前复核归属。重连时，仍在运行的 Worker 保留原操作号和任务进度。详见<a href="/help/gateway/#replicas">多副本网关</a>。</p>
 <p>沙箱通过短授权从 Gateway 的 8091 端口下载启动包。Gateway 经 Server 的私有 8092 端口读取已发布的批次。</p>
-<p>Runner 还可以直连一个 HTTP(S) 受限入口，用于平台工具、产物和授权引用。Server 默认在 8094 端口单独监听。控制、聊天和交互继续经过本池 Gateway。禁止 Runner 访问网页 API 及 Server 的包读取端口。详见<a href="/help/security/#addresses">访问地址</a>。</p>
+<p>Runner 还可以直连一个 HTTP(S) 受限入口，用于平台工具、产物和授权引用。Server 默认在 8094 端口单独监听。沙箱控制、聊天消息流、终端和桌面连接经过本池 Gateway。禁止 Runner 访问网页 API 及 Server 的包读取端口。详见<a href="/help/security/#addresses">访问地址</a>。</p>
 <h2 id="gateways">资源池与驱动</h2>
 <p>使用同一提交构建 Server、Gateway 和 Runtime 包。为 <code>sandbox.pools</code> 中的每个池填写唯一的 <code>id</code>、HTTP(S) 控制地址 <code>control_url</code> 和独立密钥的环境变量名 <code>api_key_env</code>。HTTPS 默认使用系统根证书校验主机名，可通过 <code>ca_file</code> 为该池指定独立的 PEM 信任根。多池时必须设置 <code>sandbox.default_pool</code>，供未指定池的新分配使用。已有项目保留原绑定。</p>
 <p>在 Gateway 设置私有 <code>SBGW_CONTROL_ADDR</code>、<code>SBGW_POOL_ID</code>、至少 32 字节的独立密钥 <code>SBGW_API_KEYS</code>、<code>SBGW_RUNNER_ADDR</code> 和 <code>SBGW_RUNNER_URL=wss://pool.example.com/runner</code>。</p>
