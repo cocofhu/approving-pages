@@ -82,6 +82,7 @@
       <header class="doc-title"><h1>沙箱保存、回收与恢复</h1><p>比较 Docker、Kubernetes 与 E2B 三种后端的空闲回收、停止保存、恢复、容量与清理行为。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#active-work">共享沙箱何时能停止</a></li><li class="outline-level-2"><a href="#memory-trim">E2B 空闲内存归还</a></li><li class="outline-level-2"><a href="#restore-points">恢复点数量与失败处理</a></li><li class="outline-level-2"><a href="#upgrade">升级与运维</a></li></ul></details>
       <article class="doc-content"><p>每个项目使用一个沙箱，项目内的任务、工作区与会话都在这里运行。「设置 → 常规」中的空闲时长仅对 E2B 生效，默认 <strong>6 小时（360 分钟）</strong>。Docker 与 Kubernetes 沙箱不会因空闲自动回收。所有后端共用全局容量上限，默认 <strong>15 个</strong>沙箱。</p>
+<p>项目内的聊天没有固定数量上限。每个聊天单独计时，默认连续空闲 <strong>10 分钟</strong>后，Grasp 会释放可安全恢复的聊天进程，保留聊天记录和项目文件。再次发送消息时会自动接回会话。正在执行任务、等待审批或仍有未交付结果的聊天会继续运行。其他聊天和项目沙箱不受影响。</p>
 <p>监控卡片显示最新一次采样的值。沙箱重建后，如果新实例缺少磁盘数据，卡片显示「—」，选定时段内的旧样本仍可在曲线和统计中查看。</p>
 <p>Docker 仅在网关确认工作区没有引入外部挂载，并且运行时核实该目录直接挂载了独立 tmpfs 时上报磁盘用量。共享卷、主机目录、Kubernetes 的 PVC 子目录和无法确认归属的挂载不返回磁盘指标。E2B 统计客机内的工作区文件系统。</p>
 <p><video class="doc-motion" src="/assets/help/video/lifecycle-zh.mp4" poster="/assets/help/video/lifecycle-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。" title="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。"></video></p>
@@ -97,7 +98,7 @@
 <tbody>
 <tr>
 <td>空闲到期</td>
-<td>不回收，容器与进程持续运行</td>
+<td>项目容器持续运行</td>
 <td>同左</td>
 <td>完整模型回合结束且无排队请求时开始计时；普通终端、后台进程与页面访问不续期，通过 Grasp SSH 网关连接的本地 IDE 会暂停计时。到期后调用原生快照暂停</td>
 </tr>
@@ -155,7 +156,7 @@ sandbox_backup:
 <h2 id="restore-points">恢复点数量与失败处理</h2>
 <p><code>sandbox_backup.keep</code> 同时控制文件归档与 E2B 成功恢复点的保留数量，默认 <code>1</code>，可调大为任意正整数。仅当新一次保存成功后才淘汰旧版本；恢复始终选取最新成功版本，不提供历史版本选择，也不会在最新归档损坏时静默回退到旧版本。工作区归档写入 S3，配置方法见<a href="/help/storage/#s3">存储与备份</a>。</p>
 <p>E2B 在 <code>keep: 1</code> 时采用原生暂停/恢复；当 <code>keep &gt; 1</code> 时，通过 E2B 官方独立快照接口保存恢复点，提交完成后释放源沙箱实例并按上限清理超出数量的旧快照。恢复时优先连接原暂停实例，仅当确认原实例已不存在时才从最新独立快照拉起新实例（服务商侧实例 ID 会变更，Grasp 侧沙箱身份保持不变）。提高保留份数会增加存储占用与保存耗时，不会额外引入运行中周期备份。</p>
-<p>在 E2B 暂停期间关闭会话不会唤醒沙箱。下次恢复时，Grasp 会先释放已关闭会话占用的进程名额，再连接新会话。若无法确认释放结果，Grasp 会保留记录，在下次恢复时重试。</p>
+<p>在 E2B 暂停期间关闭会话不会唤醒沙箱。下次恢复时，Grasp 会先结束已关闭会话的进程，再连接新会话。若无法确认释放结果，Grasp 会保留记录，在下次恢复时重试。</p>
 <p>若文件归档或校验失败，原工作负载不会被删除。E2B 的快照保存遵循服务商标准的暂停与快照语义：保存失败时不淘汰已有恢复点；底层存储故障监控与物理空间回收由 E2B 服务商负责，未持久化的内存状态不保证能抵御宿主机掉电。</p>
 <p>清理失败时会持久化待重试记录并异步重试。由于 E2B 快照可能共享底层镜像层，仍被活跃快照、模板或运行中实例引用的层不会被立即回收，因此 <code>keep: 1</code> 并不等同于磁盘上仅存单个物理文件。确认虚拟机释放后即不再占用并发运行配额，剩余磁盘回收由后台持续跟踪；排查磁盘空间时不能仅凭控制台不再显示实例便假定物理存储已立即释放。</p>
 <h2 id="upgrade">升级与运维</h2>

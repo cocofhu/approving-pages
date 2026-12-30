@@ -82,6 +82,7 @@
       <header class="doc-title"><h1>Save, reclaim, and restore sandboxes</h1><p>Compare idle reclaim, stop, restore, capacity, and cleanup behavior across Docker, Kubernetes, and E2B backends.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#active-work">When a shared sandbox can stop</a></li><li class="outline-level-2"><a href="#memory-trim">E2B idle memory return</a></li><li class="outline-level-2"><a href="#restore-points">Recovery points and failure handling</a></li><li class="outline-level-2"><a href="#upgrade">Upgrades and operations</a></li></ul></details>
       <article class="doc-content"><p>Each project has one sandbox shared by its workspaces and chats. The idle timeout in Settings → General applies to E2B only and defaults to <strong>6 hours (360 minutes)</strong>. Docker and Kubernetes sandboxes stay up while idle. The global capacity limit spans all backends and defaults to <strong>15 sandboxes</strong>.</p>
+<p>Projects have no fixed chat count limit. Each chat has its own idle timer. After <strong>10 minutes</strong> of continuous inactivity by default, Grasp stops the chat process if it can safely restore the conversation. Your history and project files stay available. Sending another message resumes the chat. Running tasks, pending approvals and undelivered results keep the process alive. Other chats and the project sandbox keep running independently.</p>
 <p>The monitor cards show the latest sample. If a replacement sandbox has no disk reading, the disk card shows “—”. Older readings remain in the chart and statistics for the selected time range.</p>
 <p>On Docker, the Gateway must rule out external mounts and the Runner must verify a dedicated tmpfs at the workspace before reporting disk usage. Shared volumes, host directories, Kubernetes PVC subdirectories and unverified mounts omit disk readings. E2B reports the guest filesystem containing the workspace.</p>
 <p><video class="doc-motion" src="/assets/help/video/lifecycle-en.mp4" poster="/assets/help/video/lifecycle-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: Docker / Kubernetes save an archive and delete the container on stop, then rebuild and restore; E2B pauses with a snapshot on idle expiry and resumes with memory." title="Animation: Docker / Kubernetes save an archive and delete the container on stop, then rebuild and restore; E2B pauses with a snapshot on idle expiry and resumes with memory."></video></p>
@@ -97,7 +98,7 @@
 <tbody>
 <tr>
 <td>Idle expiry</td>
-<td>Never reclaimed; container and processes keep running</td>
+<td>The project container keeps running</td>
 <td>Same</td>
 <td>Countdown starts once a model turn completes with an empty queue; regular terminal sessions, background processes, and web views do not reset it. An active local IDE over the Grasp SSH gateway pauses the timer. Native snapshot pause triggers on expiry</td>
 </tr>
