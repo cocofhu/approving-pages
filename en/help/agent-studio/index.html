@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Edit agents in Agent Studio · Grasp</title>
-  <meta name="description" content="Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, and import or export agents and teams.">
+  <meta name="description" content="Manage instructions, skills, MCP, environment variables, tool permissions, model groups and configuration versions.">
   <link rel="canonical" href="https://www.approving-ai.com/en/help/agent-studio/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/agent-studio/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/agent-studio/">
@@ -79,23 +79,51 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
-      <header class="doc-title"><h1>Edit agents in Agent Studio</h1><p>Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, and import or export agents and teams.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
-      <article class="doc-content"><p>Open Settings → Agent Studio to manage agents. The shared settings at the top of the list cover files, MCP servers and environment variables. Each agent has its own model groups. See <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
+      <header class="doc-title"><h1>Edit agents in Agent Studio</h1><p>Manage instructions, skills, MCP, environment variables, tool permissions, model groups and configuration versions.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Instructions and skills</a></li><li class="outline-level-3"><a href="#new-skill">Create a skill</a></li><li class="outline-level-3"><a href="#skill-files">Manage skill files</a></li><li class="outline-level-3"><a href="#history">View and restore versions</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
+      <article class="doc-content"><p>Open Settings → Agent Studio and select the name at the top left to switch agents. Each agent has its own instructions, skills, MCP servers, environment variables, tool permissions and model groups. See <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
 <h2 id="create">Create an agent or a team</h2>
 <ul>
 <li><strong>New agent</strong> lets you configure a role, models, services and tool grants.</li>
 </ul>
-<h2 id="files">Working directory: rules and skills</h2>
+<h2 id="files">Instructions and skills</h2>
 <p>Each chat has its own tool configuration directory in the sandbox. Studio manages agent configuration files. Project files stay in the workspace selected for the chat. Typical configuration files include the following.</p>
 <ul>
-<li>rule files such as <code>AGENTS.md</code> describing the role, constraints, and delivery standards;</li>
-<li><code>skills/&lt;name&gt;/SKILL.md</code>, one folder per skill, invoked in chat with <code>/skill &lt;name&gt;</code>; see <a href="/en/guide/conversations/#commands">Chat commands</a>;</li>
-<li>templates, scripts, or reference material required by the role, created or edited inline or uploaded via folder context menu.</li>
+<li><code>AGENTS.md</code> at the root of the configuration directory describes the role, constraints, and delivery standards.</li>
+<li>Store each skill in <code>skills/&lt;name&gt;/SKILL.md</code> and invoke it with <code>/skill &lt;name&gt;</code>. See <a href="/en/guide/conversations/#commands">Chat commands</a>.</li>
+<li>Open a skill card to create, edit or import templates, scripts and reference material.</li>
 </ul>
-<p>Every Studio save or MCP write records a revision. History on the right displays file revisions and diffs. Restoring reverts the entire working directory to that revision and removes files created afterwards while preserving previous history with a new restore entry.</p>
+<p>Studio saves the instructions you enter verbatim in <code>AGENTS.md</code>. You can leave the field blank and fill it in later under <strong>Instructions</strong>. You can switch coding tools without copying these instructions.</p>
+<p>Use <strong>Instructions</strong> to edit and preview the current agent’s instructions, then choose <strong>Save</strong>.</p>
+<h3 id="new-skill">Create a skill</h3>
+<ol>
+<li>Open the agent’s <strong>Skills</strong> tab and choose <strong>New skill</strong>. If you already have skills, the button is at the top right.</li>
+<li>Enter a folder name such as <code>code-review</code>. The folder name determines the command <code>/skill code-review</code>. Avoid spaces and slashes.</li>
+<li>Press Enter or choose <strong>Create and edit</strong> to open <code>skills/code-review/SKILL.md</code>. In <strong>Skill details</strong>, replace the suggested description with a short explanation of when to use the skill. Codex needs a nonempty description to discover it. Then write instructions in the Markdown body. Choose <strong>Edit source</strong> to edit the entire file including the YAML header.</li>
+<li>To add a file, select <strong>+</strong> above the file tree, choose <strong>New file</strong> and enter a relative path such as <code>scripts/check.py</code>. You can also use <strong>Quick add</strong> to pick a folder for scripts, references or assets before entering the filename. <strong>Import text file</strong> accepts one UTF-8 text file up to 512 KiB.</li>
+<li>Choose <strong>Save</strong> in the top right to save all changes together.</li>
+</ol>
+<p>To import an existing skill, select <strong>Upload folder</strong> in the <strong>Skills</strong> list or drop the folder onto the list. Choose the folder that directly contains <code>SKILL.md</code>, such as <code>code-review/</code>. Importing a single skill opens it in the editor.</p>
+<h3 id="skill-files">Manage skill files</h3>
+<p>The count on a card includes the entry file and files in subfolders. On desktop, select files in the left panel. On mobile, tap the filename above the editor to switch files. Use <code>/</code> in the path to create nested folders. Folders persist with their files and disappear when you move or delete their last file.</p>
+<p>Select <strong>+</strong> above the file tree, then choose <strong>Upload files</strong> to select one or more files or <strong>Upload folder</strong> to import a directory. Drop items onto a highlighted folder to add them there. The editor and empty space in the file tree target the skill root. Uploading <code>assets/</code> preserves paths such as <code>assets/samples/request.json</code>.</p>
+<p>Use UTF-8 text files up to 512 KiB each, with a total of up to 4,096 files and 64 MiB per Agent, including existing files and instructions. Other settings can use up to 2 MiB. A conflict, invalid path or unreadable file cancels the batch and leaves existing files intact. <strong>Back to skills</strong> at the bottom keeps your draft. Choose <strong>Save</strong> at the top right to apply the changes.</p>
+<p>Add <code>[Checklist](references/checklist.md)</code> in <code>SKILL.md</code> to open that file from the preview. Update links when you move or rename a file. You can edit the entry file. The skill editor keeps its name and prevents individual deletion. <strong>Delete skill</strong> removes the entire folder when you save.</p>
+<p>Select a skill card to edit its files. Select the <code>/skill</code> command at the bottom of the card to copy it. The agent ZIP includes the skill folders and their contents.</p>
+<p>Switching tabs keeps your draft. Choose <strong>Save</strong> to apply changes the next time the configuration loads. Saving preserves existing custom files. To edit other files outside skill folders, export the agent, edit its files and import it again. Grasp copies custom <code>rules/</code> files unchanged. Each coding tool decides whether to load them.</p>
+<h3 id="history">View and restore versions</h3>
+<p>On desktop, select <strong>Version history</strong> at the top of the agent editor. Browse all revisions or filter them by filename. Select a revision to view its full diff.</p>
+<p>Save or discard pending changes before restoring. Even with a file filter, restoring a revision replaces <strong>all configuration files</strong> and removes files created afterwards. A restore entry is added to the existing history.</p>
 <h2 id="mcp">MCP</h2>
-<p>Manage the agent's servers in <code>mcp.json</code>. OpenCode and Codex use <code>opencode.json</code> and <code>config.toml</code> respectively. Quick add includes presets such as <code>grasp-tool</code>. Check inherited settings and local overrides.</p>
+<p>The <strong>MCP</strong> tab lists the current agent’s servers. Adding, editing or removing a server affects only this agent.</p>
+<ul>
+<li>Select <strong>Add MCP server</strong>, then choose a preset under <strong>Quick add</strong> to add it to your draft. Configured presets show <strong>Added</strong>. Cards indicate when a preset requires the desktop image.</li>
+<li>Select <strong>Custom</strong> to enter a connection manually. Switching tabs keeps your input. If no presets are available to add, the dialog opens on <strong>Custom</strong>.</li>
+<li>Select a card to edit it. For HTTP, enter a URL and headers. For stdio, enter a command, arguments and environment variables. Switching transports keeps both sets of inputs in the dialog. Saving submits only the selected transport.</li>
+<li>Choose <strong>Add server</strong> or <strong>Apply changes</strong> to update your draft, then <strong>Save</strong> at the top right. To remove a server, confirm removal in its dialog and save.</li>
+<li>Cards show a summary such as the host or executable name. <strong>Raw JSON</strong> shows the full list for the current configuration and may reveal sensitive values.</li>
+</ul>
+<p>Most tools use <code>mcp.json</code>. OpenCode and Codex use <code>opencode.json</code> and <code>config.toml</code> respectively.</p>
 <p>For the tools <code>grasp-tool</code> provides and when they are available, see the <a href="/en/help/grasp-tool/">built-in MCP tool catalog</a>.</p>
 <h2 id="env">Environment variables</h2>
 <p>Keep only ordinary values in the agent environment. Manage API keys, Git tokens and SSH keys in Settings → Credentials or Settings → Repositories.</p>
@@ -108,7 +136,7 @@
 </ul>
 <h2 id="import-export">Import and export</h2>
 <ul>
-<li><strong>A single agent</strong> exports as a ZIP with <code>agent.json</code> and the working directory at its root. Only the saved revision is exported; unsaved changes trigger a prompt first.</li>
+<li><strong>A single agent</strong> exports as a ZIP containing <code>agent.json</code> and the configuration files. Only the saved revision is exported. Unsaved changes trigger a prompt first.</li>
 <li><strong>The installation agent bundle</strong> exports every agent at once. Because it includes environment variables, a confirmation dialog appears before download; share it only with trusted recipients.</li>
 <li><strong>On import</strong>, name collisions offer overwrite, rename (following the <code>name_v2</code> convention), or cancel. Any failure rolls back the entire import.</li>
 </ul>
@@ -118,7 +146,7 @@
     <a href="/en/help/agents-models/"><span>Previous</span><strong>Model groups and agents</strong></a><a href="/en/help/grasp-tool/"><span>Next</span><strong>Built-in MCP tools</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Working directory: rules and skills</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Instructions and skills</a></li><li class="outline-level-3"><a href="#new-skill">Create a skill</a></li><li class="outline-level-3"><a href="#skill-files">Manage skill files</a></li><li class="outline-level-3"><a href="#history">View and restore versions</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

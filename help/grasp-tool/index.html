@@ -81,8 +81,9 @@
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>内置 MCP 服务 grasp-tool</h1><p>分别授予助手管理侧边会话、读写产物、提问和注册预览的权限。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#handoff">主会话与侧边会话</a></li><li class="outline-level-2"><a href="#subagents">在聊天中查看子智能体</a></li><li class="outline-level-2"><a href="#artifacts">产物与文件交付</a></li><li class="outline-level-2"><a href="#conversation">对话、引用与消息记录</a></li><li class="outline-level-2"><a href="#preview">预览</a></li></ul></details>
-      <article class="doc-content"><p>在 <a href="/help/agent-studio/#capabilities">Agent Studio</a> 配置 <code>grasp-tool</code> 和具体的工具权限。以下签名里的 <code>?</code> 表示可选参数，实际可用工具和完整参数以当前会话的 <code>tools/list</code> 为准。</p>
-<p>在项目沙箱里，Agent 通过本地命令 <code>grasp-runner mcp --stdio</code> 启动工具服务。MCP 配置只需要启动命令和参数。平台令牌由 Runner 在内存中保管，无需把令牌或会话地址填入 Agent 配置。</p>
+      <article class="doc-content"><p>在 <a href="/help/agent-studio/#capabilities">Agent Studio</a> 配置 <code>grasp-tool</code> 和具体的工具权限。以下签名里的 <code>?</code> 表示可选参数，实际可用工具和完整参数以当前会话的工具定义为准。MCP 客户端可以通过 <code>tools/list</code> 查看。</p>
+<p>在项目沙箱里，Runner 在内存中保管平台令牌。无需把令牌或会话地址填入 Agent 配置。</p>
+<p>支持按轮调用的 Codex 和 Cursor 可以连续使用同一个 Agent 进程，每条新消息开始执行时单独授权。追加到执行中的消息沿用当前轮次。旧版 Codex 线程、带自定义工具限制的 Codex 配置和其他客户端仍可通过 <code>grasp-runner mcp --stdio</code> 使用工具。切换配置或从暂停中恢复时，客户端可能需要重启。</p>
 <p><code>get_history</code> 按本轮授权读取所属会话。要向前翻页，设置 <code>view=&quot;messages&quot;</code>，将上一页的 <code>next_cursor</code> 作为 <code>cursor</code> 传入。指定其他会话或使用另一个 Chat 的游标都会被拒绝。部署要求见<a href="/help/security/#addresses">Runner 访问地址</a>。</p>
 <p>Agent 可以在发送消息之前列出工具。只有当前对话中已获授权的轮次才能调用它们。接回同一轮可以继续等待原调用。轮次结束或取消后，旧连接上迟到的请求和回复不会进入下一轮。支持恢复原生会话的常驻客户端可能在下一轮开始前重启，保留对话。关闭一个对话会回收它的工具进程，同一项目中的其他对话可以继续运行。</p>
 <p>刷新工具连接时，如果客户端在收到消息前启动失败，系统会按原会话重试启动一次。你可以接回这一轮查看结果，无需重发消息。如果重试仍失败，系统会确认这条消息未发送，继续处理后续排队消息。已执行的工具调用不会因此重放。</p>
