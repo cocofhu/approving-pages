@@ -135,6 +135,8 @@
 <p>Most tools use <code>mcp.json</code>. OpenCode and Codex use <code>opencode.json</code> and <code>config.toml</code> respectively.</p>
 <p>For the tools <code>grasp-tool</code> provides and when they are available, see the <a href="/en/help/grasp-tool/">built-in MCP tool catalog</a>.</p>
 <h2 id="env">Environment variables</h2>
+<p>When you create an agent in Studio, the <strong>Env vars</strong> tab includes cache paths for Go builds (<code>GOCACHE</code>), Go modules (<code>GOMODCACHE</code>), pip (<code>PIP_CACHE_DIR</code>), uv (<code>UV_CACHE_DIR</code>) and pnpm 12 (<code>PNPM_CONFIG_STORE_DIR</code>). Chats in the same project sandbox can read and write these directories. Share caches only between trusted chats.</p>
+<p>Edit or remove a variable and select <strong>Save</strong>. Removing a variable leaves cached files in place and lets the platform or tool choose the path. Existing agents keep their settings.</p>
 <p>Keep only ordinary values in the agent environment. Manage API keys, Git tokens and SSH keys in Settings → Credentials or Settings → Repositories.</p>
 <h2 id="capabilities">Grant platform tools</h2>
 <p>After adding <code>grasp-tool</code>, select only the tools the agent needs. An empty grant list gives no platform tools.</p>
