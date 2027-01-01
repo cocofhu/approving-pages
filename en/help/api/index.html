@@ -108,6 +108,10 @@
 <td>Create a project and its default workspace. Repositories are optional.</td>
 </tr>
 <tr>
+<td><code>PATCH /projects/{projectId}</code></td>
+<td>As the owner, send <code>name</code> and the current project <code>revision</code> to rename the project. On 409, fetch the project list and review the latest name before retrying.</td>
+</tr>
+<tr>
 <td><code>POST /projects/{projectId}/spaces</code></td>
 <td>Create a task and its default workspace. Check the returned <code>taskId</code>, <code>id</code> and <code>ready</code>.</td>
 </tr>

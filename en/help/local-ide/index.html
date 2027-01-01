@@ -194,7 +194,7 @@
 <li><strong>Paused E2B sandboxes</strong> wake automatically on SSH connect, which can take tens of seconds. VS Code defaults to a 15-second timeout; raise <code>remote.SSH.connectTimeout</code> to <code>60</code> if connections time out while waking.</li>
 <li>If the sandbox was stopped manually, resume it in Grasp before reconnecting.</li>
 <li><strong>Active IDE connections pause the idle countdown</strong>: An E2B sandbox stays awake with its memory cache intact while any local IDE connection remains open. The Auto-pause row displays &quot;Timer paused&quot; along with the active connection count, and restarts once the last connection closes.</li>
-<li>The info panel displays the environment type, idle countdown, and latest save timestamp, with <strong>Wake</strong> for paused sandboxes and <strong>Keep running</strong> for E2B. Expand <strong>Details</strong> to inspect recent model activity and workspace path.</li>
+<li>The info panel displays the environment type, idle countdown, and latest save timestamp, with <strong>Wake</strong> for paused sandboxes. For E2B, project owners can select <strong>Auto-pause</strong> to open project settings and change <strong>Keep sandbox running</strong>. Expand <strong>Details</strong> to inspect recent model activity and workspace path.</li>
 </ul>
 <h2 id="resources">Resource use</h2>
 <p>VS Code and Cursor launch a remote server inside the sandbox consuming roughly 0.5–1.5 GB of RAM (around 2–4 GB for JetBrains), which can compete with the agent for memory on small sandbox templates. When a Docker or Kubernetes sandbox stops, <code>~/.vscode-server</code> and <code>~/.cursor-server</code> are excluded from the workspace archive and re-download on the next connection.</p>
