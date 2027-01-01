@@ -108,6 +108,10 @@
 <td>创建项目和默认工作区。仓库列表可以为空。检查返回的工作区和各仓库的 <code>ready</code> 字段。</td>
 </tr>
 <tr>
+<td><code>GET /projects?creationRequestId={requestId}</code></td>
+<td>只查询当前账号这次创建的进度。<code>projects</code> 为空列表，<code>creation</code> 中的 <code>ready</code> 和 <code>failed</code> 列出已就绪和失败的仓库 ID。能确定当前检出仓库时返回 <code>activeRepositoryId</code>。没有匹配项目时 <code>creation</code> 为空对象。</td>
+</tr>
+<tr>
 <td><code>POST /projects/{projectId}/spaces</code></td>
 <td>创建任务和默认工作区，检查返回的 <code>taskId</code>、<code>id</code> 和 <code>ready</code>。</td>
 </tr>
