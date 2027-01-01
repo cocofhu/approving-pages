@@ -80,8 +80,15 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#use">Use Grasp</a></nav>
       <header class="doc-title"><h1>Edit agents in Agent Studio</h1><p>Manage instructions, skills, MCP, environment variables, tool permissions, model groups and configuration versions.</p></header>
-      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Instructions and skills</a></li><li class="outline-level-3"><a href="#new-skill">Create a skill</a></li><li class="outline-level-3"><a href="#skill-files">Manage skill files</a></li><li class="outline-level-3"><a href="#history">View and restore versions</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#saving">How changes are saved</a></li><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Instructions and skills</a></li><li class="outline-level-3"><a href="#new-skill">Create a skill</a></li><li class="outline-level-3"><a href="#skill-files">Manage skill files</a></li><li class="outline-level-3"><a href="#history">View and restore versions</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></details>
       <article class="doc-content"><p>Open Settings → Agent Studio and select the name at the top left to switch agents. Each agent has its own instructions, skills, MCP servers, environment variables, tool permissions and model groups. See <a href="/en/help/agents-models/">Model groups and agents</a>.</p>
+<h2 id="saving">How changes are saved</h2>
+<ul>
+<li><strong>Automatic saving</strong> applies when you choose or reset an icon, change tool permissions, or change the default model group or available groups. Confirming an action on an MCP card saves the current MCP list. Your drafts on other tabs stay open.</li>
+<li><strong>Manual saving</strong> applies to instructions, skill files, environment variables and raw JSON. Select <strong>Save</strong> at the top right or press Ctrl+S or ⌘S to save all drafts. A dot marks each tab with unsaved changes. If JSON is invalid, the editor keeps your input across tabs so you can fix it before saving.</li>
+<li>Changes you type after pressing <strong>Save</strong> stay in your draft, even if an earlier automatic save is still running. When you switch agents or leave the editor with unsaved changes, you can save, discard or cancel.</li>
+<li>After a temporary failure, <strong>Retry</strong> saves only the affected settings. If another page changed or deleted this agent, Studio stops the save and keeps your input. Copy your edits before refreshing to check the latest configuration.</li>
+</ul>
 <h2 id="create">Create an agent or a team</h2>
 <ul>
 <li><strong>New agent</strong> lets you configure a role, models, services and tool grants.</li>
@@ -117,11 +124,13 @@
 <h2 id="mcp">MCP</h2>
 <p>The <strong>MCP</strong> tab lists the current agent’s servers. Adding, editing or removing a server affects only this agent.</p>
 <ul>
-<li>Select <strong>Add MCP server</strong>, then choose a preset under <strong>Quick add</strong> to add it to your draft. Configured presets show <strong>Added</strong>. Cards indicate when a preset requires the desktop image.</li>
+<li>Select <strong>Add MCP server</strong>, then choose a preset under <strong>Quick add</strong> to add and save it. Configured presets show <strong>Added</strong>. Cards indicate when a preset requires the desktop image.</li>
 <li>Select <strong>Custom</strong> to enter a connection manually. Switching tabs keeps your input. If no presets are available to add, the dialog opens on <strong>Custom</strong>.</li>
+<li>To import a single server, paste its <code>mcpServers</code> JSON into <strong>Server name</strong> on an empty form. Review the fields, then select <strong>Add and save</strong>. Existing servers stay in the list. Header and environment values are hidden by default.</li>
 <li>Select a card to edit it. For HTTP, enter a URL and headers. For stdio, enter a command, arguments and environment variables. Switching transports keeps both sets of inputs in the dialog. Saving submits only the selected transport.</li>
-<li>Choose <strong>Add server</strong> or <strong>Apply changes</strong> to update your draft, then <strong>Save</strong> at the top right. To remove a server, confirm removal in its dialog and save.</li>
-<li>Cards show a summary such as the host or executable name. <strong>Raw JSON</strong> shows the full list for the current configuration and may reveal sensitive values.</li>
+<li>Enter one command argument per line. For imported arguments containing empty strings, surrounding spaces or line breaks, the editor shows a JSON array of strings. Each element represents one complete argument.</li>
+<li>Choose <strong>Add and save</strong>, <strong>Save changes</strong> or confirm removal to save the current MCP list. Changes on other tabs stay in your draft. If saving fails, the dialog keeps your input so you can retry.</li>
+<li>Cards show a summary such as the host or executable name. <strong>Raw JSON</strong> shows the full list and may reveal sensitive values. After editing JSON, select <strong>Save</strong> at the top right. If you return to the cards first, saving a server also saves your edits to the list.</li>
 </ul>
 <p>Most tools use <code>mcp.json</code>. OpenCode and Codex use <code>opencode.json</code> and <code>config.toml</code> respectively.</p>
 <p>For the tools <code>grasp-tool</code> provides and when they are available, see the <a href="/en/help/grasp-tool/">built-in MCP tool catalog</a>.</p>
@@ -146,7 +155,7 @@
     <a href="/en/help/agents-models/"><span>Previous</span><strong>Model groups and agents</strong></a><a href="/en/help/grasp-tool/"><span>Next</span><strong>Built-in MCP tools</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Instructions and skills</a></li><li class="outline-level-3"><a href="#new-skill">Create a skill</a></li><li class="outline-level-3"><a href="#skill-files">Manage skill files</a></li><li class="outline-level-3"><a href="#history">View and restore versions</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#saving">How changes are saved</a></li><li class="outline-level-2"><a href="#create">Create an agent or a team</a></li><li class="outline-level-2"><a href="#files">Instructions and skills</a></li><li class="outline-level-3"><a href="#new-skill">Create a skill</a></li><li class="outline-level-3"><a href="#skill-files">Manage skill files</a></li><li class="outline-level-3"><a href="#history">View and restore versions</a></li><li class="outline-level-2"><a href="#mcp">MCP</a></li><li class="outline-level-2"><a href="#env">Environment variables</a></li><li class="outline-level-2"><a href="#capabilities">Grant platform tools</a></li><li class="outline-level-2"><a href="#import-export">Import and export</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">
