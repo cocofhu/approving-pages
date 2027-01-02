@@ -157,28 +157,20 @@
 <td>指定 <code>repositoryId</code>，在已签出的子工作树中重试失败的初始化。已成功或正在执行的脚本不会重复运行。</td>
 </tr>
 <tr>
-<td><code>POST /review</code></td>
-<td>指定 <code>repositoryId</code> 和 <code>targetId</code>。可先用 <code>summaryOnly: true</code> 查询状态，再获取完整差异供审查。</td>
-</tr>
-<tr>
-<td><code>POST /merge</code></td>
-<td>提交相同的 <code>repositoryId</code>、<code>targetId</code> 和已审查的 <code>branch</code>、<code>targetBranch</code>、<code>headSha</code>、<code>targetSha</code>，在本地合并单个仓库。</td>
-</tr>
-<tr>
 <td><code>GET /removal-preview</code></td>
-<td>查看整个任务或所选独立副本涉及的会话。</td>
+<td>查看整个任务或所选独立工作区涉及的会话。</td>
 </tr>
 <tr>
 <td><code>POST /delete</code></td>
-<td>移除工作区并保留 Git 分支。删除任务及全部副本时设置 <code>deleteTask</code>。</td>
+<td>移除工作区并保留 Git 分支。删除任务及全部工作区时设置 <code>deleteTask</code>。</td>
 </tr>
 </tbody>
 </table></div>
 <p>设置 <code>deleteTask: true</code> 时，用 <code>expectedSpaceIds</code> 确认任务包含的全部工作区。对话默认转为只读。设置 <code>deleteSessions: true</code> 时要用 <code>expectedSessionIds</code> 确认会话清单。收到 HTTP 409 时重新核对影响范围。</p>
-<p>同一个创建请求重试时，保留原来的 <code>requestId</code>。即使收到 HTTP 200，也要检查各个仓库的状态。工作区就绪时，仍可能有可选仓库失败或初始化脚本正在运行。合并前任意一端的分支或提交改变，都要重新审查。参见<a href="/guide/workspaces/">项目与工作区</a>。</p>
+<p>同一个创建请求重试时，保留原来的 <code>requestId</code>。即使收到 HTTP 200，也要检查各个仓库的状态。工作区就绪时，仍可能有可选仓库失败或初始化脚本正在运行。参见<a href="/guide/workspaces/">项目与工作区</a>。</p>
 <h2 id="handoff">侧聊与消息送达</h2>
-<p><code>POST /api/conversations</code> 接收 <code>projectId</code> 和 <code>agentName</code>。传入任务的默认 <code>spaceId</code>，可用 <code>workspaceMode</code> 选择共享目录（<code>inherit</code>）或独立快照（<code>isolated</code>）。根据 <code>taskId</code> 归组，按 <code>spaceId</code> 判断是否共用文件，根据 <code>workspaceKind</code> 标记独立副本。</p>
-<p>创建共享侧聊时，把当前会话 ID 填入 <code>parentSessionId</code>，同时传入它的 <code>projectId</code> 和 <code>spaceId</code>，并使用 <code>workspaceMode: inherit</code>。主会话需要属于当前用户，正在该工作区运行。加入已有的独立副本时必须提供对应的主会话。新会话有独立的消息记录，不会自动复制聊天内容。</p>
+<p><code>POST /api/conversations</code> 接收 <code>projectId</code> 和 <code>agentName</code>。有仓库的项目省略 <code>spaceId</code> 或指定项目基线时，会用新工作树创建任务。传入任务的默认 <code>spaceId</code> 并省略 <code>workspaceMode</code> 时，第一个主聊天使用已准备好的目录，后续主聊天自动检出新工作树。明确指定 <code>inherit</code> 可以共用目录。创建另一个主聊天时传入 <code>workspaceMode: isolated</code> 和唯一的 <code>requestId</code>，从项目选定的上游分支最新提交独立检出。根据 <code>taskId</code> 归组，按 <code>spaceId</code> 判断是否共享文件。</p>
+<p>创建共享侧聊时，把当前会话 ID 填入 <code>parentSessionId</code>，同时传入它的 <code>projectId</code> 和 <code>spaceId</code>，并使用 <code>workspaceMode: inherit</code>。主会话需要属于当前用户，正在该工作区运行。加入已有的独立工作区时必须提供对应的主会话。新会话有独立的消息记录，不会自动复制聊天内容。</p>
 <ol>
 <li>每次调用 <code>POST /turns</code> 都必须传入 UUID 格式的 <code>clientMessageId</code>，包括插话。新消息使用新 ID，重试时保持原 ID 和原内容。普通入队响应含服务端分配的 <code>userMsgId</code> 和排队数 <code>waiting</code>。如果连接中断，先查 <code>GET /receipts/{clientMessageId}</code>。未确认送达时保留草稿，避免重复发送。</li>
 <li><code>GET /messages</code> 返回 <code>messages</code> 和 <code>hasMore</code>，每页按时间从早到晚排列。默认读取最近 20 条，最多 100 条。若 <code>hasMore</code> 为真，将本页首条消息的 ID 作为 <code>cursor</code> 获取更早的消息。</li>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>让多个助手协作修改代码 · Grasp</title>
-  <meta name="description" content="选择共享目录或独立工作树，准备多个仓库，处理失败并逐仓审查和合并。">
+  <meta name="description" content="为每个主聊天检出独立工作树，和侧聊共享文件，了解 Source 更新和检出失败的处理方式。">
   <link rel="canonical" href="https://www.approving-ai.com/guide/workspaces/">
   <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/workspaces/">
   <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/workspaces/">
@@ -79,8 +79,8 @@
   </section></nav></details></aside>
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
-      <header class="doc-title"><h1>让多个助手协作修改代码</h1><p>选择共享目录或独立工作树，准备多个仓库，处理失败并逐仓审查和合并。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#rename">重命名项目、任务或工作区</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#merge">逐仓核对与合并</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li><li class="outline-level-2"><a href="#delete-project">永久删除整个项目</a></li></ul></details>
+      <header class="doc-title"><h1>让多个助手协作修改代码</h1><p>为每个主聊天检出独立工作树，和侧聊共享文件，了解 Source 更新和检出失败的处理方式。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#rename">重命名项目、任务或工作区</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#checkout">查看聊天工作区</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li><li class="outline-level-2"><a href="#delete-project">永久删除整个项目</a></li></ul></details>
       <article class="doc-content"><h2 id="choose">先选工作位置</h2>
 <p>假设你在「商城」项目里同时改前端和接口。另一位助手能否看到你刚改的文件，取决于它在哪个目录工作。</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -92,16 +92,16 @@
 </thead>
 <tbody>
 <tr>
-<td>审查尚未提交的改动，保持原文件不变</td>
-<td>点击已有会话的任务名称，发送新消息以创建独立副本。</td>
+<td>从上游最新提交开始新工作</td>
+<td>在已有任务下新建主聊天。原聊天的本地改动会留在原目录。</td>
 </tr>
 <tr>
 <td>一起处理同一批文件</td>
 <td>点击主会话右上角的聊天图标，选择「新建聊天」。双方可以同时写入，修改同一文件时有覆盖风险。</td>
 </tr>
 <tr>
-<td>尝试另一种接口实现，稍后再决定是否合并</td>
-<td>新建工作区，只开启接口仓库的开关，为它创建独立的分支和工作树</td>
+<td>只在接口仓库里尝试另一种实现</td>
+<td>新建工作区，只选接口仓库并创建独立分支。</td>
 </tr>
 </tbody>
 </table></div>
@@ -119,20 +119,20 @@
 <h2 id="rename">重命名项目、任务或工作区</h2>
 <p>打开「项目 → 设置」，点击「项目名称」旁的<strong>重命名</strong>。输入新名称后点击<strong>保存</strong>或按 Enter。项目页和侧栏会同步更新。项目链接、工作区名称和会话标题保持不变。</p>
 <p>如果项目在编辑期间有更新，弹窗会保留你输入的名称。若暂时无法获取最新名称，点击<strong>重试</strong>。核对当前名称后，再点击<strong>保存</strong>。</p>
-<p>在侧栏打开任务的更多操作，选择<strong>重命名</strong>。输入名称后按 Enter 保存，按 Esc 取消。也可以选择<strong>查看工作区</strong>，再点<strong>重命名工作区</strong>。要单独修改一个独立工作区的名称，先在详情中点开该副本。</p>
+<p>在侧栏打开任务的更多操作，选择<strong>重命名</strong>。输入名称后按 Enter 保存，按 Esc 取消。也可以选择<strong>查看工作区</strong>，点标题旁的编辑图标。聊天标题可在各自的菜单里改名。</p>
 <p>只有项目所有者可以改名。名称去掉首尾空白后须为 1 至 160 个字符，不能包含换行或空字符。任务与它的默认工作区共用名称，单独修改工作区名称不会更改项目名称。已有 Git 分支和工作树路径始终保留。</p>
 <h2 id="create">准备工作区</h2>
-<p>在「新需求」发送第一条消息时会创建任务和专属目录。任务的第一个会话使用默认工作区。之后从任务页新建会话，会复制任务默认工作区。要共享独立副本中的文件，请从该副本的主会话右上角新建聊天。</p>
+<p>在「新需求」发送第一条消息时会创建任务和第一个工作区。在同一任务下，每增加一个主聊天，都会为选中的仓库分别检出新的工作树。侧聊和主聊天共享文件。恢复原聊天时沿用原目录。</p>
 <p>如果需要自己指定仓库和分支，可以先手动创建工作区。</p>
 <ol>
 <li>打开项目切换菜单，选择「查看项目」再点「新建工作区」。</li>
 <li>填写工作区名称，例如「试验新的结算接口」。项目默认目录中已就绪的仓库会自动选中。可以调整选择，或全部取消以创建空目录。在网页上选择的仓库默认必需，创建失败后可以单独排除。</li>
 <li>「新分支」留空时，系统会根据工作区名称生成分支名。重名时依次尝试 <code>-2</code>、<code>-3</code> 等后缀。也可以统一指定分支名，例如 <code>experiment/checkout</code>，再按仓库单独调整。</li>
-<li>核对每个仓库的「起点分支或提交」。留空时依次查找本地 <code>main</code>、<code>origin/main</code>、登记的默认分支和远端默认分支 <code>origin/HEAD</code>。若要接着之前工作区的改动开发，请明确指定对应的分支或提交编号。指定的起点不存在时，系统会提示你重新选择。</li>
+<li>「起点分支或提交」留空时，使用项目选定的上游分支最新提交。需要指定起点时，可以填写 Source 中已有的分支、标签或提交编号。</li>
 <li>选择「创建」。如果选择了仓库，所有必需仓库就绪且至少一个仓库成功后即可开始对话。</li>
 </ol>
-<p>新任务的工作树从 Git 提交开始。独立会话会复制当前文件，对每个仓库分别保留当前提交、暂存状态、未暂存改动、删除和未被忽略的新文件。普通目录中的文件也会复制。副本不会重复运行初始化脚本。复制期间文件被改动时，请整体重试快照。</p>
-<p>如果未跟踪的目录本身是一个 Git 仓库，创建独立副本会停止，并提示它相对工作区的路径，例如 <code>web/sample</code>。请先把需要交接的草稿复制到普通目录，再移走内嵌仓库。若无需交接该目录，可以在外层仓库中忽略它。确认文件范围后重试。</p>
+<p>例如，项目选择了 <code>master</code>。每次新建工作区前，Grasp 会拉取 <code>origin/master</code>，将 Source 快进到这次获取的提交，再从该提交检出工作树。假设聊天 A 从提交 A 开始，上游后来更新到提交 B，新的主聊天就会从 B 开始。聊天 A 的分支、提交、暂存区和文件都保持原样。</p>
+<p>新工作树不会带入其他聊天里未提交的改动、未跟踪文件或普通目录。需要一起处理这些文件时，请在原主聊天里新建侧聊。新工作树可以按下文配置初始化。</p>
 <p>通过项目设置创建任务不会发送消息。获授权的助手可以在当前目录<a href="/help/grasp-tool/#handoff">创建侧聊</a>。其他工作区由用户在页面管理。</p>
 <h2 id="setup">文件复制与初始化</h2>
 <p>要复制指定的忽略文件，请在项目<strong>默认目录</strong>内对应的仓库根目录放置 UTF-8 编码的 <code>.worktreeinclude</code>。每行写一个相对路径。列出目录时会包含其中的文件。下例列出本地测试数据和生成的配置文件。</p>
@@ -140,34 +140,29 @@
 config/dev.local.json
 </code></pre>
 <p>只复制两边都被 Git 忽略的普通文件，保留目标目录中已有的文件。请勿列入密钥、绝对路径、<code>..</code>、<code>.git</code>、符号链接、通配符或取反规则。空行和以 <code>#</code> 开头的行会跳过。清单上限为 64 KiB、256 条路径，最多 1,024 个文件，复制总量不超过 32 MiB。展开目录后，所有相对路径按文件系统编码计算，每项另计 1 字节分隔符，合计不超过 512 KiB。</p>
-<p>要安装依赖，可在「查看项目」或「查看工作区」中找到对应仓库，在「初始化脚本」填写可信命令，例如 <code>npm ci</code>。保存后对该项目内这个仓库的新工作树生效。清空并保存即可停用。已经排队的任务仍会运行排队时的脚本。请勿在命令或日志中记录密钥。</p>
+<p>项目所有者可以在<strong>项目 → 概览 → 代码仓库</strong>中点击对应仓库旁的<strong>配置</strong>，在<strong>初始化脚本</strong>中填写可信命令，例如 <code>npm ci</code>。脚本只对当前项目中的这个仓库生效。新建工作树或手动重试失败的初始化时会运行脚本。保存脚本不会立即执行命令。清空并保存即可停用。已经排队的任务仍会运行排队时的脚本。请勿在命令或日志中记录密钥。</p>
 <p>文件复制完成后，脚本在新工作树内通过 Bash 运行，并启用 <code>-e</code> 和 <code>pipefail</code>。<code>GRASP_REPO_ROOT</code> 指向 <code>/root/source</code> 中的原仓库，<code>GRASP_WORKTREE_ROOT</code> 指向新工作树。脚本上限为 8 KiB，最长运行四分钟。等待其他仓库签出的时间不计入脚本运行时间。初始化日志保留末尾 4 KiB 输出。脚本运行中或执行失败时仍能对话，依赖脚本结果的命令请等初始化完成后再执行。</p>
 <h2 id="retry">一个仓库失败了怎么办</h2>
 <ul>
+<li><strong>Source 更新失败</strong>。请检查上游分支、仓库地址和网络。在 Source 里执行 <code>git status</code>，先保存本地改动并检查是否有本地提交或历史分叉。无法安全快进时，Grasp 会停止本次检出。</li>
 <li><strong>分支重名</strong>。例如前端已就绪，接口仓库签出失败。只修改接口仓库的分支名，点击「仅重试失败的仓库」。前端工作树和已有修改会保留。对不再需要的失败仓库，可点击「排除」。最后一个仓库不能排除。</li>
 <li><strong>可选仓库失败</strong>。助手通过 MCP 创建工作区时，可为指定仓库传入 <code>required: false</code>。如果所有必需仓库都已就绪，可以继续使用成功的仓库，稍后再处理可选仓库。如果全部失败，请先修复至少一个仓库。</li>
 <li><strong>起点不存在或重名</strong>。输入提交编号或完整引用，例如 <code>refs/heads/main</code>。如果克隆失败，请检查仓库地址和访问凭据。</li>
 <li><strong>签出时断线</strong>。先用原起点和分支重试，找回可能已创建的工作树。若服务在签出中途退出，该工作区可能需要等到本次签出开始后 16 分钟才能重试。若工作树已经存在，更换起点或分支会触发冲突。需要不同起点时请另建工作区。</li>
-<li><strong>变基因冲突暂停</strong>。如果恢复时工作树仍在对原分支变基，Git 会保留冲突现场。进入该工作树运行 <code>git status</code>，处理冲突并完成变基后再合并或删除。</li>
+<li><strong>变基因冲突暂停</strong>。进入相应的工作树运行 <code>git status</code>，处理冲突并完成变基后再删除工作区。</li>
 <li><strong>目录无法安全使用</strong>。保留文件并检查 Git 关联。恢复后可在对应仓库运行 <code>git worktree list</code>、<code>git branch --show-current</code> 和 <code>git status --short</code>，核对路径、分支与本地修改。</li>
 <li><strong>初始化或文件复制失败</strong>。查看初始化日志、复制清单和脚本已生成的文件。修复问题后点击「重试初始化」，在已有工作树重新复制文件并运行最新配置的命令。</li>
 <li><strong>初始化时断线</strong>。如果无法确认脚本是否结束，可能需要等到脚本启动后 7 分钟才能重试。重试前请检查工作树。上一次脚本仍在运行时，同一工作树会拒绝再次执行。</li>
 </ul>
-<h2 id="merge">逐仓核对与合并</h2>
-<ol>
-<li>提交要合入的改动。从工作区的「查看工作区」进入对应仓库，在「合并到」中选取同一项目下包含该仓库的已就绪工作区。</li>
-<li>查看仓库状态，处理来源和目标两端未提交的改动。如果检查发现冲突，先协调分支改动再重新检查。冲突检查本身不会改动工作树。</li>
-<li>点击「查看差异」，核对分支名和两端的提交。差异展示来源分支从共同祖先起的已提交改动。已有子模块的提交变化也会显示。若页面提示截断，在仓库用 <code>git diff --ignore-submodules=none 目标提交...来源提交</code> 查看全文，把两个占位词换成对应的提交编号。网页仅在差异完整显示时允许合并。</li>
-<li>点击「确认合并」。一次只操作一个仓库。若任一端的分支或提交改变，请重新审查。合并只更新目标仓库的本地分支，Git 可能生成合并提交。需要推送时请另行操作。</li>
-</ol>
-<p>若提示「目标仓库启用了稀疏检出」，仍可查看差异。需要合并时，先确认目标仓库有足够空间且没有未保存的改动，再在该仓库执行 <code>git sparse-checkout disable</code> 恢复完整检出，重新检查差异。</p>
-<p>若提示「目标路径已被占用」，请在目标仓库检查同名文件或目录，包括被 Git 忽略的文件。先备份并移走它们，再重新检查。合并中断时，目标目录可能保留新增文件和其他本地改动。重试前请运行 <code>git status --short --ignored</code>，核对并保留需要的内容。</p>
-<p>若实际合并时发生冲突，进入<strong>目标仓库</strong>运行 <code>git status</code>。如果合并还在进行，解决冲突并暂存已处理的文件，再执行 <code>git merge --continue</code>。若决定放弃，请先确认目标目录没有别人刚写入的改动，再执行 <code>git merge --abort</code>。</p>
+<h2 id="checkout">查看聊天工作区</h2>
+<p>从任务菜单选择<strong>查看工作区</strong>，按主聊天标题找到对应的工作区。点击标题可以进入聊天。点击该行的 <strong>… → 复制工作区路径</strong>，即可复制相对于 <code>/root/workspace</code> 的目录。沙箱正在运行且当前用户可使用 Web IDE 时，还可以点击文件夹图标打开该目录。</p>
+<p>从聊天菜单选择<strong>查看工作区</strong>，只显示当前聊天的工作区。初始化失败时可以查看日志和重试。</p>
+<p>可以在工作树里切换或重命名本地分支。要查看当前分支和提交，请在仓库中运行 <code>git branch --show-current</code> 和 <code>git rev-parse HEAD</code>。其他聊天创建时对 Source 的更新不会改变这里的文件。</p>
 <h2 id="remove">保留或删除工作区</h2>
-<p>关闭最后一个会话仍会保留工作区，重开原会话即可继续。任务详情中可以单独移除某个独立副本。删除整个任务前请核对全部副本。</p>
+<p>关闭最后一个会话仍会保留工作区，重开原会话即可继续。在任务的工作区列表中，点击独立工作区旁的 <strong>… → 删除工作区</strong> 可以单独移除它。删除整个任务前请核对全部工作区。</p>
 <p>「删除工作区」会移除选定的工作目录并保留 Git 分支。请等待初始化结束，提交或备份改动，注意未跟踪文件和普通目录中的文件。仍有本地工作文件时删除会被阻止。</p>
 <p>如果弹窗提示有关联服务，请项目所有者核对列表中的服务和工作区。先<strong>停止</strong>仍在运行的服务，再逐个点击<strong>移除</strong>并确认。已停止的服务也需要移除。清理完毕后，再次点击<strong>删除工作区</strong>。</p>
-<p>请在弹窗中核对工作区、副本和会话清单。确认后，系统会关闭清单中的活动会话并取消排队中的任务。默认保留只读历史。打开「永久删除会话」后，相关会话和消息将无法恢复。若移除中断，请按原来的选择重试。</p>
+<p>请在弹窗中核对任务、工作区和会话清单。确认后，系统会关闭清单中的活动会话并取消排队中的任务。默认保留只读历史。打开「永久删除会话」后，相关会话和消息将无法恢复。若移除中断，请按原来的选择重试。</p>
 <p>删除时会将工作树移到项目下的 <code>.grasp-spaces/.removing/&lt;工作区 ID&gt;/</code> 并逐仓复查。发现改动时会尝试移回原处。如果原路径已被其他进程重新创建，请先停止写入，用 <code>git worktree list</code> 确认路径，检查并备份原处和暂存目录中的文件，再处理冲突。</p>
 <p>复查通过后，工作树会移到 <code>.grasp-spaces/.retained/&lt;工作区 ID&gt;/&lt;仓库目录&gt;/</code>，并与原分支脱离。已经进入该目录的终端仍能继续写入，所以系统不会定时清空它。</p>
 <p>在保留的只读会话中打开「工作区改动」，可以查看已保存的文件列表，点选文件可查看对应的差异。工作区已移除，无法刷新快照。永久删除最后一条相关历史，或移除没有保留对话的工作区后，系统会把差异归档加入后台回收队列。</p>
@@ -191,7 +186,7 @@ config/dev.local.json
     <a href="/guide/conversations/"><span>上一篇</span><strong>会话</strong></a><a href="/help/api/"><span>下一篇</span><strong>会话 API</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#rename">重命名项目、任务或工作区</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#merge">逐仓核对与合并</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li><li class="outline-level-2"><a href="#delete-project">永久删除整个项目</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#choose">先选工作位置</a></li><li class="outline-level-2"><a href="#rename">重命名项目、任务或工作区</a></li><li class="outline-level-2"><a href="#create">准备工作区</a></li><li class="outline-level-2"><a href="#setup">文件复制与初始化</a></li><li class="outline-level-2"><a href="#retry">一个仓库失败了怎么办</a></li><li class="outline-level-2"><a href="#checkout">查看聊天工作区</a></li><li class="outline-level-2"><a href="#remove">保留或删除工作区</a></li><li class="outline-level-3"><a href="#retained">手动清理保留目录</a></li><li class="outline-level-2"><a href="#delete-project">永久删除整个项目</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

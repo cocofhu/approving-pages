@@ -153,14 +153,6 @@
 <td>Retry failed setup for a worktree checkout using its <code>repositoryId</code>. Running and successful jobs are left alone.</td>
 </tr>
 <tr>
-<td><code>POST /review</code></td>
-<td>Send <code>repositoryId</code> and <code>targetId</code>. Use <code>summaryOnly: true</code> for status, then request the full diff for review.</td>
-</tr>
-<tr>
-<td><code>POST /merge</code></td>
-<td>Supply the same <code>repositoryId</code>, <code>targetId</code> and the reviewed <code>branch</code>, <code>targetBranch</code>, <code>headSha</code> and <code>targetSha</code> to merge one repository locally.</td>
-</tr>
-<tr>
 <td><code>GET /removal-preview</code></td>
 <td>Inspect chats in the task or the selected isolated workspace.</td>
 </tr>
@@ -171,9 +163,9 @@
 </tbody>
 </table></div>
 <p>For <code>deleteTask: true</code>, send all workspace IDs in <code>expectedSpaceIds</code>. Chats become read-only unless <code>deleteSessions: true</code> is confirmed with <code>expectedSessionIds</code>. Review the selection again after HTTP 409.</p>
-<p>Keep the same <code>requestId</code> when retrying a creation request. HTTP 200 can include individual checkout failures. A ready workspace may still have failed optional repositories or a setup script in progress. Review again if either branch or commit has changed. See <a href="/en/guide/workspaces/">Projects and workspaces</a>.</p>
+<p>Keep the same <code>requestId</code> when retrying a creation request. HTTP 200 can include individual checkout failures. A ready workspace may still have failed optional repositories or a setup script in progress. See <a href="/en/guide/workspaces/">Projects and workspaces</a>.</p>
 <h2 id="handoff">Side chats and message delivery</h2>
-<p><code>POST /api/conversations</code> takes <code>projectId</code> and <code>agentName</code>. Send a task’s default <code>spaceId</code> and <code>workspaceMode</code> to share it (<code>inherit</code>) or take an independent snapshot (<code>isolated</code>). Use <code>taskId</code> to group chats, <code>spaceId</code> to identify shared files and <code>workspaceKind</code> to label isolated copies.</p>
+<p><code>POST /api/conversations</code> takes <code>projectId</code> and <code>agentName</code>. For a project with repositories, omitting <code>spaceId</code> or supplying the project baseline starts a task in a fresh worktree. For a task’s default <code>spaceId</code>, omit <code>workspaceMode</code> to assign the first chat to the prepared directory and give later chats fresh worktrees. Use <code>workspaceMode: inherit</code> to use the prepared directory. Use <code>workspaceMode: isolated</code> with a unique <code>requestId</code> for an additional main chat. It checks out the latest project upstream commit for each selected repository. Group chats by <code>taskId</code> and identify shared files by <code>spaceId</code>.</p>
 <ol>
 <li>Every <code>POST /turns</code> request requires a UUID in <code>clientMessageId</code>, including inline steering. Use a new ID for each message and reuse the original ID and content when retrying. The queue returns a server-assigned <code>userMsgId</code> and the pending count <code>waiting</code>. After disconnection, check <code>GET /receipts/{clientMessageId}</code> first and keep the draft while delivery is uncertain.</li>
 <li><code>GET /messages</code> returns <code>messages</code> in chronological order and a <code>hasMore</code> flag. The default page contains up to 20 messages, with a maximum limit of 100. If <code>hasMore</code> is true, pass the first message ID as <code>cursor</code> to fetch earlier messages.</li>

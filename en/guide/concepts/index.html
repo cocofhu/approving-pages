@@ -86,7 +86,7 @@
 <h2 id="projects">Projects and workspaces</h2>
 <p>Each <strong>project</strong> belongs to an account. New accounts start with an empty project list. The project base directory holds the repositories used to prepare task workspaces. Repositories are optional.</p>
 <p>A <strong>repository</strong> stores the Git URL, default branch, commit identity and a reference to any access credential. A project can use several repositories. You can also chat without selecting one.</p>
-<p>A <strong>task</strong> starts with the first message in <strong>New request</strong>. Its first chat uses the default <strong>workspace</strong>, the directory where its agent starts. The task page makes a copy for each additional main chat. To work in an existing directory, open a side chat from its main chat.</p>
+<p>A <strong>task</strong> starts with the first message in <strong>New request</strong>. Its first chat uses the default <strong>workspace</strong>, the directory where its agent starts. Each additional main chat gets a fresh worktree from the project’s selected upstream branch. To work in an existing directory, open a side chat from its main chat.</p>
 <h2 id="sandboxes">Conversations and sandboxes</h2>
 <p>Conversations in the same project share one active sandbox. Each conversation has its own chat process and tool token. Working directories select a starting location. Only put mutually trusted tasks in one project because the filesystem and tools are shared.</p>
 <h3 id="desktop-clipboard">Paste into a remote desktop</h3>
