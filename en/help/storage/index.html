@@ -119,6 +119,7 @@ GRASP_DB_DSN='grasp:PASSWORD@tcp(db.example.com:3306)/grasp?charset=utf8mb4&amp;
 GRASP_DB_DRIVER=postgres
 GRASP_DB_DSN='postgresql://grasp:PASSWORD@db.example.com:5432/grasp?sslmode=verify-full&amp;connect_timeout=10'
 </code></pre>
+<p>At startup, each Server takes a database lock, runs GORM <code>AutoMigrate</code> on the selected plugins’ models and seeds initial data. Grant the Server account permission to alter tables. Plan separate SQL for dropping or renaming columns and backfilling data.</p>
 <p>The sandbox gateway supports <strong>PostgreSQL only</strong>. Set <code>SBGW_DB_DRIVER=postgres</code> and point <code>SBGW_DB_DSN</code> to a dedicated database per pool. Grasp Server and the gateway can use the same PostgreSQL instance but have different <code>sandboxes</code> schemas. Grant each account table and index creation and read/write access to its own database. All Gateways require <code>SBGW_REDIS_URL</code> for Runner routes. Kubernetes and E2B deployments also need a stable <code>SBGW_STATE_KEY</code> shared by the replicas in that pool.</p>
 <h2 id="secrets-key">Credential encryption master key</h2>
 <p>Installation credentials (API keys, Git tokens, SSH keys) are encrypted in the database using a 32-byte random key supplied as Base64 via <code>security.secrets_key</code> or <code>GRASP_SECRETS_KEY</code>:</p>
@@ -147,7 +148,7 @@ GRASP_DB_DSN='postgresql://grasp:PASSWORD@db.example.com:5432/grasp?sslmode=veri
 </tr>
 </tbody>
 </table></div>
-<p>Use the same bucket and prefix on every controller. Setup commits the installation ID to SQL and conditionally creates <code>&lt;prefix&gt;/&lt;tenant&gt;/installation</code>. Missing or mismatched markers prevent startup on an existing installation.</p>
+<p>Use the same bucket and prefix on every controller in a deployment. When switching or restoring a database, check that the bucket and prefix point to its corresponding objects.</p>
 <p>Within the installation prefix, <code>payloads/</code> contains messages, artifact revisions, workspace changes, forwarded inputs and Agent snapshots including Git history. <code>attachments/</code> holds uploads and cleanup intents, <code>backups/</code> holds sandbox archives and <code>usage/</code> holds pending reports.</p>
 <p>Provide prefix listing, conditional creates, range reads, writes, multipart upload and delete access. Configure lifecycle cleanup for incomplete multipart uploads. Keep objects referenced by SQL out of expiration policies.</p>
 <h2 id="workspace-archives">Workspace archives in S3</h2>
@@ -246,7 +247,7 @@ GRASP_STORAGE_S3_PATH_STYLE=true
 GRASP_STORAGE_S3_ACCESS_KEY_ID=grasp
 GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
 </code></pre>
-<p>Pre-create the bucket. Grant <code>s3:PutObject</code>, <code>s3:GetObject</code>, <code>s3:DeleteObject</code> and <code>s3:AbortMultipartUpload</code> on objects in the deployment prefix. Grant <code>s3:ListBucket</code> on the bucket with an <code>s3:prefix</code> condition for that prefix. Installation requires conditional puts with <code>If-None-Match: *</code>. Archives use 8 MiB parts. The <code>keep</code> setting controls sandbox restore points only. Avoid blanket expiry rules on live application objects.</p>
+<p>Pre-create the bucket. Grant <code>s3:PutObject</code>, <code>s3:GetObject</code>, <code>s3:DeleteObject</code> and <code>s3:AbortMultipartUpload</code> on objects in the deployment prefix. Grant <code>s3:ListBucket</code> on the bucket with an <code>s3:prefix</code> condition for that prefix. Archives use 8 MiB parts. The <code>keep</code> setting controls sandbox restore points only. Avoid blanket expiry rules on live application objects.</p>
 <p>Restart Grasp after changing the configuration. Choose an idle test project and stop its Docker or Kubernetes sandbox. Verify a new object under <code>prefix/</code>. After restoring, check files, branches and uncommitted changes in the primary workspace and all other workspaces. One archive covers all workspaces in that sandbox. Keep it intact when backing up and restoring. For access errors, check endpoint, region, <code>path_style</code> and credentials.</p>
 <h2 id="backup">Backup and restore</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -263,7 +264,7 @@ GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
 </tr>
 <tr>
 <td>S3</td>
-<td>Entire <code>&lt;prefix&gt;/&lt;tenant&gt;/</code>, including the installation marker and pending cleanup and usage events</td>
+<td>Entire <code>&lt;prefix&gt;/</code>, including pending cleanup and usage events</td>
 </tr>
 <tr>
 <td>Secrets</td>

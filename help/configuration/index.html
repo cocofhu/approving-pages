@@ -108,8 +108,8 @@
 </tr>
 <tr>
 <td>沙箱容量、空闲回收、内存与 Agent 无活动超时</td>
-<td>「设置 → 常规」</td>
-<td>保存后由运行时应用，各字段时机见<a href="/help/settings/">常规设置</a>。</td>
+<td>Grasp YAML 或支持的环境变量</td>
+<td>重新发布后生效，在<a href="/help/settings/">常规设置</a>查看。</td>
 </tr>
 <tr>
 <td>端口、数据库、用户与 Gateway 资源池</td>
@@ -157,9 +157,9 @@
 <h2 id="precedence">判断哪个值生效</h2>
 <ul>
 <li>服务端常规配置按 <strong>进程环境变量 → YAML → 内置默认值</strong> 解析。</li>
-<li>支持在「设置 → 常规」中编辑的字段按 <strong>进程环境变量 → 界面保存值 → YAML → 内置默认值</strong> 解析；设置了对应环境变量时会锁定界面字段。</li>
+<li>「设置 → 常规」只展示本副本的运行参数，品牌文案和平台信息可以在页面中修改。</li>
 <li>Compose 根目录的 <code>.env</code> 仅向编排模板传参，服务进程通过 <code>environment</code> 或挂载的配置文件读取实际值；新增变量时请核对容器侧的注入映射。</li>
-<li>Grasp 的内存覆盖默认为 <code>0</code>（跟随 Gateway 或模板规格）。若历史安装曾在界面保存过非零覆盖值，改回 <code>0</code> 后新建沙箱即恢复跟随 Gateway 配置。</li>
+<li>Grasp 的沙箱内存配置默认为 <code>0</code>，新建沙箱跟随 Gateway 或模板规格。</li>
 </ul>
 <h2 id="time-limits">区分四类时限</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -237,7 +237,7 @@
 <h2 id="verify">检查配置是否生效</h2>
 <ol>
 <li>访问 Grasp 的 <code>/api/health</code>。在每个 Compose Gateway 容器内执行 <code>curl -q -fsS --noproxy '*' http://127.0.0.1:8090/readyz</code>。成功表示 Gateway 本机控制端口的 <code>/readyz</code> 检查通过。再从启动日志核对资源池和驱动。</li>
-<li>打开「设置 → 常规」，确认各项参数的生效值、配置来源与环境变量锁定状态。</li>
+<li>打开「设置 → 常规」，确认当前副本读取的沙箱和 Agent 运行参数。</li>
 <li>使用目标 Agent 新建会话，核对所连资源池、模板、资源规格与预览入口；可结合<a href="/guide/first-run/">首次运行</a>逐项核验模型与仓库克隆。</li>
 <li>如需查阅 Gateway 与沙箱内部完整参数，见<a href="/help/gateway-reference/">Gateway 参数</a>及仓库中的<a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">部署参数参考</a>。</li>
 </ol>

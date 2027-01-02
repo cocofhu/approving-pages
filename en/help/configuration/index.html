@@ -108,8 +108,8 @@
 </tr>
 <tr>
 <td>Capacity, idle reclaim, memory override, and agent inactivity</td>
-<td>Settings → General</td>
-<td>Applied after saving; see <a href="/en/help/settings/">General settings</a> for per-field timing.</td>
+<td>Grasp YAML or supported environment variables</td>
+<td>Redeploy and review the values in <a href="/en/help/settings/">General settings</a>.</td>
 </tr>
 <tr>
 <td>Ports, database, auth, and Gateway pools</td>
@@ -157,9 +157,9 @@
 <h2 id="precedence">Determine the effective value</h2>
 <ul>
 <li>Standard server options resolve in order: <strong>process environment → YAML → built-in default</strong>.</li>
-<li>Fields editable in General settings resolve in order: <strong>process environment → saved UI value → YAML → built-in default</strong>. Setting the matching environment variable locks the UI field.</li>
+<li>General settings shows the startup values of this replica. You can edit platform information and branding on the page.</li>
 <li>Compose reads <code>.env</code> for variable substitution; verify that new keys are actually passed through container <code>environment</code> entries or mounted config files.</li>
-<li>Grasp's memory override defaults to <code>0</code> (defer to the Gateway or template). If an older installation saved a nonzero value in the UI, reset it to <code>0</code> so new sandboxes follow the Gateway configuration again.</li>
+<li>Grasp defaults to <code>0</code> for sandbox memory. New sandboxes inherit the Gateway or template defaults.</li>
 </ul>
 <h2 id="time-limits">Tell the time limits apart</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -237,7 +237,7 @@
 <h2 id="verify">Verify the deployment</h2>
 <ol>
 <li>Check Grasp at <code>/api/health</code>. In each Compose Gateway container run <code>curl -q -fsS --noproxy '*' http://127.0.0.1:8090/readyz</code>. Success confirms that the local Gateway control listener returned HTTP 200 at <code>/readyz</code>. Check the configured pool and driver in the startup logs.</li>
-<li>Open Settings → General to confirm effective values, value sources, and environment lock states.</li>
+<li>Open Settings → General to check the effective sandbox and agent settings on this replica.</li>
 <li>Start a Conversation with your target agent and confirm its Gateway pool, template, resources, and preview URL; follow <a href="/en/guide/first-run/">First run</a> to validate models and repository cloning.</li>
 <li>For Gateway and sandbox runtime keys, see <a href="/en/help/gateway-reference/">Gateway options</a> and the full <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">deployment reference</a>.</li>
 </ol>

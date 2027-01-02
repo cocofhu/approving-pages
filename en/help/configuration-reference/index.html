@@ -81,11 +81,11 @@
       <nav class="doc-crumbs" aria-label="Documentation"><a href="/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/en/help/#deploy">Deploy and configure</a></nav>
       <header class="doc-title"><h1>Configuration index</h1><p>Find Grasp environment variables, YAML keys, defaults, and what each setting controls.</p></header>
       <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#gateway">Gateway, templates, and sandbox runtime</a></li><li class="outline-level-2"><a href="#platform">Grasp server options</a></li></ul></details>
-      <article class="doc-content"><p><a href="/en/help/configuration/">Deployment configuration</a> explains where each setting belongs, how values take effect, and how to verify them. <a href="/en/help/settings/">General settings</a> documents fields editable in the UI, including capacity and idle reclaim, which are configured through YAML and General settings rather than environment variables.</p>
+      <article class="doc-content"><p><a href="/en/help/configuration/">Deployment configuration</a> explains how to change and verify settings. <a href="/en/help/settings/">General settings</a> covers read-only startup limits and editable business settings.</p>
 <h2 id="gateway">Gateway, templates, and sandbox runtime</h2>
 <p>Browse <a href="/en/help/gateway-reference/">Gateway options</a> by backend, or inspect the <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">full deployment reference</a> for Docker, Kubernetes, E2B, gateway, and sandbox runtime parameters. See <a href="/en/help/gateway/">Gateway and previews</a> to choose transport and preview policies.</p>
 <h2 id="platform">Grasp server options</h2>
-<p>This table is imported from the server-generated configuration reference. Compose overrides, saved UI settings, and gateway defaults can affect live runtime values; see <a href="/en/help/configuration/#precedence">Configuration precedence</a> to determine which value wins.</p>
+<p>This table is imported from the server-generated configuration reference. Compose overrides and gateway defaults can affect live runtime values; see <a href="/en/help/configuration/#precedence">Configuration precedence</a> to determine which value wins.</p>
 <div class="table-scroll" tabindex="0"><table class="reference-table" role="table">
 <thead>
 <tr>
@@ -120,7 +120,7 @@
 <td><span class="reference-label" aria-hidden="true">Type</span><span>boolean</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Require a network database, explicit secrets key and pinned tenant on all cluster replicas.</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Require a network database and explicit shared secrets key on all cluster replicas.</span></td>
 </tr>
 <tr id="option-platform-grasp-deployment-mode">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_DEPLOYMENT_MODE</code></span></td>
@@ -202,14 +202,6 @@
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>OpenAI auth server for Codex login renewal and device-code sign-in; requests honor HTTPS_PROXY</span></td>
 </tr>
-<tr id="option-platform-grasp-max-concurrent-turns">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_MAX_CONCURRENT_TURNS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>engine.max_concurrent_turns</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>0</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Concurrent turns per tenant across all nodes. Zero disables the limit. Pinned at first start.</span></td>
-</tr>
 <tr id="option-platform-grasp-auth-session-ttl">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>auth.session_ttl</code></span></td>
@@ -240,7 +232,7 @@
 <td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Required on every Server for device login. All replicas must share the same Redis database. Environment only.</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Required for administrator setup, account coordination and device login. Replicas share a Redis database within each deployment. Environment only.</span></td>
 </tr>
 <tr id="option-platform-grasp-sandbox-pools">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_POOLS</code></span></td>
@@ -280,7 +272,7 @@
 <td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>1200</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Agent no-activity limit in seconds: after this long with no output, CPU or IO the turn is resumed once, then stopped; locks the settings page value</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Agent no-activity limit in seconds: after this long with no output, CPU or IO the turn is resumed once, then stopped</span></td>
 </tr>
 <tr id="option-platform-grasp-sandbox-create-timeout-sec">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_CREATE_TIMEOUT_SEC</code></span></td>
@@ -320,7 +312,7 @@
 <td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>0</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Sandbox memory override in MiB; 0 follows the gateway/template, otherwise at least 1024 and E2B must match its template; env overrides and locks the settings page</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Sandbox memory override in MiB; 0 follows the gateway/template, otherwise at least 1024 and E2B must match its template</span></td>
 </tr>
 <tr id="option-platform-grasp-sandbox-ssh-key-path">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_SSH_KEY_PATH</code></span></td>
@@ -409,14 +401,6 @@
 <td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
 <td><span class="reference-label" aria-hidden="true">Description</span><span>Restrict SSH gateway access to admins. When disabled, project owners can connect to their sandboxes</span></td>
-</tr>
-<tr id="option-platform-grasp-tenant-id">
-<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_TENANT_ID</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>database.tenant_id</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
-<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
-<td><span class="reference-label" aria-hidden="true">Description</span><span>Pin this node to an existing installation. A mismatched database fails startup.</span></td>
 </tr>
 <tr id="option-platform-grasp-db-driver">
 <td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_DB_DRIVER</code></span></td>

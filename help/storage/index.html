@@ -119,6 +119,7 @@ GRASP_DB_DSN='grasp:PASSWORD@tcp(db.example.com:3306)/grasp?charset=utf8mb4&amp;
 GRASP_DB_DRIVER=postgres
 GRASP_DB_DSN='postgresql://grasp:PASSWORD@db.example.com:5432/grasp?sslmode=verify-full&amp;connect_timeout=10'
 </code></pre>
+<p>Server 启动时取得数据库锁，按所选插件的模型执行 GORM <code>AutoMigrate</code>，再补齐初始数据。为 Server 账号授予修改表结构的权限。删除列、重命名和数据回填需另行执行 SQL。</p>
 <p>沙箱网关<strong>仅支持 PostgreSQL</strong>。设置 <code>SBGW_DB_DRIVER=postgres</code>，并通过 <code>SBGW_DB_DSN</code> 为每个资源池指定独立数据库。Grasp Server 和网关可以共用 PostgreSQL 实例，但两者的 <code>sandboxes</code> 表结构不同，需要分库并分别授予本库的建表、建索引和读写权限。所有网关需配置 <code>SBGW_REDIS_URL</code> 登记 Runner 连接归属。Kubernetes 和 E2B 还需固定的 <code>SBGW_STATE_KEY</code>，同一资源池的所有副本使用相同配置。</p>
 <h2 id="secrets-key">凭据加密主密钥</h2>
 <p>平台凭据（API Key、Git Token 等）在数据库中加密存储，主密钥由 <code>security.secrets_key</code> 或 <code>GRASP_SECRETS_KEY</code> 提供，格式为 Base64 编码的 32 字节随机值：</p>
@@ -147,7 +148,7 @@ GRASP_DB_DSN='postgresql://grasp:PASSWORD@db.example.com:5432/grasp?sslmode=veri
 </tr>
 </tbody>
 </table></div>
-<p>所有控制器使用同一个桶和前缀。首次安装将安装 ID 写入数据库，并通过条件写入创建 <code>&lt;prefix&gt;/&lt;tenant&gt;/installation</code>。已有安装缺少标记或标记不匹配时，启动失败。</p>
+<p>同一部署的所有控制器使用同一个桶和前缀。切换或恢复数据库时，核对桶和前缀是否指向配套的对象。</p>
 <p>安装前缀下，<code>payloads/</code> 保存消息、产物版本、工作区变更、转发正文及 Agent 和 Git 快照，<code>attachments/</code> 保存附件和清理任务，<code>backups/</code> 保存沙箱归档，<code>usage/</code> 保存待入账报告。</p>
 <p>桶需要支持按前缀列举、条件创建、读取字节范围、写入、分段上传和删除。请为未完成的分段上传设置清理策略。不要给仍被数据库引用的对象设置统一过期时间。</p>
 <h2 id="workspace-archives">工作区归档到 S3</h2>
@@ -246,7 +247,7 @@ GRASP_STORAGE_S3_PATH_STYLE=true
 GRASP_STORAGE_S3_ACCESS_KEY_ID=grasp
 GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
 </code></pre>
-<p>预先创建桶，允许对安装前缀下的对象执行 <code>s3:PutObject</code>、<code>s3:GetObject</code>、<code>s3:DeleteObject</code> 和 <code>s3:AbortMultipartUpload</code>。桶还须授予 <code>s3:ListBucket</code>，可将 <code>s3:prefix</code> 限制到部署前缀。安装时需支持 <code>If-None-Match: *</code> 条件写入。归档按 8 MiB 分片上传。<code>keep</code> 只控制沙箱恢复点数量，其他业务对象不可按年龄统一过期。</p>
+<p>预先创建桶，允许对安装前缀下的对象执行 <code>s3:PutObject</code>、<code>s3:GetObject</code>、<code>s3:DeleteObject</code> 和 <code>s3:AbortMultipartUpload</code>。桶还须授予 <code>s3:ListBucket</code>，可将 <code>s3:prefix</code> 限制到部署前缀。归档按 8 MiB 分片上传。<code>keep</code> 只控制沙箱恢复点数量，其他业务对象不可按年龄统一过期。</p>
 <p>修改配置后重启 Grasp。选择一个没有活动任务的测试项目，在 Docker 或 Kubernetes 后端停止该项目的沙箱。确认存储桶 <code>prefix/</code> 下生成新对象，恢复后核对主工作区和其他工作区的文件、分支与未提交改动。一次备份包括同一沙箱中的多个工作区。保存或恢复时不要按单个会话拆分归档。若鉴权失败，检查端点、区域、<code>path_style</code> 与凭据。</p>
 <h2 id="backup">备份与恢复</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -263,7 +264,7 @@ GRASP_STORAGE_S3_SECRET_ACCESS_KEY=CHANGE_ME
 </tr>
 <tr>
 <td>S3</td>
-<td>整个 <code>&lt;prefix&gt;/&lt;tenant&gt;/</code>，包括安装标记和未完成的清理、补报记录</td>
+<td>整个 <code>&lt;prefix&gt;/</code>，包括未完成的清理、补报记录</td>
 </tr>
 <tr>
 <td>密钥</td>

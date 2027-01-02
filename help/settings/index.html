@@ -80,21 +80,21 @@
     <main id="main" class="doc-main">
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#use">使用 Grasp</a></nav>
       <header class="doc-title"><h1>常规设置逐项说明</h1><p>查看常规设置中每个字段的默认值、影响范围、生效时机与验证方式。</p></header>
-      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#sandbox-idle">E2B 空闲回收时间</a></li><li class="outline-level-2"><a href="#sandbox-capacity">沙箱数量上限</a></li><li class="outline-level-2"><a href="#sandbox-memory">单个沙箱内存</a></li><li class="outline-level-2"><a href="#agent-idle">Agent 无活动超时</a></li><li class="outline-level-2"><a href="#workspace-brand">工作区和品牌字段</a></li></ul></details>
-      <article class="doc-content"><p>打开「设置 → 常规」，页面从上到下依次为「平台信息」「品牌文案」「沙箱资源」，修改后使用页底的「保存」按钮，滚动时该按钮始终可见。「沙箱资源」底部的「参数说明」可展开查看每个数值字段当前的配置来源与规则。由环境变量锁定的字段标有「环境变量锁定」并呈只读状态，如需调整，请由管理员修改部署配置并重启对应服务。</p>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#sandbox-idle">E2B 空闲回收时间</a></li><li class="outline-level-2"><a href="#sandbox-capacity">沙箱数量上限</a></li><li class="outline-level-2"><a href="#sandbox-memory">单个沙箱内存</a></li><li class="outline-level-2"><a href="#agent-idle">Agent 无活动超时</a></li><li class="outline-level-2"><a href="#workspace-brand">平台信息和品牌字段</a></li></ul></details>
+      <article class="doc-content"><p>打开「设置 → 常规」，可以修改平台信息和品牌文案，点击页底的「保存」提交。沙箱资源区展示当前副本启动时读取的配置，展开「参数说明」可查看含义。要调整这些参数，请修改部署配置并重新发布。</p>
 <h2 id="sandbox-idle">E2B 空闲回收时间</h2>
 <p><strong>默认 360 分钟，最小 1 分钟。</strong> 仅对 E2B 环境的自动回收生效。完整模型回合结束且消息队列为空后开始计时；访问网页、预览或普通终端不会重置倒计时。若通过 Grasp SSH 网关保持本地 IDE 连接，自动回收会等待最后一个连接断开后重新计时。</p>
-<p>更改从下一次空闲检查生效。在聊天的沙箱信息面板中可以查看后端类型和自动暂停状态。项目所有者可在「项目 → 设置」中开启「保持沙箱运行」，即使关闭全部会话，沙箱也不会因空闲而自动暂停。对应 YAML 配置项为 <code>sandbox.idle_ttl_minutes</code>。</p>
+<p>重新发布后，新副本按新时限检查空闲沙箱。在聊天的沙箱信息面板中可以查看后端类型和自动暂停状态。项目所有者可在「项目 → 设置」中开启「保持沙箱运行」，即使关闭全部会话，沙箱也不会因空闲而自动暂停。对应 YAML 配置项为 <code>sandbox.idle_ttl_minutes</code>。</p>
 <h2 id="sandbox-capacity">沙箱数量上限</h2>
 <p><strong>默认 15，最小 1。</strong> 所有后端共用限额。创建中、运行中以及仍在释放资源的沙箱均占用配额。达到上限后限制新建和恢复。已有项目中的多个会话共用一份沙箱配额。</p>
 <p>「沙箱资源」顶部的「已用沙箱」显示当前占用与上限，每 5 秒刷新。调低上限不会中断正在运行的任务，待释放出足够配额后再接纳新请求。对应 YAML 配置项为 <code>sandbox.max_sandboxes</code>。</p>
 <h2 id="sandbox-memory">单个沙箱内存</h2>
 <p><strong>默认 0（跟随网关或模板默认规格）。</strong> 非零值至少为 <code>1024</code> MiB，仅对之后新建的沙箱生效。Docker 与 Kubernetes 后端的取值须不超过网关资源上限；E2B 后端的取值须与所选模板规格匹配。沙箱内的 Agent、代码构建与内置浏览器共享该内存配额。</p>
-<p>保存后可新建沙箱核对实际规格；填回 <code>0</code> 即可清除覆盖。对应 YAML 配置项为 <code>sandbox.sandbox_memory_mb</code>，设置环境变量 <code>GRASP_SANDBOX_MEMORY_MB</code> 会锁定该界面字段。</p>
+<p>使用 YAML 配置项 <code>sandbox.sandbox_memory_mb</code> 或环境变量 <code>GRASP_SANDBOX_MEMORY_MB</code>。重新发布后，可新建沙箱核对实际规格。</p>
 <h2 id="agent-idle">Agent 无活动超时</h2>
-<p><strong>默认 20 分钟，界面可选范围 2–120 分钟。</strong> 当沙箱连续无输出、无 CPU 及磁盘活动达到该时限时，系统会先尝试恢复一次；若持续无活动则终止当前回合。保存后从下一轮对话开始生效。</p>
+<p><strong>默认 20 分钟。</strong> 当沙箱连续无输出、无 CPU 及磁盘活动达到该时限时，系统会先尝试恢复一次。若持续无活动则终止当前回合。</p>
 <p>回合无活动超时和等待沙箱就绪的超时分别计算。前者使用 YAML 配置项 <code>sandbox.chat_idle_timeout_seconds</code> 或环境变量 <code>GRASP_CHAT_IDLE_SEC</code>。</p>
-<h2 id="workspace-brand">工作区和品牌字段</h2>
+<h2 id="workspace-brand">平台信息和品牌字段</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -104,8 +104,8 @@
 </thead>
 <tbody>
 <tr>
-<td>工作区名称和描述</td>
-<td>更新当前工作区的展示名称与简介。</td>
+<td>平台名称和描述</td>
+<td>更新平台的展示名称与简介。</td>
 </tr>
 <tr>
 <td>未知模型显示名</td>
@@ -128,7 +128,7 @@
     <a href="/help/preview/"><span>上一篇</span><strong>应用预览与标注</strong></a><a href="/help/tracking/"><span>下一篇</span><strong>追踪与审计</strong></a>
   </nav>
     </main>
-    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#sandbox-idle">E2B 空闲回收时间</a></li><li class="outline-level-2"><a href="#sandbox-capacity">沙箱数量上限</a></li><li class="outline-level-2"><a href="#sandbox-memory">单个沙箱内存</a></li><li class="outline-level-2"><a href="#agent-idle">Agent 无活动超时</a></li><li class="outline-level-2"><a href="#workspace-brand">工作区和品牌字段</a></li></ul></nav>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#sandbox-idle">E2B 空闲回收时间</a></li><li class="outline-level-2"><a href="#sandbox-capacity">沙箱数量上限</a></li><li class="outline-level-2"><a href="#sandbox-memory">单个沙箱内存</a></li><li class="outline-level-2"><a href="#agent-idle">Agent 无活动超时</a></li><li class="outline-level-2"><a href="#workspace-brand">平台信息和品牌字段</a></li></ul></nav>
   </div>
   <footer class="site-footer">
     <div class="site-footer__inner">

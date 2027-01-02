@@ -81,11 +81,11 @@
       <nav class="doc-crumbs" aria-label="文档目录"><a href="/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/help/#deploy">部署与配置</a></nav>
       <header class="doc-title"><h1>配置项索引</h1><p>按配置名查找 Grasp 环境变量、YAML 键、默认值与用途。</p></header>
       <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#gateway">沙箱网关、模板与运行时参数</a></li><li class="outline-level-2"><a href="#platform">Grasp 服务端字段</a></li></ul></details>
-      <article class="doc-content"><p><a href="/help/configuration/">部署配置</a>说明各类配置应放于何处、如何生效与验证；<a href="/help/settings/">常规设置</a>逐项说明可在界面中调整的字段（包含仅支持 YAML 与界面配置的沙箱容量和空闲回收项）。</p>
+      <article class="doc-content"><p><a href="/help/configuration/">部署配置</a>说明如何修改和验证配置。<a href="/help/settings/">常规设置</a>解释页面中的运行参数和可编辑的业务设置。</p>
 <h2 id="gateway">沙箱网关、模板与运行时参数</h2>
 <p>可按后端查阅<a href="/help/gateway-reference/">网关参数</a>，或在仓库的<a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">完整部署参数参考</a>中查看 Docker、Kubernetes、E2B 网关与沙箱运行时字段；传输模式与预览策略选择见<a href="/help/gateway/">网关与预览</a>。</p>
 <h2 id="platform">Grasp 服务端字段</h2>
-<p>下表直接来源于服务端生成的配置参考，涵盖环境变量、YAML 路径、数据类型、默认值、敏感性标记与说明。Compose 编排文件、界面保存值与网关默认值均可能影响最终生效值，具体判定规则见<a href="/help/configuration/#precedence">覆盖顺序</a>。</p>
+<p>下表直接来源于服务端生成的配置参考，涵盖环境变量、YAML 路径、数据类型、默认值、敏感性标记与说明。Compose 编排文件与网关默认值均可能影响最终生效值，具体判定规则见<a href="/help/configuration/#precedence">覆盖顺序</a>。</p>
 <div class="table-scroll" tabindex="0"><table class="reference-table" role="table">
 <thead>
 <tr>
@@ -120,7 +120,7 @@
 <td><span class="reference-label" aria-hidden="true">类型</span><span>boolean</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>集群副本必须使用网络数据库、共享凭据密钥和已初始化的租户标识</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>集群副本必须使用网络数据库和共享凭据密钥</span></td>
 </tr>
 <tr id="option-platform-grasp-deployment-mode">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_DEPLOYMENT_MODE</code></span></td>
@@ -202,14 +202,6 @@
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>OpenAI 认证服务地址，用于 Codex 登录续期与设备码登录；请求遵循 HTTPS_PROXY</span></td>
 </tr>
-<tr id="option-platform-grasp-max-concurrent-turns">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_MAX_CONCURRENT_TURNS</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>engine.max_concurrent_turns</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>integer</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span><code>0</code></span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>租户所有节点合计的并发回合上限，0 表示不限，首次启动时固定</span></td>
-</tr>
 <tr id="option-platform-grasp-auth-session-ttl">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
 <td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>auth.session_ttl</code></span></td>
@@ -240,7 +232,7 @@
 <td><span class="reference-label" aria-hidden="true">类型</span><span>URL</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>敏感</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>单机和集群均必需。所有 Server 共享同一 Redis 数据库以保存短期设备授权会话。仅从环境变量读取</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>单机和集群均必需。同一部署的副本共享同一 Redis 逻辑库，用于首次管理员设置、账号协调和设备授权。仅从环境变量读取</span></td>
 </tr>
 <tr id="option-platform-grasp-sandbox-pools">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SANDBOX_POOLS</code></span></td>
@@ -280,7 +272,7 @@
 <td><span class="reference-label" aria-hidden="true">类型</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>1200</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>Agent 无动作时限（秒）：连续无输出且无 CPU/IO 活动达到该时长后先尝试恢复一次，持续无活动则终止本轮；设置环境变量后界面字段只读</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>Agent 无动作时限（秒）：连续无输出且无 CPU/IO 活动达到该时长后先尝试恢复一次，持续无活动则终止本轮</span></td>
 </tr>
 <tr id="option-platform-grasp-sandbox-create-timeout-sec">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SANDBOX_CREATE_TIMEOUT_SEC</code></span></td>
@@ -320,7 +312,7 @@
 <td><span class="reference-label" aria-hidden="true">类型</span><span>integer</span></td>
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>0</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>沙箱内存覆盖（MiB）：0 跟随网关或模板，非零至少 1024，E2B 须与模板一致；设置环境变量后覆盖并锁定设置页</span></td>
+<td><span class="reference-label" aria-hidden="true">用途</span><span>沙箱内存覆盖（MiB）：0 跟随网关或模板，非零至少 1024，E2B 须与模板一致</span></td>
 </tr>
 <tr id="option-platform-grasp-sandbox-ssh-key-path">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_SANDBOX_SSH_KEY_PATH</code></span></td>
@@ -409,14 +401,6 @@
 <td><span class="reference-label" aria-hidden="true">默认值</span><span><code>false</code></span></td>
 <td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
 <td><span class="reference-label" aria-hidden="true">用途</span><span>开启后仅管理员可通过 SSH 网关连接。关闭时，项目所有者可连接自己的沙箱</span></td>
-</tr>
-<tr id="option-platform-grasp-tenant-id">
-<td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_TENANT_ID</code></span></td>
-<td><span class="reference-label" aria-hidden="true">YAML 路径</span><span><code>database.tenant_id</code></span></td>
-<td><span class="reference-label" aria-hidden="true">类型</span><span>string</span></td>
-<td><span class="reference-label" aria-hidden="true">默认值</span><span>未设置</span></td>
-<td><span class="reference-label" aria-hidden="true">敏感性</span><span>公开</span></td>
-<td><span class="reference-label" aria-hidden="true">用途</span><span>将本节点绑定到已有安装。集群启动前用 grasp init 获取安装 ID</span></td>
 </tr>
 <tr id="option-platform-grasp-db-driver">
 <td><span class="reference-label" aria-hidden="true">环境变量</span><span><code>GRASP_DB_DRIVER</code></span></td>
